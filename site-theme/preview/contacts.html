@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Контакты — RIPPO</title>
+  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261201u" />
+  <link rel="stylesheet" href="css/preview.css?v=20261201j" />
+</head>
+<body class="rp-preview">
+  <div data-shell-header></div>
+  <main class="rp-section">
+    <div class="rp-container">
+      <nav class="rp-breadcrumbs"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Контакты</span></nav>
+      <div class="rp-page-head"><h1>Контакты</h1></div>
+      <div class="rp-contact-grid">
+        <article class="rp-contact-card">
+          <h2 style="margin-top:0;font-size:18px">Связь</h2>
+          <p style="margin:0 0 8px"><a href="tel:+79391136236" style="font-size:22px;font-weight:800">+7 (939) 113-62-36</a></p>
+          <p style="margin:0 0 8px"><a href="tel:+79391136223" style="font-size:22px;font-weight:800">+7 (939) 113-62-23</a></p>
+          <p class="rp-muted">Ежедневно с 8:00 до 21:00 МСК</p>
+          <p><a href="mailto:rippo230223@gmail.com">rippo230223@gmail.com</a></p>
+          <p class="rp-muted" style="margin-top:18px">ИП Нехамкин Дмитрий Вячеславович<br>ИНН 910226323090</p>
+        </article>
+        <article class="rp-contact-card">
+          <h2 style="margin-top:0;font-size:18px">Обратный звонок</h2>
+          <form class="rp-form" onsubmit="event.preventDefault(); alert('В превью форма не отправляет данные');">
+            <p><label class="rp-muted" style="display:block;margin-bottom:6px;font-size:13px">Имя</label><input class="rp-input" type="text" name="name" required /></p>
+            <p><label class="rp-muted" style="display:block;margin-bottom:6px;font-size:13px">Телефон</label><input class="rp-input" type="tel" name="phone" required placeholder="+7" /></p>
+            <p><label class="rp-muted" style="display:block;margin-bottom:6px;font-size:13px">Комментарий</label><textarea name="msg" placeholder="Марка, модель, год"></textarea></p>
+            <button class="ui-btn ui-btn--primary" type="submit">Отправить</button>
+            <p class="rp-muted" style="font-size:12px;margin-top:10px">Нажимая «Отправить», вы соглашаетесь с условиями обработки персональных данных.</p>
+          </form>
+        </article>
+      </div>
+    </div>
+  </main>
+  <div data-shell-footer></div>
+  <script src="js/shell.js?v=20261201g"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261201g"></script>
+</body>
+</html>
+

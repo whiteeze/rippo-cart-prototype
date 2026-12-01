@@ -1,0 +1,40 @@
+/* Optional bridge: load with cart-v2 / prototype after rippo-theme.css
+   Aligns checkout chrome with storefront redesign tokens */
+
+:root {
+  --theme-primary-color: #fdef39;
+  --yellow: #fdef39;
+  --bg: #f4f4f7;
+  --radius: 10px;
+  --font: "Montserrat", Arial, Helvetica, sans-serif;
+  --font-ui: "Poppins", Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+}
+
+.btn.btn-primary,
+button.btn-primary {
+  background: #fdef39 !important;
+  color: #111 !important;
+  border: 1px solid #111 !important;
+  border-radius: 10px !important;
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.btn.btn-secondary {
+  border-radius: 10px !important;
+}
+
+.card.summary,
+.cart--proto .cart__item {
+  border-radius: 12px;
+  border-color: #e6e6ec;
+}
+
+.page h1,
+.checkout-title {
+  letter-spacing: -0.02em;
+}

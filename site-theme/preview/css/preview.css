@@ -1,0 +1,29 @@
+/* Theme loaded via <link> in pages for cache-busting */
+
+.rp-preview-bar {
+  position: relative;
+  z-index: 300;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 8px 14px;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+}
+.rp-preview-bar strong { color: var(--rp-yellow); margin-right: 6px; }
+.rp-preview-bar a {
+  color: #ddd;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.rp-preview-bar a:hover,
+.rp-preview-bar a[aria-current="page"] {
+  background: #222;
+  color: #fff;
+}
+
+body.rp-preview {
+  min-height: 100vh;
+}

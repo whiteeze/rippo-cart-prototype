@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Передние проставки Toyota Camry — RIPPO</title>
+  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261201u" />
+  <link rel="stylesheet" href="css/preview.css?v=20261201j" />
+</head>
+<body class="rp-preview">
+  <div data-shell-header></div>
+
+  <main class="rp-section">
+    <div class="rp-container">
+      <nav class="rp-breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a><span aria-hidden="true">/</span>
+        <a href="catalog.html">Каталог</a><span aria-hidden="true">/</span>
+        <a href="brand.html">Toyota</a><span aria-hidden="true">/</span>
+        <span>Camry IX</span>
+      </nav>
+
+      <div class="rp-pdp">
+        <div class="rp-gallery">
+          <div class="rp-gallery__main">
+            <img id="pdp-main" src="assets/rippo-prostavka-3d.jpg" alt="Проставка RIPPO" />
+          </div>
+          <div class="rp-gallery__thumbs">
+            <button type="button" class="is-active" data-src="assets/rippo-prostavka-3d.jpg"><img src="assets/rippo-prostavka-3d.jpg" alt="" /></button>
+            <button type="button" data-src="assets/rippo-prostavka-3d-close.jpg"><img src="assets/rippo-prostavka-3d-close.jpg" alt="" /></button>
+            <button type="button" data-src="assets/rippo-prostavka-3d-kit.jpg"><img src="assets/rippo-prostavka-3d-kit.jpg" alt="" /></button>
+            <button type="button" data-src="https://rippo.ru/media/pr.jfif"><img src="https://rippo.ru/media/pr.jfif" alt="" /></button>
+          </div>
+        </div>
+
+        <div class="rp-pdp__panel">
+          <span class="rp-badge">В наличии</span>
+          <h1 style="margin-top:12px">Передние проставки для Toyota Camry IX (XV70) 2017–2022</h1>
+          <p class="rp-muted">Артикул: R-182 · Полиуретан СКУ-ПФЛ-100</p>
+          <p class="rp-price" data-pdp-price style="margin:14px 0">1 890 ₽</p>
+          <p class="rp-muted" style="margin:0 0 12px">Цена за комплект на ось</p>
+
+          <div class="rp-options" aria-label="Высота">
+            <button type="button" class="rp-option" data-price="1 490 ₽"><span>Высота 20 мм</span><strong>1 490 ₽</strong></button>
+            <button type="button" class="rp-option is-active" data-price="1 890 ₽"><span>Высота 30 мм</span><strong>1 890 ₽</strong></button>
+            <button type="button" class="rp-option" data-price="2 190 ₽"><span>Высота 40 мм</span><strong>2 190 ₽</strong></button>
+          </div>
+
+          <div class="rp-pdp__trust">
+            <span>Гарантия 5 лет</span>
+            <span>Доставка по РФ</span>
+            <span>Оплата при получении</span>
+            <span>Подбор по модели</span>
+          </div>
+
+          <div style="display:grid;gap:8px">
+            <a class="ui-btn ui-btn--primary ui-btn--fullwidth" href="../../prototype/index.html">В корзину</a>
+            <button class="ui-btn ui-btn--secondary ui-btn--fullwidth" type="button">Купить в 1 клик</button>
+          </div>
+
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--rp-line);font-size:14px;color:var(--rp-muted)">
+            <p style="margin:0 0 8px"><strong style="color:#111">В комплекте:</strong> проставки, крепёж (по модели), инструкция.</p>
+            <p style="margin:0">Нужна помощь с высотой? <a href="contacts.html">Напишите или позвоните</a> — подскажем по вашей комплектации.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="rp-section--tight" style="padding-top:36px">
+        <div class="rp-prose" style="max-width:none">
+          <h2>Описание</h2>
+          <p>Проставки RIPPO компенсируют просадку пружин и аккуратно увеличивают дорожный просвет. Материал — эластомер горячего отверждения с рабочим диапазоном от −50 до +80 °C.</p>
+          <h2>Совместимость</h2>
+          <ul>
+            <li>Toyota Camry IX (XV70), 2017–2022, седан</li>
+            <li>Установка на переднюю ось</li>
+            <li>Рекомендуем ориентироваться на заводской клиренс модели</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-shell-footer></div>
+  <script src="js/shell.js?v=20261201g"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261201g"></script>
+  <script>
+    document.querySelectorAll(".rp-gallery__thumbs button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".rp-gallery__thumbs button").forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        document.getElementById("pdp-main").src = btn.getAttribute("data-src");
+      });
+    });
+  </script>
+</body>
+</html>
+
