@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Аудит юзабилити RIPPO</title>
+  <style>
+    :root { --y:#fdef39; --ink:#121212; --muted:#5c5c5c; --line:#e6e6e6; --bg:#f4f4f7; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+    .hero { background:#fff; border-bottom:1px solid var(--line); padding:32px 24px; }
+    .hero h1 { margin:0 0 8px; font-size:28px; }
+    .hero p { margin:0; color:var(--muted); max-width:640px; }
+    .wrap { max-width:960px; margin:0 auto; padding:24px; }
+    .links { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin:20px 0 28px; }
+    .links a { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; text-decoration:none; color:inherit; font-weight:600; }
+    .links a span { display:block; font-weight:400; color:var(--muted); font-size:13px; margin-top:4px; }
+    .shot { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:16px; }
+    .shot img { display:block; width:100%; height:auto; }
+    .shot figcaption { padding:10px 12px; font-size:13px; color:var(--muted); }
+    h2 { font-size:18px; margin:28px 0 12px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="wrap" style="padding:0">
+      <h1>Аудит юзабилити RIPPO</h1>
+      <p>Главная и путь к заказу · desktop + mobile · макеты согласованных изменений. Вывод: проблема не в цене (8,2% визитов на главной при нулевом эффекте демпинга), а во входе в подбор под авто и в сценарии перед/зад.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="links">
+      <a href="AUDIT.md">Полный отчёт<span>AUDIT.md — выводы, конкуренты, 2×N решений</span></a>
+      <a href="mockups/index.html">Макеты<span>Главная A/B, оси, клиренс</span></a>
+      <a href="mockups/home-a.html">Рекомендуемая главная<span>Подбор первым</span></a>
+      <a href="mockups/axes-kit.html">Рекомендуемые оси<span>Комплект перед + зад</span></a>
+    </div>
+
+    <h2>Скриншоты узких мест</h2>
+    <figure class="shot">
+      <img src="screenshots/01-home-desktop.png" alt="Главная desktop" />
+      <figcaption>U1 · Главная desktop — цена в H1, подбор ниже</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/05-home-mobile.png" alt="Главная mobile" />
+      <figcaption>U1/U6 · Mobile — шапка и цена до подбора</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/02-catalog-brands.png" alt="Каталог марок" />
+      <figcaption>Каталог марок — структура сильная</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/03-camry-generations.png" alt="Поколения Camry" />
+      <figcaption>Поколения Camry</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/04-sku-list.png" alt="SKU перед/зад" />
+      <figcaption>U2–U4 · Комплектация: оси раздельно, слабые фото/CTA, клиренс ниже</figcaption>
+    </figure>
+  </div>
+</body>
+</html>
