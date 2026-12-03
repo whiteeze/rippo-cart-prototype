@@ -632,14 +632,16 @@ footer.footer,
   display: grid;
   place-items: center;
   min-height: 320px;
+  padding: 18px 12px;
+  box-sizing: border-box;
 }
 
 .rp-hero__media::before {
   content: "";
   position: absolute;
-  inset: 12% 8%;
+  inset: 16% 12%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(253,239,57,.16), transparent 68%);
+  background: radial-gradient(circle, rgba(253,239,57,.14), transparent 68%);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -647,10 +649,11 @@ footer.footer,
 .rp-hero__media img {
   position: relative;
   z-index: 1;
-  width: min(100%, 520px);
+  width: min(100%, 460px);
   height: auto;
-  max-height: 420px;
+  max-height: 380px;
   object-fit: contain;
+  object-position: center;
   filter: drop-shadow(0 18px 40px rgba(0,0,0,.45));
 }
 
