@@ -603,14 +603,13 @@ footer.footer,
 .rp-hero--scene {
   text-align: left;
   background-color: #08080a;
-  /* Photo already fades left; keep overlay light so product stays vivid */
+  /* Pulled-back photo already has dark left; light overlay keeps blend seamless */
   background-image:
-    linear-gradient(90deg, rgba(8,8,10,.62) 0%, rgba(8,8,10,.32) 36%, rgba(8,8,10,.08) 58%, transparent 76%),
-    url("../assets/rippo-hero-strut-branded.jpg");
+    linear-gradient(90deg, rgba(8,8,10,.5) 0%, rgba(8,8,10,.22) 34%, rgba(8,8,10,.05) 55%, transparent 72%),
+    url("../assets/rippo-hero-strut-pulled.jpg");
   background-repeat: no-repeat;
-  /* Noticeably smaller product, still balanced on the right */
-  background-position: 82% 48%;
-  background-size: auto 70%;
+  background-position: center center;
+  background-size: cover;
 }
 
 .rp-hero__inner {
@@ -1574,8 +1573,8 @@ footer.footer,
     padding: 40px 0 48px;
   }
   .rp-hero--scene {
-    background-position: 78% 50%;
-    background-size: auto 62%;
+    background-position: 62% center;
+    background-size: cover;
   }
   .rp-hero__copy {
     max-width: 34ch;
