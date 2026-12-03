@@ -1,6 +1,7 @@
 Дмитрий, добрый день!
 
 Макет согласован — передаём финальный комплект по ТЗ.
+Дополнительно выложено превью редизайна витрины и подбора под авто (см. блок ниже).
 
 ━━━━━━━━━━━━━━━━━━━━
 ОНЛАЙН
@@ -8,8 +9,14 @@
 Комплект документов:
 https://whiteeze.github.io/rippo-cart-prototype/
 
-Кликабельный прототип (desktop + mobile 390):
+Кликабельный прототип корзины (desktop + mobile 390):
 https://whiteeze.github.io/rippo-cart-prototype/prototype/?v=20261127f
+
+Превью витрины / подбор:
+• Главная: https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/index.html?v=20261203x
+• Комплект на авто (пример Camry): https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/brand.html?mark=Toyota&model=Camry&v=20261203x
+• Каталог: https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/catalog.html
+Подробный текст по витрине — в файле DELIVERY-LETTER-STOREFRONT.txt
 
 ━━━━━━━━━━━━━━━━━━━━
 СОСТАВ КОМПЛЕКТА
@@ -29,10 +36,12 @@ PDF макетов экранов (корзина, оформление, COD, mo
 ━━━━━━━━━━━━━━━━━━━━
 FIGMA
 ━━━━━━━━━━━━━━━━━━━━
-Ссылка на редактируемый проект Figma (доступ can view — просмотр параметров и экспорт):
-[ВСТАВИТЬ ССЫЛКУ ПОСЛЕ СОЗДАНИЯ ФАЙЛА]
+Редактируемые послойные макеты: 15 экранов/состояний для компьютера (1440 px) и 9 для телефона (390 px).
+Тексты, кнопки, поля и блоки — отдельные слои, редактируются независимо.
+Ссылка на проект Figma (доступ can view — просмотр параметров и экспорт):
+https://www.figma.com/design/oRWz8CKO0FCgT1Z0UCc2b7/RIPPO-—-корзина-и-оформление?node-id=0-1
 
-Исходник .fig — во вложении / в архиве exports/final-kit/figma/
+Исходник .fig — во вложении / в папке delivery/figma/
 PDF-экспорт макетов — файл 09-mockups-screens.pdf (и/или экспорт из Figma)
 
 ━━━━━━━━━━━━━━━━━━━━

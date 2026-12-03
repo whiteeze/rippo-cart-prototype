@@ -5,7 +5,9 @@
 ## Онлайн
 
 - Комплект: https://whiteeze.github.io/rippo-cart-prototype/
-- Прототип: https://whiteeze.github.io/rippo-cart-prototype/prototype/?v=20261127f
+- Прототип корзины: https://whiteeze.github.io/rippo-cart-prototype/prototype/?v=20261127f
+- Витрина / подбор: https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/index.html?v=20261203x
+- Комплект на авто (пример): https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/brand.html?mark=Toyota&model=Camry&v=20261203x
 
 ## Состав папки
 
@@ -13,8 +15,10 @@
 |---|---|
 | `pdf/` | Документы 00–08 + PDF экранов макетов |
 | `mockups/` | PNG ключевых экранов (desktop + mobile) |
-| `figma/` | PNG для импорта в Figma + инструкция |
-| `DELIVERY-LETTER.txt` | Готовый текст сообщения заказчику |
+| `figma/` | `.fig` (послойные макеты desktop + mobile), инструкция, PNG-превью |
+| `figma-layers/svg/` | SVG каждого экрана (24 шт.) — резерв для импорта в Figma |
+| `DELIVERY-LETTER.txt` | Готовый текст сообщения заказчику (комплект + ссылки на витрину) |
+| `DELIVERY-LETTER-STOREFRONT.txt` | Письмо по редизайну витрины и подбору |
 
 ## Документы (PDF)
 
