@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261204a" />
-  <link rel="stylesheet" href="css/preview.css?v=20261204a" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261204b" />
+  <link rel="stylesheet" href="css/preview.css?v=20261204b" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -23,7 +23,7 @@
       <div class="rp-page-head">
         <div>
           <h1 id="brand-title">Выберите модель</h1>
-          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Подбор работает для всех марок и моделей из каталога.</p>
+          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Подбор для любой марки и модели из каталога.</p>
         </div>
         <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
       </div>
@@ -47,43 +47,59 @@
       </section>
 
       <section class="rp-kit" id="brand-kit" hidden>
-        <div class="rp-kit__axes">
-          <article class="rp-axis rp-axis--card" data-axis="front">
-            <div class="rp-axis__media">
-              <img src="assets/rippo-prostavka-photo.png?v=5" alt="Передние проставки RIPPO" />
+        <div class="rp-kit-board">
+          <div class="rp-kit-board__visual">
+            <img id="kit-main-photo" src="assets/rippo-prostavka-photo.png?v=5" alt="Проставки RIPPO" />
+            <div class="rp-kit-board__thumbs" aria-label="Фото проставок">
+              <button type="button" class="is-active" data-src="assets/rippo-prostavka-photo.png?v=5">
+                <img src="assets/rippo-prostavka-photo.png?v=5" alt="" />
+              </button>
+              <button type="button" data-src="assets/rippo-prostavka-3d.jpg?v=5">
+                <img src="assets/rippo-prostavka-3d.jpg?v=5" alt="" />
+              </button>
+              <button type="button" data-src="assets/rippo-prostavka-3d-close.jpg?v=5">
+                <img src="assets/rippo-prostavka-3d-close.jpg?v=5" alt="" />
+              </button>
+              <button type="button" data-src="assets/rippo-prostavka-3d-kit.jpg?v=5">
+                <img src="assets/rippo-prostavka-3d-kit.jpg?v=5" alt="" />
+              </button>
             </div>
-            <div class="rp-axis__body">
-              <span class="rp-axis__badge">Передняя ось</span>
-              <h2 class="rp-axis__title" id="axis-front-title">Передние проставки</h2>
-              <p class="rp-axis__meta">2 шт + крепёж · полиуретан</p>
-              <div class="rp-heights" role="radiogroup" aria-label="Высота переда" data-axis-heights="front"></div>
-              <div class="rp-axis__price" id="axis-front-price">2 600 ₽</div>
-            </div>
-          </article>
-
-          <article class="rp-axis rp-axis--card" data-axis="rear">
-            <div class="rp-axis__media">
-              <img src="assets/rippo-prostavka-3d-close.jpg?v=5" alt="Задние проставки RIPPO" />
-            </div>
-            <div class="rp-axis__body">
-              <span class="rp-axis__badge">Задняя ось</span>
-              <h2 class="rp-axis__title" id="axis-rear-title">Задние проставки</h2>
-              <p class="rp-axis__meta">2 шт + крепёж · полиуретан</p>
-              <div class="rp-heights" role="radiogroup" aria-label="Высота зада" data-axis-heights="rear"></div>
-              <div class="rp-axis__price" id="axis-rear-price">1 990 ₽</div>
-            </div>
-          </article>
-        </div>
-
-        <div class="rp-kit-summary">
-          <div class="rp-kit-summary__text">
-            <strong id="kit-summary-line">Перед 30 мм + зад 20 мм</strong>
-            <span class="rp-muted" id="kit-summary-price">Итого: 4 590 ₽</span>
           </div>
-          <div class="rp-kit-summary__actions">
-            <a class="ui-btn ui-btn--secondary" id="kit-front-only" href="#">Только перед</a>
-            <a class="ui-btn ui-btn--secondary" id="kit-rear-only" href="#">Только зад</a>
-            <a class="ui-btn ui-btn--primary" id="kit-both" href="#">В корзину оба</a>
+
+          <div class="rp-kit-board__config">
+            <article class="rp-axis-row" data-axis="front">
+              <div class="rp-axis-row__head">
+                <div>
+                  <h2 class="rp-axis-row__title" id="axis-front-title">Передние проставки</h2>
+                  <p class="rp-axis-row__meta">Комплект на ось · 2 шт + крепёж</p>
+                </div>
+                <strong class="rp-axis-row__price" id="axis-front-price">2 600 ₽</strong>
+              </div>
+              <div class="rp-heights rp-heights--row" role="radiogroup" aria-label="Высота переда" data-axis-heights="front"></div>
+            </article>
+
+            <article class="rp-axis-row" data-axis="rear">
+              <div class="rp-axis-row__head">
+                <div>
+                  <h2 class="rp-axis-row__title" id="axis-rear-title">Задние проставки</h2>
+                  <p class="rp-axis-row__meta">Комплект на ось · 2 шт + крепёж</p>
+                </div>
+                <strong class="rp-axis-row__price" id="axis-rear-price">1 990 ₽</strong>
+              </div>
+              <div class="rp-heights rp-heights--row" role="radiogroup" aria-label="Высота зада" data-axis-heights="rear"></div>
+            </article>
+
+            <div class="rp-kit-summary rp-kit-summary--board">
+              <div class="rp-kit-summary__text">
+                <strong id="kit-summary-line">Перед 30 мм + зад 20 мм</strong>
+                <span class="rp-muted" id="kit-summary-price">Итого: 4 590 ₽</span>
+              </div>
+              <div class="rp-kit-summary__actions">
+                <a class="ui-btn ui-btn--secondary" id="kit-front-only" href="#">Только перед</a>
+                <a class="ui-btn ui-btn--secondary" id="kit-rear-only" href="#">Только зад</a>
+                <a class="ui-btn ui-btn--primary" id="kit-both" href="#">В корзину оба</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -91,9 +107,9 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/models.js?v=20261204a"></script>
-  <script src="js/shell.js?v=20261204a"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261204a"></script>
+  <script src="js/models.js?v=20261204b"></script>
+  <script src="js/shell.js?v=20261204b"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261204b"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -137,6 +153,7 @@
       var btnBoth = document.getElementById("kit-both");
       var btnFront = document.getElementById("kit-front-only");
       var btnRear = document.getElementById("kit-rear-only");
+      var mainPhoto = document.getElementById("kit-main-photo");
 
       function carLabel() {
         return [mark, model, generation, modification].filter(Boolean).join(" · ");
@@ -172,7 +189,7 @@
         if (frontPrice) frontPrice.textContent = formatPrice(front.price);
         if (rearPrice) rearPrice.textContent = formatPrice(rear.price);
         summaryLine.textContent = "Перед " + front.mm + " мм + зад " + rear.mm + " мм";
-        summaryPrice.textContent = "Итого комплектов: " + formatPrice(total);
+        summaryPrice.textContent = "Итого: " + formatPrice(total);
         btnBoth.href = cartHref("both");
         btnFront.href = cartHref("front");
         btnRear.href = cartHref("rear");
@@ -210,6 +227,16 @@
         location.search = q.toString();
       }
 
+      document.querySelectorAll(".rp-kit-board__thumbs button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".rp-kit-board__thumbs button").forEach(function (b) {
+            b.classList.remove("is-active");
+          });
+          btn.classList.add("is-active");
+          if (mainPhoto) mainPhoto.src = btn.getAttribute("data-src");
+        });
+      });
+
       if (!mark) {
         location.href = "catalog.html";
         return;
@@ -221,7 +248,7 @@
       if (!model) {
         document.title = "Модели " + mark + " — RIPPO";
         title.textContent = "Выберите модель " + mark;
-        lead.textContent = "Проставки есть для всех моделей марки — выберите свою.";
+        lead.textContent = "Проставки подбираются под выбранную модель.";
         modelPick.hidden = false;
         if (!models.length) models = ["Другая модель"];
         models.forEach(function (m) {
@@ -247,14 +274,12 @@
       crumbModelWrap.hidden = false;
       crumbModel.textContent = model;
       title.textContent = "Комплект для " + mark + " " + model;
-      lead.textContent = modification
-        ? (modification + " · подбор по осям")
-        : "Перед и зад на одном экране — выберите высоту.";
+      lead.textContent = "Выберите высоту переда и зада — один комплект на авто.";
       fit.hidden = false;
       fitName.textContent = carLabel();
       change.href = "car-kit.html?mark=" + encodeURIComponent(mark);
-      if (frontTitle) frontTitle.textContent = "Передние проставки " + mark + " " + model;
-      if (rearTitle) rearTitle.textContent = "Задние проставки " + mark + " " + model;
+      if (frontTitle) frontTitle.textContent = "Перед · " + mark + " " + model;
+      if (rearTitle) rearTitle.textContent = "Зад · " + mark + " " + model;
 
       kit.hidden = false;
       renderHeights("front", FRONT, selected.front);
