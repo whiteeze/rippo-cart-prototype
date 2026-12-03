@@ -7,14 +7,8 @@
   var model = document.getElementById("home-model");
   var generation = document.getElementById("home-generation");
   var modification = document.getElementById("home-modification");
-  var popular = document.getElementById("home-popular-brands");
 
   if (!mark || !model || !generation || !modification) return;
-
-  var POPULAR = [
-    "Toyota", "Kia", "Hyundai", "Volkswagen", "BMW", "Mercedes-Benz",
-    "Renault", "Nissan", "Skoda", "ВАЗ", "Haval", "Chery"
-  ].filter(function (name) { return brands.indexOf(name) !== -1; });
 
   function resetSelect(el, placeholder, enabled) {
     el.innerHTML = '<option value="">' + placeholder + "</option>";
@@ -63,14 +57,4 @@
     if (!generation.value) return;
     fillOptions(modification, ["Седан", "Хэтчбек", "Универсал", "Кроссовер", "Внедорожник", "Другая"]);
   });
-
-  if (popular) {
-    POPULAR.forEach(function (name) {
-      var a = document.createElement("a");
-      a.className = "rp-quickpick__chip";
-      a.href = "brand.html?mark=" + encodeURIComponent(name);
-      a.textContent = name;
-      popular.appendChild(a);
-    });
-  }
 })();
