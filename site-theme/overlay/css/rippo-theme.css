@@ -600,7 +600,7 @@ footer.footer,
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(8,8,10,.72) 0%, rgba(8,8,10,.55) 45%, rgba(8,8,10,.72) 100%),
-    url("../assets/rippo-hero-bg.jpg") center/cover no-repeat;
+    url("../assets/rippo-hero-bg.jpg?v=20261203d") center/cover no-repeat;
   color: #fff;
   text-align: center;
 }
