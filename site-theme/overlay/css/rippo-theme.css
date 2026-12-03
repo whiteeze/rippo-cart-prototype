@@ -608,8 +608,9 @@ footer.footer,
     linear-gradient(90deg, rgba(8,8,10,.62) 0%, rgba(8,8,10,.32) 36%, rgba(8,8,10,.08) 58%, transparent 76%),
     url("../assets/rippo-hero-strut-branded.jpg");
   background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
+  /* Pull product back a bit so it doesn't dominate the frame */
+  background-position: 78% 46%;
+  background-size: auto 88%;
 }
 
 .rp-hero__inner {
@@ -1573,7 +1574,8 @@ footer.footer,
     padding: 40px 0 48px;
   }
   .rp-hero--scene {
-    background-position: 68% center;
+    background-position: 72% 48%;
+    background-size: auto 78%;
   }
   .rp-hero__copy {
     max-width: 34ch;
