@@ -1717,18 +1717,23 @@ body.rp-preview .rp-hero {
   gap: 14px;
 }
 .rp-type-card {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 10px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--rp-line);
-  background: #fff;
+  background: #f3f3f6;
 }
 .rp-type-card img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
 }
 
 .rp-stance {
