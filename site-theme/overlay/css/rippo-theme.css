@@ -676,6 +676,82 @@ footer.footer,
   font-weight: 600;
 }
 
+/* Homepage quick car picker */
+.rp-quickpick {
+  position: relative;
+  z-index: 3;
+  margin-top: -42px;
+  margin-bottom: 8px;
+}
+
+.rp-quickpick__panel {
+  background: #fff;
+  border: 1px solid var(--rp-line);
+  border-radius: var(--rp-radius);
+  box-shadow: var(--rp-shadow);
+  padding: 18px 18px 16px;
+}
+
+.rp-quickpick__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.rp-quickpick__title {
+  margin: 0 0 4px;
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -0.02em;
+}
+
+.rp-quickpick__text {
+  margin: 0;
+  color: var(--rp-muted);
+  font-size: 14px;
+}
+
+.rp-quickpick__all {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+}
+
+.rp-quickpick__all:hover {
+  color: var(--rp-yellow-dark);
+}
+
+.rp-filter-avto--home {
+  margin-bottom: 12px;
+}
+
+.rp-quickpick__brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rp-quickpick__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rp-line);
+  border-radius: 8px;
+  background: #f7f7fb;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.rp-quickpick__chip:hover {
+  border-color: #111;
+  background: var(--rp-yellow-soft);
+}
+
 /* Benefits — below hero, not half-clipped on the first screen */
 .rp-benefits {
   display: grid;
@@ -1578,6 +1654,15 @@ footer.footer,
   }
   .rp-hero__copy {
     max-width: 34ch;
+  }
+  .rp-quickpick {
+    margin-top: -28px;
+  }
+  .rp-quickpick__panel {
+    padding: 14px;
+  }
+  .rp-quickpick__head {
+    align-items: flex-start;
   }
   .rp-benefits,
   .rp-reviews,
