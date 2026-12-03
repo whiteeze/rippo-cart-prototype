@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203x" />
-  <link rel="stylesheet" href="css/preview.css?v=20261203x" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203y" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203y" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -23,7 +23,7 @@
       <div class="rp-page-head">
         <div>
           <h1 id="brand-title">Выберите модель</h1>
-          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Сначала укажите авто — покажем комплект под вашу машину.</p>
+          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Подбор работает для всех марок и моделей из каталога — не только Camry.</p>
         </div>
         <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
       </div>
@@ -47,16 +47,35 @@
       </section>
 
       <section class="rp-kit" id="brand-kit" hidden>
+        <div class="rp-kit__media" aria-label="Фото проставок RIPPO">
+          <figure>
+            <img src="assets/rippo-prostavka-photo.png?v=4" alt="Проставки RIPPO — фото" />
+            <figcaption>Комплект на ось</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/rippo-prostavka-3d.jpg?v=4" alt="Проставка RIPPO 3D" />
+            <figcaption>Проставка</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/rippo-prostavka-3d-close.jpg?v=4" alt="Проставка RIPPO крупно" />
+            <figcaption>Крупный план</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/rippo-prostavka-3d-kit.jpg?v=4" alt="Комплект проставок RIPPO" />
+            <figcaption>Перед + зад</figcaption>
+          </figure>
+        </div>
+
         <div class="rp-kit__axes">
           <article class="rp-axis" data-axis="front">
             <h2 class="rp-axis__title">Передние проставки</h2>
-            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан</p>
+            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан · под вашу модель</p>
             <div class="rp-heights" role="radiogroup" aria-label="Высота переда" data-axis-heights="front"></div>
           </article>
 
           <article class="rp-axis" data-axis="rear">
             <h2 class="rp-axis__title">Задние проставки</h2>
-            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан</p>
+            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан · под вашу модель</p>
             <div class="rp-heights" role="radiogroup" aria-label="Высота зада" data-axis-heights="rear"></div>
           </article>
         </div>
@@ -77,9 +96,9 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/models.js?v=20261203x"></script>
-  <script src="js/shell.js?v=20261203x"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261203x"></script>
+  <script src="js/models.js?v=20261203y"></script>
+  <script src="js/shell.js?v=20261203y"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203y"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -201,8 +220,9 @@
       if (!model) {
         document.title = "Модели " + mark + " — RIPPO";
         title.textContent = "Выберите модель " + mark;
-        lead.textContent = "Дальше соберём комплект только под эту модель.";
+        lead.textContent = "Проставки есть для всех моделей марки — выберите свою.";
         modelPick.hidden = false;
+        if (!models.length) models = ["Другая модель"];
         models.forEach(function (m) {
           var opt = document.createElement("option");
           opt.value = m;

@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Передние проставки Toyota Camry — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203pre" />
-  <link rel="stylesheet" href="css/preview.css?v=20261203pre" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Проставки RIPPO</title>
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203y" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203y" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -15,29 +16,31 @@
       <nav class="rp-breadcrumbs" aria-label="Хлебные крошки">
         <a href="index.html">Главная</a><span aria-hidden="true">/</span>
         <a href="catalog.html">Каталог</a><span aria-hidden="true">/</span>
-        <a href="brand.html">Toyota</a><span aria-hidden="true">/</span>
-        <span>Camry IX</span>
+        <a href="car-kit.html" id="pdp-crumb-mark">Марка</a><span aria-hidden="true">/</span>
+        <span id="pdp-crumb-model">Модель</span>
       </nav>
 
       <div class="rp-pdp">
         <div class="rp-gallery">
           <div class="rp-gallery__main">
-            <img id="pdp-main" src="assets/rippo-prostavka-3d.jpg" alt="Проставка RIPPO" />
+            <img id="pdp-main" src="assets/rippo-prostavka-3d.jpg?v=4" alt="Проставка RIPPO" />
           </div>
           <div class="rp-gallery__thumbs">
-            <button type="button" class="is-active" data-src="assets/rippo-prostavka-3d.jpg"><img src="assets/rippo-prostavka-3d.jpg" alt="" /></button>
-            <button type="button" data-src="assets/rippo-prostavka-3d-close.jpg"><img src="assets/rippo-prostavka-3d-close.jpg" alt="" /></button>
-            <button type="button" data-src="assets/rippo-prostavka-3d-kit.jpg"><img src="assets/rippo-prostavka-3d-kit.jpg" alt="" /></button>
-            <button type="button" data-src="https://rippo.ru/media/pr.jfif"><img src="https://rippo.ru/media/pr.jfif" alt="" /></button>
+            <button type="button" class="is-active" data-src="assets/rippo-prostavka-3d.jpg?v=4"><img src="assets/rippo-prostavka-3d.jpg?v=4" alt="" /></button>
+            <button type="button" data-src="assets/rippo-prostavka-3d-close.jpg?v=4"><img src="assets/rippo-prostavka-3d-close.jpg?v=4" alt="" /></button>
+            <button type="button" data-src="assets/rippo-prostavka-3d-kit.jpg?v=4"><img src="assets/rippo-prostavka-3d-kit.jpg?v=4" alt="" /></button>
+            <button type="button" data-src="assets/rippo-prostavka-photo.png?v=4"><img src="assets/rippo-prostavka-photo.png?v=4" alt="" /></button>
+            <button type="button" data-src="assets/rippo-hero-strut-pulled.jpg?v=4"><img src="assets/rippo-hero-strut-pulled.jpg?v=4" alt="" /></button>
+            <button type="button" data-src="assets/rippo-hero-strut-branded.jpg?v=4"><img src="assets/rippo-hero-strut-branded.jpg?v=4" alt="" /></button>
           </div>
         </div>
 
         <div class="rp-pdp__panel">
           <span class="rp-badge">В наличии</span>
-          <h1 style="margin-top:12px">Передние проставки для Toyota Camry IX (XV70) 2017–2022</h1>
-          <p class="rp-muted">Артикул: R-182 · Полиуретан СКУ-ПФЛ-100</p>
+          <h1 id="pdp-title" style="margin-top:12px">Проставки RIPPO</h1>
+          <p class="rp-muted" id="pdp-sku">Артикул: R-100 · Полиуретан СКУ-ПФЛ-100</p>
           <p class="rp-price" data-pdp-price style="margin:14px 0">1 890 ₽</p>
-          <p class="rp-muted" style="margin:0 0 12px">Цена за комплект на ось</p>
+          <p class="rp-muted" style="margin:0 0 12px">Цена за комплект на ось · под любую модель из каталога</p>
 
           <div class="rp-options" aria-label="Высота">
             <button type="button" class="rp-option" data-price="1 490 ₽"><span>Высота 20 мм</span><strong>1 490 ₽</strong></button>
@@ -53,8 +56,8 @@
           </div>
 
           <div style="display:grid;gap:8px">
-            <a class="ui-btn ui-btn--primary ui-btn--fullwidth" href="../../prototype/index.html">В корзину</a>
-            <button class="ui-btn ui-btn--secondary ui-btn--fullwidth" type="button">Купить в 1 клик</button>
+            <a class="ui-btn ui-btn--primary ui-btn--fullwidth" id="pdp-cart" href="../../prototype/index.html">В корзину</a>
+            <a class="ui-btn ui-btn--secondary ui-btn--fullwidth" id="pdp-back" href="car-kit.html">К комплекту авто</a>
           </div>
 
           <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--rp-line);font-size:14px;color:var(--rp-muted)">
@@ -67,11 +70,11 @@
       <section class="rp-section--tight" style="padding-top:36px">
         <div class="rp-prose" style="max-width:none">
           <h2>Описание</h2>
-          <p>Проставки RIPPO компенсируют просадку пружин и аккуратно увеличивают дорожный просвет. Материал — эластомер горячего отверждения с рабочим диапазоном от −50 до +80 °C.</p>
+          <p>Проставки RIPPO компенсируют просадку пружин и аккуратно увеличивают дорожный просвет. Материал — эластомер горячего отверждения с рабочим диапазоном от −50 до +80 °C. Подбор выполняется под выбранную марку и модель.</p>
           <h2>Совместимость</h2>
-          <ul>
-            <li>Toyota Camry IX (XV70), 2017–2022, седан</li>
-            <li>Установка на переднюю ось</li>
+          <ul id="pdp-compat">
+            <li>Подбор по марке и модели из каталога</li>
+            <li>Установка на выбранную ось</li>
             <li>Рекомендуем ориентироваться на заводской клиренс модели</li>
           </ul>
         </div>
@@ -80,17 +83,54 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/shell.js?v=20261203pre"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261203pre"></script>
+  <script src="js/shell.js?v=20261203y"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203y"></script>
   <script>
-    document.querySelectorAll(".rp-gallery__thumbs button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll(".rp-gallery__thumbs button").forEach(function (b) { b.classList.remove("is-active"); });
-        btn.classList.add("is-active");
-        document.getElementById("pdp-main").src = btn.getAttribute("data-src");
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var mark = params.get("mark") || "Toyota";
+      var model = params.get("model") || "";
+      var generation = params.get("generation") || "";
+      var modification = params.get("modification") || "";
+      var axis = params.get("axis") || "front";
+      var axisLabel = axis === "rear" ? "Задние" : axis === "kit" ? "Комплект" : "Передние";
+      var car = [mark, model, generation, modification].filter(Boolean).join(" ");
+      var title = axis === "kit"
+        ? ("Комплект проставок для " + (car || mark))
+        : (axisLabel + " проставки для " + (car || mark));
+
+      document.title = title + " — RIPPO";
+      document.getElementById("pdp-title").textContent = title;
+      document.getElementById("pdp-crumb-mark").textContent = mark;
+      document.getElementById("pdp-crumb-mark").href = "car-kit.html?mark=" + encodeURIComponent(mark) + (model ? "&model=" + encodeURIComponent(model) : "");
+      document.getElementById("pdp-crumb-model").textContent = model || "Модель";
+      document.getElementById("pdp-sku").textContent = "Артикул: R-" + (100 + ((mark + model + axis).length * 17) % 800) + " · Полиуретан СКУ-ПФЛ-100";
+      document.getElementById("pdp-back").href = "car-kit.html?" + params.toString();
+      document.getElementById("pdp-cart").href = "../../prototype/index.html?" + params.toString();
+
+      var compat = document.getElementById("pdp-compat");
+      compat.innerHTML =
+        "<li>" + (car || mark) + "</li>" +
+        "<li>" + (axis === "kit" ? "Передняя и задняя оси" : (axisLabel + " ось")) + "</li>" +
+        "<li>Рекомендуем ориентироваться на заводской клиренс модели</li>";
+
+      document.querySelectorAll(".rp-gallery__thumbs button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".rp-gallery__thumbs button").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          document.getElementById("pdp-main").src = btn.getAttribute("data-src");
+        });
       });
-    });
+
+      document.querySelectorAll(".rp-option").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".rp-option").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          var price = document.querySelector("[data-pdp-price]");
+          if (price) price.textContent = btn.getAttribute("data-price");
+        });
+      });
+    })();
   </script>
 </body>
 </html>
-
