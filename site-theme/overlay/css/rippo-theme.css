@@ -33,7 +33,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
@@ -43,6 +46,7 @@ body {
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img { max-width: 100%; display: block; }
@@ -305,7 +309,7 @@ header.header > .container-fluid {
   white-space: nowrap;
 }
 
-/* Full-bleed yellow nav under constrained container */
+/* Full-bleed yellow nav; overflow-x:clip on html/body kills 100vw scrollbar */
 .header__row--03 {
   display: flex !important;
   flex-wrap: nowrap;
@@ -588,11 +592,11 @@ footer.footer,
 .rp-hero {
   position: relative;
   isolation: isolate;
-  min-height: min(78vh, 720px);
+  min-height: min(62vh, 560px);
   display: grid;
   align-items: center;
   justify-items: center;
-  padding: 56px 0;
+  padding: 48px 0 56px;
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(8,8,10,.72) 0%, rgba(8,8,10,.55) 45%, rgba(8,8,10,.72) 100%),
@@ -662,12 +666,13 @@ footer.footer,
   font-weight: 600;
 }
 
-/* Benefits */
+/* Benefits — below hero, not half-clipped on the first screen */
 .rp-benefits {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  margin-top: -36px;
+  margin-top: 28px;
+  margin-bottom: 8px;
   position: relative;
   z-index: 2;
 }
@@ -1553,7 +1558,7 @@ footer.footer,
   }
   .rp-mobile-bar .ui-btn { flex: 1; min-height: 42px; font-size: 13px; padding: 0 10px; }
 
-  .rp-hero { min-height: 560px; align-items: center; padding: 40px 0; }
+  .rp-hero { min-height: 480px; align-items: center; padding: 36px 0 44px; }
   .rp-benefits,
   .rp-reviews,
   .rp-products,
