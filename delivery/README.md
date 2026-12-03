@@ -7,7 +7,7 @@
 - Комплект: https://whiteeze.github.io/rippo-cart-prototype/
 - Прототип корзины: https://whiteeze.github.io/rippo-cart-prototype/prototype/?v=20261127f
 - Витрина / подбор: https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/index.html?v=20261203x
-- Комплект на авто (пример): https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/brand.html?mark=Toyota&model=Camry&v=20261203x
+- Комплект на авто (пример): https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/car-kit.html?mark=Toyota&model=Camry&v=20261203x
 
 ## Состав папки
 

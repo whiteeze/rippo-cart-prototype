@@ -14,7 +14,7 @@ https://whiteeze.github.io/rippo-cart-prototype/prototype/?v=20261127f
 
 Превью витрины / подбор:
 • Главная: https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/index.html?v=20261203x
-• Комплект на авто (пример Camry): https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/brand.html?mark=Toyota&model=Camry&v=20261203x
+• Комплект на авто (пример Camry): https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/car-kit.html?mark=Toyota&model=Camry&v=20261203x
 • Каталог: https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/catalog.html
 Подробный текст по витрине — в файле DELIVERY-LETTER-STOREFRONT.txt
 

@@ -9,7 +9,7 @@
 https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/index.html?v=20261203x
 
 Пример комплекта на машину (Toyota Camry — перед и зад на одном экране):
-https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/brand.html?mark=Toyota&model=Camry&v=20261203x
+https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/car-kit.html?mark=Toyota&model=Camry&v=20261203x
 
 Каталог марок:
 https://whiteeze.github.io/rippo-cart-prototype/site-theme/preview/catalog.html
