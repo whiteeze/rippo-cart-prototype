@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Каталог проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203a" />
-  <link rel="stylesheet" href="css/preview.css?v=20261203a" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203c" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203c" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -13,110 +13,83 @@
   <main class="rp-section rp-section--tight">
     <div class="rp-container">
       <nav class="rp-breadcrumbs" aria-label="Хлебные крошки">
-        <a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Каталог проставок</span>
+        <a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Каталог</span>
       </nav>
 
       <div class="rp-page-head">
         <div>
-          <h1>Каталог проставок</h1>
-          <p class="rp-muted" style="margin:6px 0 0">Путь: марка → модель → год. Дальше — только комплект вашего авто.</p>
+          <h1>Подбор проставок</h1>
+          <p class="rp-muted" style="margin:6px 0 0">Марка → модель → год. VIN не нужен — его почти никто не ищет с телефона.</p>
         </div>
         <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
       </div>
 
-      <section class="rp-vin" aria-labelledby="vin-title">
-        <div class="rp-vin__head">
-          <div>
-            <h2 class="rp-vin__title" id="vin-title">Найти проставку по VIN</h2>
-            <p class="rp-vin__text">Введите 17-значный VIN — подберём совместимые проставки под ваш автомобиль.</p>
-          </div>
-          <span class="rp-badge">Быстрый подбор</span>
-        </div>
-        <form class="rp-vin__form" id="vin-form" novalidate>
-          <label class="rp-vin__field">
-            <span class="rp-vin__label">VIN-номер</span>
-            <input
-              class="rp-input"
-              type="text"
-              name="vin"
-              id="vin-input"
-              maxlength="17"
-              minlength="17"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Например: XW8ZZZ61ZHG012345"
-              aria-describedby="vin-hint"
-              required
-            />
-          </label>
-          <button class="ui-btn ui-btn--primary rp-vin__submit" type="submit">Найти проставку</button>
-        </form>
-        <p class="rp-vin__hint" id="vin-hint">VIN обычно указан в ПТС, свидетельстве о регистрации или на стойке двери водителя.</p>
-        <div class="rp-vin__result" id="vin-result" hidden></div>
-      </section>
-
-      <p class="rp-vin__divider"><span>или подберите по марке</span></p>
-
-      <form class="rp-filter-avto" action="brand.html" method="get" onsubmit="return true;">
+      <!-- Ключевой блок: марка / модель / год -->
+      <form class="rp-filter-avto rp-filter-avto--hero" id="pick-form">
         <label class="rp-filter-avto__field">
           <span class="rp-filter-avto__label">Марка</span>
-          <select name="mark" id="filter-mark" aria-label="Марка">
-            <option value="">Марка</option>
+          <select name="mark" id="filter-mark" aria-label="Марка" required>
+            <option value="">Выберите марку</option>
           </select>
         </label>
         <label class="rp-filter-avto__field">
           <span class="rp-filter-avto__label">Модель</span>
-          <select name="model" id="filter-model" aria-label="Модель" disabled>
+          <select name="model" id="filter-model" aria-label="Модель" disabled required>
             <option value="">Модель</option>
           </select>
         </label>
         <label class="rp-filter-avto__field">
-          <span class="rp-filter-avto__label">Год / поколение</span>
-          <select name="generation" id="filter-generation" aria-label="Год / поколение" disabled>
+          <span class="rp-filter-avto__label">Год выпуска</span>
+          <select name="generation" id="filter-generation" aria-label="Год выпуска" disabled required>
             <option value="">Год / поколение</option>
           </select>
         </label>
-        <button class="ui-btn ui-btn--primary rp-filter-avto__submit" type="submit">Подобрать</button>
+        <button class="ui-btn ui-btn--primary rp-filter-avto__submit" type="submit">Подобрать комплект</button>
       </form>
 
-      <div class="rp-search" style="margin-top:18px">
-        <input type="search" data-brand-search placeholder="Быстрый поиск марки…" aria-label="Поиск марки" />
-        <button class="ui-btn ui-btn--secondary" type="button">Найти</button>
+      <div class="rp-catalog-split">
+        <div>
+          <h2 class="rp-section__title" style="font-size:18px;margin-bottom:8px">Или выберите марку</h2>
+          <label class="rp-search" style="max-width:100%;margin-bottom:12px">
+            <input type="search" id="brand-search" placeholder="Начните вводить марку…" aria-label="Поиск марки" />
+          </label>
+          <div class="rp-letter-bar" id="letter-bar" role="tablist" aria-label="Буквы"></div>
+          <div class="rp-brands-compact" id="brands" aria-label="Марки"></div>
+        </div>
       </div>
 
-      <div class="products-categories__grid rp-brands catalog" id="brands" aria-label="Марки автомобилей"></div>
+      <p class="rp-vin-footnote">
+        Редкий случай — нужен VIN? <a href="contacts.html">Напишите менеджеру</a>, подберём вручную. Отдельный поиск по VIN на сайте не делаем.
+      </p>
     </div>
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/brands.js?v=20261203a"></script>
-  <script src="js/models.js?v=20261203a"></script>
-  <script src="js/shell.js?v=20261203a"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261203a"></script>
+  <script src="js/brands.js?v=20261203c"></script>
+  <script src="js/models.js?v=20261203c"></script>
+  <script src="js/shell.js?v=20261203c"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203c"></script>
   <script>
     (function () {
       var brands = window.RIPPO_BRANDS || [];
       var modelsByMark = window.RIPPO_MODELS || {};
       var generations = window.RIPPO_GENERATIONS || {};
       var grid = document.getElementById("brands");
+      var letterBar = document.getElementById("letter-bar");
+      var search = document.getElementById("brand-search");
       var mark = document.getElementById("filter-mark");
       var model = document.getElementById("filter-model");
       var generation = document.getElementById("filter-generation");
-      var form = document.querySelector(".rp-filter-avto");
+      var form = document.getElementById("pick-form");
+      var activeLetter = "A";
 
       function letterOf(name) {
-        var ch = (name || "").charAt(0).toUpperCase();
-        return ch;
-      }
-
-      function slug(name) {
-        return encodeURIComponent(name);
+        return (name || "").charAt(0).toUpperCase();
       }
 
       function resetSelect(el, placeholder, enabled) {
         el.innerHTML = '<option value="">' + placeholder + "</option>";
         el.disabled = !enabled;
-        el.value = "";
       }
 
       function fillOptions(el, items) {
@@ -139,83 +112,82 @@
         resetSelect(model, "Модель", !!mark.value);
         resetSelect(generation, "Год / поколение", false);
         if (!mark.value) return;
-        var list = modelsByMark[mark.value] || [];
-        if (!list.length) list = ["Другая модель"];
-        fillOptions(model, list);
+        fillOptions(model, modelsByMark[mark.value] || ["Другая модель"]);
       });
 
       model.addEventListener("change", function () {
         resetSelect(generation, "Год / поколение", !!model.value);
         if (!model.value) return;
-        var key = mark.value + "|" + model.value;
-        var gens = generations[key] || ["Актуальное поколение"];
-        fillOptions(generation, gens);
+        fillOptions(generation, generations[mark.value + "|" + model.value] || ["Актуальное поколение"]);
       });
 
-      if (form) {
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          if (!mark.value) return;
-          if (mark.value && model.value && generation.value) {
-            location.href = "product.html?brand=" + encodeURIComponent(mark.value) +
-              "&model=" + encodeURIComponent(model.value) +
-              "&year=" + encodeURIComponent(generation.value);
-            return;
-          }
-          location.href = "brand.html?mark=" + encodeURIComponent(mark.value) +
-            (model.value ? "&model=" + encodeURIComponent(model.value) : "");
-        });
-      }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!(mark.value && model.value && generation.value)) return;
+        location.href = "product.html?brand=" + encodeURIComponent(mark.value) +
+          "&model=" + encodeURIComponent(model.value) +
+          "&year=" + encodeURIComponent(generation.value);
+      });
 
-      var last = "";
+      var letters = [];
       brands.forEach(function (b) {
         var L = letterOf(b);
-        if (L !== last) {
-          last = L;
-          var letter = document.createElement("div");
-          letter.className = "rp-brand-letter";
-          letter.setAttribute("data-brand-letter", L);
-          letter.textContent = L;
-          grid.appendChild(letter);
-        }
-        var a = document.createElement("a");
-        a.className = "products-categories__item rp-brand";
-        a.href = "brand.html?mark=" + slug(b);
-        a.setAttribute("data-brand-item", b.toLowerCase());
-        a.innerHTML = '<span class="products-categories__item-title">' + b + "</span>";
-        grid.appendChild(a);
+        if (letters.indexOf(L) < 0) letters.push(L);
+      });
+      if (letters.indexOf("T") >= 0) activeLetter = "T";
+      else activeLetter = letters[0] || "A";
+
+      letters.forEach(function (L) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rp-letter" + (L === activeLetter ? " is-active" : "");
+        btn.textContent = L;
+        btn.setAttribute("role", "tab");
+        btn.addEventListener("click", function () {
+          activeLetter = L;
+          search.value = "";
+          renderLetters();
+          renderBrands();
+        });
+        letterBar.appendChild(btn);
       });
 
-      // VIN lookup (preview demo)
-      var vinForm = document.getElementById("vin-form");
-      var vinInput = document.getElementById("vin-input");
-      var vinResult = document.getElementById("vin-result");
-      if (vinForm && vinInput && vinResult) {
-        vinInput.addEventListener("input", function () {
-          vinInput.value = vinInput.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, "").slice(0, 17);
-        });
-        vinForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var vin = vinInput.value.trim().toUpperCase();
-          vinResult.hidden = false;
-          vinResult.classList.remove("is-ok", "is-error");
-          if (vin.length !== 17) {
-            vinResult.classList.add("is-error");
-            vinResult.innerHTML = "<strong>Проверьте VIN</strong><p>Нужен полный 17-значный номер без пробелов и букв I, O, Q.</p>";
-            return;
-          }
-          // demo decode for preview
-          var demoMark = brands[Math.abs(vin.split("").reduce(function (s, ch) { return s + ch.charCodeAt(0); }, 0)) % brands.length] || "Toyota";
-          vinResult.classList.add("is-ok");
-          vinResult.innerHTML =
-            "<strong>По VIN найден автомобиль</strong>" +
-            "<p>VIN <code>" + vin + "</code> · ориентир: <b>" + demoMark + "</b>. Ниже — подходящие комплекты и консультация менеджера.</p>" +
-            '<div class="rp-vin__actions">' +
-            '<a class="ui-btn ui-btn--primary" href="brand.html?mark=' + encodeURIComponent(demoMark) + '&vin=' + encodeURIComponent(vin) + '">Смотреть проставки ' + demoMark + "</a>" +
-            '<a class="ui-btn ui-btn--secondary" href="contacts.html?vin=' + encodeURIComponent(vin) + '">Уточнить у специалиста</a>' +
-            "</div>";
+      function renderLetters() {
+        letterBar.querySelectorAll(".rp-letter").forEach(function (b) {
+          b.classList.toggle("is-active", b.textContent === activeLetter);
         });
       }
+
+      function renderBrands() {
+        var q = (search.value || "").trim().toLowerCase();
+        grid.innerHTML = "";
+        var list = brands.filter(function (b) {
+          if (q) return b.toLowerCase().indexOf(q) >= 0;
+          return letterOf(b) === activeLetter;
+        });
+        if (!list.length) {
+          grid.innerHTML = '<p class="rp-muted">Ничего не найдено</p>';
+          return;
+        }
+        list.forEach(function (b) {
+          var a = document.createElement("a");
+          a.className = "rp-brand-chip";
+          a.href = "brand.html?mark=" + encodeURIComponent(b);
+          a.textContent = b;
+          grid.appendChild(a);
+        });
+      }
+
+      search.addEventListener("input", function () {
+        if (search.value.trim()) {
+          letterBar.querySelectorAll(".rp-letter").forEach(function (b) { b.classList.remove("is-active"); });
+        } else {
+          renderLetters();
+        }
+        renderBrands();
+      });
+
+      renderBrands();
     })();
   </script>
 </body>

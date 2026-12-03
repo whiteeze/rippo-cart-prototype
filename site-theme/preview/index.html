@@ -4,56 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RIPPO — проставки для увеличения клиренса</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203a" />
-  <link rel="stylesheet" href="css/preview.css?v=20261203a" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203c" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203c" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
 
-  <!-- U1 / клиент: путь марка → модель → год с главной, без «пустой» полосы и разнобоя кнопок -->
   <section class="rp-hero rp-hero--select">
     <div class="rp-hero__inner">
       <p class="rp-hero__brand">RIPPO</p>
       <h1 class="rp-hero__title">Проставки под ваш автомобиль</h1>
-      <p class="rp-hero__text">Марка → модель → год выпуска. На одном экране — комплект на перед и зад, высоты можно выбрать разными.</p>
+      <p class="rp-hero__text">Знаете марку, модель и год — этого достаточно. За 3 шага откроется комплект только на вашу машину.</p>
 
-      <form class="rp-quickpick" action="product.html" method="get" aria-label="Подбор по автомобилю">
+      <form class="rp-quickpick" id="home-pick" action="product.html" method="get" aria-label="Подбор: марка, модель, год">
         <label>
           <span>Марка</span>
           <select name="brand" id="qp-brand" required>
-            <option value="">Выберите марку</option>
-            <option value="Toyota" selected>Toyota</option>
-            <option value="Hyundai">Hyundai</option>
-            <option value="Kia">Kia</option>
-            <option value="Volkswagen">Volkswagen</option>
-            <option value="Nissan">Nissan</option>
-            <option value="BMW">BMW</option>
-            <option value="Mercedes-Benz">Mercedes-Benz</option>
+            <option value="">Выберите</option>
           </select>
         </label>
         <label>
           <span>Модель</span>
-          <select name="model" id="qp-model" required>
-            <option value="Camry" selected>Camry</option>
-            <option value="RAV4">RAV4</option>
-            <option value="Corolla">Corolla</option>
+          <select name="model" id="qp-model" required disabled>
+            <option value="">Модель</option>
           </select>
         </label>
         <label>
           <span>Год выпуска</span>
-          <select name="year" id="qp-year" required>
-            <option value="2017-2022" selected>2017–2022 · IX (XV70)</option>
-            <option value="2011-2017">2011–2017 · VIII (XV50)</option>
-            <option value="2006-2011">2006–2011 · VII (XV40)</option>
+          <select name="year" id="qp-year" required disabled>
+            <option value="">Год</option>
           </select>
         </label>
         <button class="ui-btn ui-btn--primary" type="submit">Подобрать</button>
       </form>
 
-      <div class="rp-hero__actions">
-        <a class="ui-btn ui-btn--primary" href="catalog.html">Все марки</a>
-        <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
-      </div>
+      <p class="rp-hero__sublinks">
+        <a href="catalog.html">Все марки</a>
+        <span aria-hidden="true">·</span>
+        <a href="contacts.html">Консультация</a>
+      </p>
 
       <div class="rp-hero__facts">
         <span>Гарантия 5 лет</span>
@@ -65,24 +54,24 @@
 
   <section class="rp-section rp-section--tight">
     <div class="rp-container">
-      <h2 class="rp-section__title">Что ставят покупатели</h2>
-      <p class="rp-section__lead">Узнаваемая картинка продукта — не абстрактный фон.</p>
+      <h2 class="rp-section__title">Знакомый продукт</h2>
+      <p class="rp-section__lead">Проставки на стойки и под пружины — так их узнают покупатели.</p>
       <div class="rp-type-grid">
-        <a class="rp-type-card" href="catalog.html">
-          <img src="assets/banner-stoiki.png" alt="Проставки на стойки RIPPO" />
-        </a>
-        <a class="rp-type-card" href="catalog.html">
-          <img src="assets/banner-pruzhiny.png" alt="Проставки под пружины RIPPO" />
-        </a>
+        <figure class="rp-type-card">
+          <img src="assets/banner-stoiki.png" alt="Проставки на стойки RIPPO, оплата при получении" />
+        </figure>
+        <figure class="rp-type-card">
+          <img src="assets/banner-pruzhiny.png" alt="Проставки под пружины RIPPO, оплата при получении" />
+        </figure>
       </div>
     </div>
   </section>
 
   <section class="rp-section rp-section--tight" style="background:#fff;border-block:1px solid var(--rp-line)">
     <div class="rp-container">
-      <h2 class="rp-section__title">Как проставки меняют положение кузова</h2>
-      <p class="rp-section__lead">Перед и зад можно поднять на разную высоту — так выравнивают просевший кузов.</p>
-      <div class="rp-stance rp-reveal" aria-label="Схема изменения клиренса">
+      <h2 class="rp-section__title">Положение кузова и разная высота</h2>
+      <p class="rp-section__lead">Частый вопрос: можно ли ставить разную высоту на перед и зад? Да — и это видно на экране комплекта.</p>
+      <div class="rp-stance" aria-label="Схема изменения клиренса">
         <div class="rp-stance__car">
           <div class="rp-stance__body"></div>
           <div class="rp-stance__wheel rp-stance__wheel--f"></div>
@@ -92,8 +81,8 @@
         </div>
         <ul class="rp-stance__notes">
           <li><strong>Одинаковая высота</strong> — кузов поднимается ровно.</li>
-          <li><strong>Разная высота</strong> — можно компенсировать просадку одной оси (частый вопрос покупателей).</li>
-          <li>Конкретные мм выбираете уже на экране комплекта вашего авто.</li>
+          <li><strong>Разная высота</strong> — выравнивают просевший зад или перед.</li>
+          <li>На странице вашего авто выбираете мм для каждой оси отдельно.</li>
         </ul>
       </div>
     </div>
@@ -101,43 +90,78 @@
 
   <section class="rp-section">
     <div class="rp-container">
-      <h2 class="rp-section__title">Пока решаете — ответы на частые сомнения</h2>
-      <p class="rp-section__lead">Как помогут и не навредят ли автомобилю.</p>
+      <h2 class="rp-section__title">Пока решаете — коротко по делу</h2>
+      <p class="rp-section__lead">Без витрины чужих машин. Только ответы, которые нужны перед заказом.</p>
       <div class="rp-faq">
         <div class="rp-faq__item is-open">
           <button class="rp-faq__q" type="button">Как проставки мне помогут?</button>
-          <div class="rp-faq__a">Вернут клиренс при просевших пружинах или аккуратно поднимут заводской просвет на 20–50 мм. Меньше зацепов днищем и ударов на ямах.</div>
+          <div class="rp-faq__a">Вернут клиренс при просевших пружинах или аккуратно поднимут просвет на 20–50 мм. Меньше зацепов днищем и ударов на ямах.</div>
         </div>
         <div class="rp-faq__item">
-          <button class="rp-faq__q" type="button">Не навредят ли подвеске и ходовым?</button>
-          <div class="rp-faq__a">При высоте в допустимом диапазоне для модели (углы приводов, шланги, геометрия) подвеска работает штатно. Максимум без переделки — индивидуально; при сомнении подскажем по вашей комплектации.</div>
+          <button class="rp-faq__q" type="button">Не навредят ли машине?</button>
+          <div class="rp-faq__a">В допустимом диапазоне для модели (приводы, шланги, геометрия) подвеска работает штатно. Максимум без переделки — индивидуально; при сомнении подскажем.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">Не ухудшится ли управляемость?</button>
+          <div class="rp-faq__a">При умеренном подъёме и клиренсе близком к заводскому поведение остаётся предсказуемым. Чрезмерный подъём смещает центр тяжести — поэтому высоту подбираем по модели, а не «на глаз».</div>
         </div>
         <div class="rp-faq__item">
           <button class="rp-faq__q" type="button">Можно ли разную высоту на перед и зад?</button>
-          <div class="rp-faq__a">Да. Комплект на каждую ось выбирается отдельно — на экране подбора это видно сразу.</div>
+          <div class="rp-faq__a">Да. Комплект на каждую ось выбирается отдельно на одном экране подбора.</div>
         </div>
       </div>
-      <p style="margin-top:16px"><a class="ui-btn ui-btn--secondary" href="faq.html">Все вопросы</a></p>
     </div>
   </section>
 
   <div data-shell-footer></div>
-  <script src="js/shell.js?v=20261203a"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261203a"></script>
-  <script src="js/brands.js?v=20261203a"></script>
-  <script src="js/models.js?v=20261203a"></script>
+  <script src="js/shell.js?v=20261203c"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203c"></script>
+  <script src="js/brands.js?v=20261203c"></script>
+  <script src="js/models.js?v=20261203c"></script>
   <script>
     (function () {
+      var brands = window.RIPPO_BRANDS || [];
+      var modelsByMark = window.RIPPO_MODELS || {};
+      var generations = window.RIPPO_GENERATIONS || {};
       var brand = document.getElementById("qp-brand");
       var model = document.getElementById("qp-model");
-      if (!brand || !model || !window.RIPPO_MODELS) return;
-      function fillModels() {
-        var list = RIPPO_MODELS[brand.value] || ["Camry"];
-        model.innerHTML = list.slice(0, 40).map(function (m) {
-          return "<option value=\"" + m + "\">" + m + "</option>";
-        }).join("");
+      var year = document.getElementById("qp-year");
+
+      brands.forEach(function (b) {
+        var o = document.createElement("option");
+        o.value = b;
+        o.textContent = b;
+        brand.appendChild(o);
+      });
+
+      function reset(el, label, on) {
+        el.innerHTML = "<option value=\"\">" + label + "</option>";
+        el.disabled = !on;
       }
-      brand.addEventListener("change", fillModels);
+
+      brand.addEventListener("change", function () {
+        reset(model, "Модель", !!brand.value);
+        reset(year, "Год", false);
+        if (!brand.value) return;
+        (modelsByMark[brand.value] || []).forEach(function (m) {
+          var o = document.createElement("option");
+          o.value = m;
+          o.textContent = m;
+          model.appendChild(o);
+        });
+      });
+
+      model.addEventListener("change", function () {
+        reset(year, "Год", !!model.value);
+        if (!model.value) return;
+        var list = generations[brand.value + "|" + model.value] || ["Актуальное поколение"];
+        list.forEach(function (y) {
+          var o = document.createElement("option");
+          o.value = y;
+          o.textContent = y;
+          year.appendChild(o);
+        });
+      });
     })();
   </script>
 </body>
