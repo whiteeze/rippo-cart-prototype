@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203t" />
-  <link rel="stylesheet" href="css/preview.css?v=20261203t" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203u" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203u" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -23,9 +23,9 @@
       <div class="rp-page-head">
         <div>
           <h1 id="brand-title">Выберите модель</h1>
-          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Сначала укажите авто — покажем только совместимые проставки.</p>
+          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Сначала укажите авто — покажем комплект под вашу машину.</p>
         </div>
-        <a class="ui-btn ui-btn--secondary" href="contacts.html">Помочь с подбором</a>
+        <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
       </div>
 
       <div class="rp-fit" id="brand-fit" hidden>
@@ -46,19 +46,42 @@
         <div class="rp-filters" role="list" id="brand-model-list" aria-label="Модели марки"></div>
       </section>
 
-      <div class="rp-products" id="brand-products" style="margin-top:22px" hidden></div>
+      <section class="rp-kit" id="brand-kit" hidden>
+        <p class="rp-kit__hint">Высоту переда и зада выбирайте отдельно. Часто зад делают на другую высоту — это нормально для выравнивания кузова.</p>
 
-      <div class="rp-empty" id="brand-empty" hidden>
-        <p>Для этой комплектации пока нет готовых карточек в демо. Оставьте заявку — подберём проставки вручную.</p>
-        <a class="ui-btn ui-btn--primary" href="contacts.html">Запросить подбор</a>
-      </div>
+        <div class="rp-kit__axes">
+          <article class="rp-axis" data-axis="front">
+            <h2 class="rp-axis__title">Передние проставки</h2>
+            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан</p>
+            <div class="rp-heights" role="radiogroup" aria-label="Высота переда" data-axis-heights="front"></div>
+          </article>
+
+          <article class="rp-axis" data-axis="rear">
+            <h2 class="rp-axis__title">Задние проставки</h2>
+            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан</p>
+            <div class="rp-heights" role="radiogroup" aria-label="Высота зада" data-axis-heights="rear"></div>
+          </article>
+        </div>
+
+        <div class="rp-kit-summary">
+          <div class="rp-kit-summary__text">
+            <strong id="kit-summary-line">Перед 30 мм + зад 20 мм</strong>
+            <span class="rp-muted" id="kit-summary-price">Итого: 4 590 ₽</span>
+          </div>
+          <div class="rp-kit-summary__actions">
+            <a class="ui-btn ui-btn--secondary" id="kit-front-only" href="#">Только перед</a>
+            <a class="ui-btn ui-btn--secondary" id="kit-rear-only" href="#">Только зад</a>
+            <a class="ui-btn ui-btn--primary" id="kit-both" href="#">В корзину оба</a>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/models.js?v=20261203t"></script>
-  <script src="js/shell.js?v=20261203t"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261203t"></script>
+  <script src="js/models.js?v=20261203u"></script>
+  <script src="js/shell.js?v=20261203u"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203u"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -67,6 +90,19 @@
       var generation = params.get("generation") || "";
       var modification = params.get("modification") || "";
       var models = (window.RIPPO_MODELS && mark && window.RIPPO_MODELS[mark]) || [];
+
+      var FRONT = [
+        { mm: 20, price: 2090 },
+        { mm: 30, price: 2600 },
+        { mm: 40, price: 3080 }
+      ];
+      var REAR = [
+        { mm: 20, price: 1990 },
+        { mm: 30, price: 2400 },
+        { mm: 40, price: 2880 }
+      ];
+
+      var selected = { front: 30, rear: 20 };
 
       var crumbMark = document.getElementById("brand-crumb-mark");
       var crumbModelWrap = document.getElementById("brand-crumb-model-wrap");
@@ -79,99 +115,72 @@
       var modelPick = document.getElementById("brand-model-pick");
       var modelSelect = document.getElementById("brand-model-select");
       var modelList = document.getElementById("brand-model-list");
-      var products = document.getElementById("brand-products");
-      var empty = document.getElementById("brand-empty");
+      var kit = document.getElementById("brand-kit");
+      var summaryLine = document.getElementById("kit-summary-line");
+      var summaryPrice = document.getElementById("kit-summary-price");
+      var btnBoth = document.getElementById("kit-both");
+      var btnFront = document.getElementById("kit-front-only");
+      var btnRear = document.getElementById("kit-rear-only");
 
       function carLabel() {
-        var parts = [mark, model, generation, modification].filter(Boolean);
-        return parts.join(" · ");
+        return [mark, model, generation, modification].filter(Boolean).join(" · ");
       }
 
-      function skuSeed(axis) {
-        var n = 100;
-        var s = (mark + model + axis).toLowerCase();
-        for (var i = 0; i < s.length; i++) n = (n + s.charCodeAt(i) * (i + 3)) % 800;
-        return "R-" + (100 + n);
+      function formatPrice(n) {
+        return n.toLocaleString("ru-RU") + " ₽";
       }
 
-      function productHref(axis) {
+      function findOption(list, mm) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].mm === mm) return list[i];
+        }
+        return list[0];
+      }
+
+      function cartHref(mode) {
         var q = new URLSearchParams();
         if (mark) q.set("mark", mark);
         if (model) q.set("model", model);
         if (generation) q.set("generation", generation);
         if (modification) q.set("modification", modification);
-        q.set("axis", axis);
-        return "product.html?" + q.toString();
+        if (mode === "front" || mode === "both") q.set("front", String(selected.front));
+        if (mode === "rear" || mode === "both") q.set("rear", String(selected.rear));
+        q.set("kit", mode);
+        return "../../prototype/index.html?" + q.toString();
       }
 
-      function cardHtml(item) {
-        var badges = item.badges.map(function (b) {
-          var soft = b === "В наличии" ? " rp-product-card__badge--soft" : "";
-          var dark = b === "Комплект" ? " rp-product-card__badge--dark" : "";
-          return '<span class="rp-product-card__badge' + soft + dark + '">' + b + "</span>";
-        }).join("");
-        var tags = item.tags.map(function (t) {
-          var pay = t.indexOf("Оплата") === 0 ? " rp-product-card__tag--pay" : "";
-          return '<span class="rp-product-card__tag' + pay + '">' + t + "</span>";
-        }).join("");
-        return (
-          '<article class="rp-product-card">' +
-            '<a class="rp-product-card__media" href="' + item.href + '">' +
-              '<div class="rp-product-card__badges">' + badges + "</div>" +
-              '<img src="assets/rippo-prostavka-photo.png?v=3" alt="' + item.alt + '" />' +
-            "</a>" +
-            '<div class="rp-product-card__body">' +
-              '<span class="rp-product-card__sku">Артикул: ' + item.sku + "</span>" +
-              '<a class="rp-product-card__title" href="' + item.href + '">' + item.title + "</a>" +
-              '<p class="rp-product-card__meta">' + item.meta + "</p>" +
-              '<div class="rp-product-card__tags">' + tags + "</div>" +
-              '<div class="rp-product-card__foot">' +
-                '<span class="rp-price">' + item.price + "</span>" +
-                '<a class="ui-btn ui-btn--primary" href="' + item.href + '" style="min-height:42px;padding:0 14px">Смотреть</a>' +
-              "</div>" +
-            "</div>" +
-          "</article>"
-        );
+      function updateSummary() {
+        var front = findOption(FRONT, selected.front);
+        var rear = findOption(REAR, selected.rear);
+        var total = front.price + rear.price;
+        summaryLine.textContent = "Перед " + front.mm + " мм + зад " + rear.mm + " мм";
+        summaryPrice.textContent = "Итого комплектов: " + formatPrice(total);
+        btnBoth.href = cartHref("both");
+        btnFront.href = cartHref("front");
+        btnRear.href = cartHref("rear");
       }
 
-      function buildProducts() {
-        var genPart = generation ? " " + generation : "";
-        var base = mark + " " + model + genPart;
-        return [
-          {
-            axis: "front",
-            sku: skuSeed("front"),
-            title: "Передние проставки " + base,
-            meta: "Высота 20–40 мм · полиуретан СКУ-ПФЛ-100",
-            price: "от 1 490 ₽",
-            alt: "Передние проставки",
-            badges: ["Гарантия 5 лет", "В наличии"],
-            tags: ["Передняя ось", "Подбор высоты", "Оплата проставок при получении"],
-            href: productHref("front")
-          },
-          {
-            axis: "rear",
-            sku: skuSeed("rear"),
-            title: "Задние проставки " + base,
-            meta: "Высота 20–30 мм · полиуретан",
-            price: "от 1 350 ₽",
-            alt: "Задние проставки",
-            badges: ["Гарантия 5 лет"],
-            tags: ["Задняя ось", "Подбор высоты", "Оплата проставок при получении"],
-            href: productHref("rear")
-          },
-          {
-            axis: "kit",
-            sku: skuSeed("kit"),
-            title: "Комплект проставок " + base,
-            meta: "Перед + зад · рекомендуемый набор",
-            price: "от 2 700 ₽",
-            alt: "Комплект проставок",
-            badges: ["Гарантия 5 лет", "Комплект"],
-            tags: ["Перед + зад", "Хит", "Оплата проставок при получении"],
-            href: productHref("kit")
-          }
-        ];
+      function renderHeights(axis, list, defaultMm) {
+        var root = document.querySelector('[data-axis-heights="' + axis + '"]');
+        root.innerHTML = "";
+        list.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rp-height" + (opt.mm === defaultMm ? " is-active" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", opt.mm === defaultMm ? "true" : "false");
+          btn.innerHTML = "<span>" + opt.mm + " мм</span><strong>" + formatPrice(opt.price) + "</strong>";
+          btn.addEventListener("click", function () {
+            selected[axis] = opt.mm;
+            root.querySelectorAll(".rp-height").forEach(function (el) {
+              var on = el === btn;
+              el.classList.toggle("is-active", on);
+              el.setAttribute("aria-checked", on ? "true" : "false");
+            });
+            updateSummary();
+          });
+          root.appendChild(btn);
+        });
       }
 
       function goModel(nextModel) {
@@ -194,7 +203,7 @@
       if (!model) {
         document.title = "Модели " + mark + " — RIPPO";
         title.textContent = "Выберите модель " + mark;
-        lead.textContent = "Покажем проставки только для выбранной модели — без чужих авто.";
+        lead.textContent = "Дальше соберём комплект только под эту модель.";
         modelPick.hidden = false;
         models.forEach(function (m) {
           var opt = document.createElement("option");
@@ -215,24 +224,21 @@
         return;
       }
 
-      document.title = "Проставки " + mark + " " + model + " — RIPPO";
+      document.title = "Комплект " + mark + " " + model + " — RIPPO";
       crumbModelWrap.hidden = false;
       crumbModel.textContent = model;
-      title.textContent = "Проставки для " + mark + " " + model;
-      lead.textContent = generation || modification
-        ? ("Только комплекты под " + carLabel() + ".")
-        : ("Только позиции для " + mark + " " + model + " — без других моделей марки.");
+      title.textContent = "Комплект для " + mark + " " + model;
+      lead.textContent = modification
+        ? (modification + " · подбор по осям")
+        : "Подбор по осям — перед и зад на одном экране.";
       fit.hidden = false;
       fitName.textContent = carLabel();
       change.href = "brand.html?mark=" + encodeURIComponent(mark);
 
-      var items = buildProducts();
-      if (!items.length) {
-        empty.hidden = false;
-        return;
-      }
-      products.hidden = false;
-      products.innerHTML = items.map(cardHtml).join("");
+      kit.hidden = false;
+      renderHeights("front", FRONT, selected.front);
+      renderHeights("rear", REAR, selected.rear);
+      updateSummary();
     })();
   </script>
 </body>
