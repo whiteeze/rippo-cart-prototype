@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203v" />
-  <link rel="stylesheet" href="css/preview.css?v=20261203v" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203w" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203w" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -47,37 +47,6 @@
       </section>
 
       <section class="rp-kit" id="brand-kit" hidden>
-        <div class="rp-stance" id="kit-stance" aria-live="polite">
-          <p class="rp-stance__answer">
-            <strong>Разную высоту ставить можно.</strong>
-            Перед и зад выбираются отдельно — так меняют положение кузова и выравнивают авто при разной просадке пружин.
-          </p>
-          <div class="rp-stance__stage" id="kit-stance-stage">
-            <svg class="rp-stance__svg" viewBox="0 0 420 168" role="img" aria-labelledby="stance-title">
-              <title id="stance-title">Схема положения кузова при выбранных высотах</title>
-              <line class="rp-stance__ground" x1="24" y1="132" x2="396" y2="132" />
-              <g class="rp-stance__wheel" transform="translate(96 118)">
-                <circle r="14" />
-                <circle r="5" class="rp-stance__hub" />
-              </g>
-              <g class="rp-stance__wheel" transform="translate(324 118)">
-                <circle r="14" />
-                <circle r="5" class="rp-stance__hub" />
-              </g>
-              <rect class="rp-stance__spacer" id="stance-spacer-front" x="84" y="98" width="24" height="20" rx="3" />
-              <rect class="rp-stance__spacer" id="stance-spacer-rear" x="312" y="108" width="24" height="10" rx="3" />
-              <g id="stance-body">
-                <path class="rp-stance__shell" d="M70 78 H150 L178 48 H268 L300 78 H350 V98 H70 Z" />
-              </g>
-              <text class="rp-stance__mm" id="stance-mm-front" x="96" y="92" text-anchor="middle">+30</text>
-              <text class="rp-stance__mm" id="stance-mm-rear" x="324" y="102" text-anchor="middle">+20</text>
-              <text class="rp-stance__axis-label" x="96" y="156" text-anchor="middle">Перед</text>
-              <text class="rp-stance__axis-label" x="324" y="156" text-anchor="middle">Зад</text>
-            </svg>
-          </div>
-          <p class="rp-stance__readout" id="kit-stance-readout">Перед +30 мм · зад +20 мм</p>
-        </div>
-
         <div class="rp-kit__axes">
           <article class="rp-axis" data-axis="front">
             <h2 class="rp-axis__title">Передние проставки</h2>
@@ -108,9 +77,9 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/models.js?v=20261203v"></script>
-  <script src="js/shell.js?v=20261203v"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261203v"></script>
+  <script src="js/models.js?v=20261203w"></script>
+  <script src="js/shell.js?v=20261203w"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203w"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -145,12 +114,6 @@
       var modelSelect = document.getElementById("brand-model-select");
       var modelList = document.getElementById("brand-model-list");
       var kit = document.getElementById("brand-kit");
-      var stanceReadout = document.getElementById("kit-stance-readout");
-      var spacerFront = document.getElementById("stance-spacer-front");
-      var spacerRear = document.getElementById("stance-spacer-rear");
-      var stanceBody = document.getElementById("stance-body");
-      var stanceMmFront = document.getElementById("stance-mm-front");
-      var stanceMmRear = document.getElementById("stance-mm-rear");
       var summaryLine = document.getElementById("kit-summary-line");
       var summaryPrice = document.getElementById("kit-summary-price");
       var btnBoth = document.getElementById("kit-both");
@@ -184,46 +147,6 @@
         return "../../prototype/index.html?" + q.toString();
       }
 
-      function spacerGeom(mm) {
-        var h = 8 + mm * 0.55;
-        return { h: h, y: 118 - h };
-      }
-
-      function updateStance() {
-        var front = spacerGeom(selected.front);
-        var rear = spacerGeom(selected.rear);
-        if (spacerFront) {
-          spacerFront.setAttribute("height", String(front.h));
-          spacerFront.setAttribute("y", String(front.y));
-        }
-        if (spacerRear) {
-          spacerRear.setAttribute("height", String(rear.h));
-          spacerRear.setAttribute("y", String(rear.y));
-        }
-        if (stanceMmFront) {
-          stanceMmFront.textContent = "+" + selected.front;
-          stanceMmFront.setAttribute("y", String(front.y - 6));
-        }
-        if (stanceMmRear) {
-          stanceMmRear.textContent = "+" + selected.rear;
-          stanceMmRear.setAttribute("y", String(rear.y - 6));
-        }
-        if (stanceBody) {
-          var avgLift = (front.h + rear.h) / 2 - 14;
-          var tilt = (selected.front - selected.rear) * -0.14;
-          stanceBody.setAttribute(
-            "transform",
-            "translate(0 " + (-avgLift).toFixed(2) + ") rotate(" + tilt.toFixed(2) + " 210 98)"
-          );
-        }
-        if (stanceReadout) {
-          var note = selected.front === selected.rear
-            ? "Одинаковая высота — кузов поднимается ровно."
-            : "Разная высота — кузов меняет положение (выравнивание).";
-          stanceReadout.textContent = "Перед +" + selected.front + " мм · зад +" + selected.rear + " мм. " + note;
-        }
-      }
-
       function updateSummary() {
         var front = findOption(FRONT, selected.front);
         var rear = findOption(REAR, selected.rear);
@@ -233,7 +156,6 @@
         btnBoth.href = cartHref("both");
         btnFront.href = cartHref("front");
         btnRear.href = cartHref("rear");
-        updateStance();
       }
 
       function renderHeights(axis, list, defaultMm) {
