@@ -592,19 +592,23 @@ footer.footer,
 .rp-hero {
   position: relative;
   isolation: isolate;
-  min-height: min(62vh, 560px);
+  min-height: min(64vh, 620px);
   display: grid;
   align-items: center;
-  padding: 48px 0 56px;
+  padding: 56px 0;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 70% 80% at 78% 50%, rgba(253,239,57,.08), transparent 55%),
-    linear-gradient(135deg, #0b0b0e 0%, #141418 48%, #0c0c10 100%);
   color: #fff;
 }
 
-.rp-hero--product {
+.rp-hero--scene {
   text-align: left;
+  background-color: #08080a;
+  background-image:
+    linear-gradient(90deg, rgba(8,8,10,.88) 0%, rgba(8,8,10,.72) 34%, rgba(8,8,10,.28) 62%, rgba(8,8,10,.22) 100%),
+    url("../assets/rippo-hero-strut-v3.jpg");
+  background-repeat: no-repeat;
+  background-position: 72% center;
+  background-size: cover;
 }
 
 .rp-hero__inner {
@@ -612,49 +616,11 @@ footer.footer,
   margin-inline: auto;
 }
 
-.rp-hero__inner--split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 28px 40px;
-  align-items: center;
-  max-width: none;
-}
-
 .rp-hero__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 560px;
-}
-
-.rp-hero__media {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 320px;
-  padding: 18px 12px;
-  box-sizing: border-box;
-}
-
-.rp-hero__media::before {
-  content: "";
-  position: absolute;
-  inset: 16% 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(253,239,57,.14), transparent 68%);
-  filter: blur(8px);
-  pointer-events: none;
-}
-
-.rp-hero__media img {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 460px);
-  height: auto;
-  max-height: 380px;
-  object-fit: contain;
-  object-position: center;
-  filter: drop-shadow(0 18px 40px rgba(0,0,0,.45));
+  max-width: 540px;
 }
 
 .rp-hero__brand {
@@ -1602,27 +1568,14 @@ footer.footer,
   .rp-mobile-bar .ui-btn { flex: 1; min-height: 42px; font-size: 13px; padding: 0 10px; }
 
   .rp-hero {
-    min-height: 0;
-    padding: 36px 0 44px;
+    min-height: 520px;
+    padding: 40px 0 48px;
   }
-  .rp-hero__inner--split {
-    grid-template-columns: 1fr;
-    gap: 18px;
+  .rp-hero--scene {
+    background-position: 78% center;
   }
   .rp-hero__copy {
-    max-width: none;
-    text-align: center;
-    align-items: center;
-  }
-  .rp-hero__actions,
-  .rp-hero__facts { justify-content: center; }
-  .rp-hero__media {
-    order: -1;
-    min-height: 0;
-  }
-  .rp-hero__media img {
-    width: min(100%, 340px);
-    max-height: 260px;
+    max-width: 34ch;
   }
   .rp-benefits,
   .rp-reviews,
