@@ -118,6 +118,8 @@
   }
 
   function initBrandSearch() {
+    // Catalog page has its own letter/search browser
+    if (qs("[data-brand-browser]")) return;
     var input = qs("[data-brand-search]");
     if (!input) return;
     var items = qsa("[data-brand-item]");

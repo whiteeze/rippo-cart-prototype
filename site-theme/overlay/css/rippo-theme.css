@@ -966,8 +966,13 @@ footer.footer,
   margin-bottom: 22px;
 }
 
-/* VIN lookup */
-.rp-vin {
+.rp-search--brands {
+  grid-template-columns: 1fr;
+  margin-bottom: 12px;
+}
+
+/* Catalog pick by make / model */
+.rp-pick {
   background: #fff;
   border: 1px solid var(--rp-line);
   border-radius: var(--rp-radius);
@@ -976,7 +981,7 @@ footer.footer,
   box-shadow: var(--rp-shadow-sm);
 }
 
-.rp-vin__head {
+.rp-pick__head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -985,120 +990,27 @@ footer.footer,
   margin-bottom: 16px;
 }
 
-.rp-vin__title {
+.rp-pick__title {
   margin: 0 0 6px;
   font-size: clamp(18px, 2vw, 22px);
   letter-spacing: -0.02em;
 }
 
-.rp-vin__text {
+.rp-pick__text {
   margin: 0;
   max-width: 56ch;
   color: var(--rp-muted);
   font-size: 14px;
 }
 
-.rp-vin__form {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  align-items: end;
-}
-
-.rp-vin__field {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-
-.rp-vin__label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--rp-muted);
-}
-
-.rp-vin__form input {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.rp-vin__submit {
-  min-width: 180px;
-}
-
-.rp-vin__hint {
-  margin: 10px 0 0;
-  font-size: 12px;
-  color: var(--rp-muted);
-}
-
-.rp-vin__result {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--rp-line);
-  background: #f7f7fb;
-}
-
-.rp-vin__result.is-ok {
-  border-color: #c8e6c9;
-  background: #f1f8f2;
-}
-
-.rp-vin__result.is-error {
-  border-color: #ffcdd2;
-  background: #fff5f5;
-}
-
-.rp-vin__result strong {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.rp-vin__result p {
-  margin: 0;
-  font-size: 14px;
-  color: #333;
-}
-
-.rp-vin__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.rp-vin__divider {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 8px 0 16px;
-  color: var(--rp-muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.rp-vin__divider::before,
-.rp-vin__divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--rp-line);
-}
-
-.rp-vin__divider span {
-  white-space: nowrap;
-}
-
-/* Filter strip like rippo.ru/katalog-prostavok/ */
+/* Filter strip: mark → model → generation → modification */
 .rp-filter-avto {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   gap: 10px;
   align-items: end;
   padding: 14px;
-  margin-bottom: 8px;
+  margin: 0;
   background: var(--rp-yellow-soft);
   border: 1px solid #efe48a;
   border-radius: 14px;
@@ -1123,7 +1035,76 @@ footer.footer,
 
 .rp-filter-avto__submit {
   min-width: 140px;
-  background: #fff !important;
+}
+
+/* Compact brand browser (letter / search instead of endless page) */
+.rp-brands-browser {
+  margin-top: 8px;
+}
+
+.rp-brands-browser__head {
+  margin-bottom: 12px;
+}
+
+.rp-brands-browser__title {
+  margin: 0 0 4px;
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -0.02em;
+}
+
+.rp-brands-browser__text {
+  margin: 0;
+  color: var(--rp-muted);
+  font-size: 14px;
+}
+
+.rp-az {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.rp-az__btn {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--rp-line);
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.rp-az__btn:hover:not(:disabled) {
+  border-color: #111;
+  background: #fffdf0;
+}
+
+.rp-az__btn.is-active {
+  background: var(--rp-yellow);
+  border-color: #111;
+}
+
+.rp-az__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rp-az__btn[data-az="popular"] {
+  min-width: auto;
+  padding: 0 12px;
+}
+
+.rp-brands-meta {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rp-muted);
 }
 
 .products-categories__grid,
@@ -1133,6 +1114,11 @@ footer.footer,
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px 14px;
   align-items: start;
+}
+
+.rp-brands--compact {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .products-categories__item,
@@ -1148,6 +1134,12 @@ footer.footer,
   font-weight: 600;
   font-size: 14px;
   transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.rp-brands--compact .rp-brand {
+  min-height: 40px;
+  padding: 6px 10px;
+  font-size: 13px;
 }
 
 .products-categories__item-title {
@@ -1521,12 +1513,11 @@ footer.footer,
   .products-categories__grid,
   .rp-brands,
   .catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rp-brands--compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .rp-filter-avto {
     grid-template-columns: 1fr 1fr;
   }
   .rp-filter-avto__submit { grid-column: 1 / -1; width: 100%; }
-  .rp-vin__form { grid-template-columns: 1fr; }
-  .rp-vin__submit { width: 100%; }
   .rp-footer__grid { grid-template-columns: 1fr 1fr; }
   .rp-split,
   .rp-pdp { grid-template-columns: 1fr; }
@@ -1572,6 +1563,15 @@ footer.footer,
   .rp-contact-grid,
   .rp-footer__grid,
   .rp-pdp__trust { grid-template-columns: 1fr; }
+  .rp-brands--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-az {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .rp-az__btn { flex: 0 0 auto; }
   .rp-filter-avto { grid-template-columns: 1fr; }
 
   .rp-benefits { margin-top: 16px; }
