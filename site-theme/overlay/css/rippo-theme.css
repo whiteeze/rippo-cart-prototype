@@ -598,9 +598,14 @@ footer.footer,
   justify-items: center;
   padding: 48px 0 56px;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(8,8,10,.72) 0%, rgba(8,8,10,.55) 45%, rgba(8,8,10,.72) 100%),
-    url("../assets/rippo-hero-bg-v2.jpg") center/cover no-repeat;
+  background-color: #08080a;
+  background-image:
+    linear-gradient(105deg, rgba(8,8,10,.84) 0%, rgba(8,8,10,.58) 38%, rgba(8,8,10,.25) 70%, rgba(8,8,10,.35) 100%),
+    url("../assets/rippo-hero-bg-v2.jpg");
+  background-repeat: no-repeat;
+  /* Fit full spacer height; nudge product left of the right edge */
+  background-position: 88% center;
+  background-size: auto 100%;
   color: #fff;
   text-align: center;
 }
@@ -1558,7 +1563,13 @@ footer.footer,
   }
   .rp-mobile-bar .ui-btn { flex: 1; min-height: 42px; font-size: 13px; padding: 0 10px; }
 
-  .rp-hero { min-height: 480px; align-items: center; padding: 36px 0 44px; }
+  .rp-hero {
+    min-height: 480px;
+    align-items: center;
+    padding: 36px 0 44px;
+    background-position: 80% center;
+    background-size: auto 100%;
+  }
   .rp-benefits,
   .rp-reviews,
   .rp-products,
