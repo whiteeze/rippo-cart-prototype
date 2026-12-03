@@ -4,21 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Каталог проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261201u" />
-  <link rel="stylesheet" href="css/preview.css?v=20261201j" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203a" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203a" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
 
-  <main class="rp-section">
+  <main class="rp-section rp-section--tight">
     <div class="rp-container">
       <nav class="rp-breadcrumbs" aria-label="Хлебные крошки">
         <a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Каталог проставок</span>
       </nav>
 
       <div class="rp-page-head">
-        <h1>Каталог проставок</h1>
-        <a class="ui-btn ui-btn--primary" href="contacts.html">Консультация специалиста</a>
+        <div>
+          <h1>Каталог проставок</h1>
+          <p class="rp-muted" style="margin:6px 0 0">Путь: марка → модель → год. Дальше — только комплект вашего авто.</p>
+        </div>
+        <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
       </div>
 
       <section class="rp-vin" aria-labelledby="vin-title">
@@ -68,18 +71,12 @@
           </select>
         </label>
         <label class="rp-filter-avto__field">
-          <span class="rp-filter-avto__label">Поколение</span>
-          <select name="generation" id="filter-generation" aria-label="Поколение" disabled>
-            <option value="">Поколение</option>
+          <span class="rp-filter-avto__label">Год / поколение</span>
+          <select name="generation" id="filter-generation" aria-label="Год / поколение" disabled>
+            <option value="">Год / поколение</option>
           </select>
         </label>
-        <label class="rp-filter-avto__field">
-          <span class="rp-filter-avto__label">Модификация</span>
-          <select name="modification" id="filter-modification" aria-label="Модификация" disabled>
-            <option value="">Модификация</option>
-          </select>
-        </label>
-        <button class="ui-btn ui-btn--secondary rp-filter-avto__submit" type="submit">Подобрать</button>
+        <button class="ui-btn ui-btn--primary rp-filter-avto__submit" type="submit">Подобрать</button>
       </form>
 
       <div class="rp-search" style="margin-top:18px">
@@ -92,10 +89,10 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/brands.js?v=20261201v"></script>
-  <script src="js/models.js?v=20261201v"></script>
-  <script src="js/shell.js?v=20261201v"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261201v"></script>
+  <script src="js/brands.js?v=20261203a"></script>
+  <script src="js/models.js?v=20261203a"></script>
+  <script src="js/shell.js?v=20261203a"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203a"></script>
   <script>
     (function () {
       var brands = window.RIPPO_BRANDS || [];
@@ -105,7 +102,7 @@
       var mark = document.getElementById("filter-mark");
       var model = document.getElementById("filter-model");
       var generation = document.getElementById("filter-generation");
-      var modification = document.getElementById("filter-modification");
+      var form = document.querySelector(".rp-filter-avto");
 
       function letterOf(name) {
         var ch = (name || "").charAt(0).toUpperCase();
@@ -131,7 +128,6 @@
         });
       }
 
-      // fill mark select
       brands.forEach(function (b) {
         var opt = document.createElement("option");
         opt.value = b;
@@ -141,8 +137,7 @@
 
       mark.addEventListener("change", function () {
         resetSelect(model, "Модель", !!mark.value);
-        resetSelect(generation, "Поколение", false);
-        resetSelect(modification, "Модификация", false);
+        resetSelect(generation, "Год / поколение", false);
         if (!mark.value) return;
         var list = modelsByMark[mark.value] || [];
         if (!list.length) list = ["Другая модель"];
@@ -150,22 +145,27 @@
       });
 
       model.addEventListener("change", function () {
-        resetSelect(generation, "Поколение", !!model.value);
-        resetSelect(modification, "Модификация", false);
+        resetSelect(generation, "Год / поколение", !!model.value);
         if (!model.value) return;
         var key = mark.value + "|" + model.value;
-        var gens = generations[key] || [];
-        if (!gens.length) {
-          gens = ["Все поколения", "Актуальное поколение"];
-        }
+        var gens = generations[key] || ["Актуальное поколение"];
         fillOptions(generation, gens);
       });
 
-      generation.addEventListener("change", function () {
-        resetSelect(modification, "Модификация", !!generation.value);
-        if (!generation.value) return;
-        fillOptions(modification, ["Седан", "Хэтчбек", "Универсал", "Кроссовер", "Внедорожник", "Другая"]);
-      });
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!mark.value) return;
+          if (mark.value && model.value && generation.value) {
+            location.href = "product.html?brand=" + encodeURIComponent(mark.value) +
+              "&model=" + encodeURIComponent(model.value) +
+              "&year=" + encodeURIComponent(generation.value);
+            return;
+          }
+          location.href = "brand.html?mark=" + encodeURIComponent(mark.value) +
+            (model.value ? "&model=" + encodeURIComponent(model.value) : "");
+        });
+      }
 
       var last = "";
       brands.forEach(function (b) {

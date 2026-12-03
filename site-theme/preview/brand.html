@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Проставки Toyota — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261201y" />
-  <link rel="stylesheet" href="css/preview.css?v=20261201j" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203a" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203a" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
 
-  <main class="rp-section">
+  <main class="rp-section rp-section--tight">
     <div class="rp-container">
       <nav class="rp-breadcrumbs" aria-label="Хлебные крошки">
         <a href="index.html">Главная</a><span aria-hidden="true">/</span>
@@ -21,220 +21,79 @@
       <div class="rp-page-head">
         <div>
           <h1 id="brand-title">Проставки для Toyota</h1>
-          <p class="rp-muted" style="margin:8px 0 0">Выберите модель — покажем подходящие комплекты передней и задней оси.</p>
+          <p class="rp-muted" style="margin:8px 0 0">Выберите модель и год — откроется только комплект этого авто (перед + зад).</p>
         </div>
         <a class="ui-btn ui-btn--secondary" href="contacts.html">Помочь с подбором</a>
       </div>
 
-      <div class="rp-filters" role="list" id="brand-chips">
-        <button class="rp-chip is-active" type="button" data-model="">Все модели</button>
-      </div>
-
-      <label class="rp-search" style="max-width:420px">
-        <select aria-label="Модель" id="brand-model-select">
-          <option value="">Модель</option>
-        </select>
+      <label class="rp-search" style="max-width:420px;margin-bottom:16px">
+        <input type="search" id="model-filter" placeholder="Найти модель…" aria-label="Найти модель" />
       </label>
 
-      <div class="rp-products" style="margin-top:22px">
-        <article class="rp-product-card">
-          <a class="rp-product-card__media" href="product.html">
-            <div class="rp-product-card__badges">
-              <span class="rp-product-card__badge">Гарантия 5 лет</span>
-              <span class="rp-product-card__badge rp-product-card__badge--soft">В наличии</span>
-            </div>
-            <img src="assets/rippo-prostavka-photo.png?v=3" alt="Проставки Camry" />
-          </a>
-          <div class="rp-product-card__body">
-            <span class="rp-product-card__sku">Артикул: R-182</span>
-            <a class="rp-product-card__title" href="product.html">Передние проставки Toyota Camry IX (XV70) 2017–2022</a>
-            <p class="rp-product-card__meta">Высота 30 мм · полиуретан СКУ-ПФЛ-100</p>
-            <div class="rp-product-card__tags">
-              <span class="rp-product-card__tag">Передняя ось</span>
-              <span class="rp-product-card__tag">+30 мм</span>
-              <span class="rp-product-card__tag rp-product-card__tag--pay">Оплата проставок при получении</span>
-            </div>
-            <div class="rp-product-card__foot">
-              <span class="rp-price">1 890 ₽</span>
-              <a class="ui-btn ui-btn--primary" href="product.html" style="min-height:42px;padding:0 14px">Смотреть</a>
-            </div>
-          </div>
-        </article>
-        <article class="rp-product-card">
-          <a class="rp-product-card__media" href="product.html">
-            <div class="rp-product-card__badges">
-              <span class="rp-product-card__badge">Гарантия 5 лет</span>
-            </div>
-            <img src="assets/rippo-prostavka-photo.png?v=3" alt="Проставки RAV4" />
-          </a>
-          <div class="rp-product-card__body">
-            <span class="rp-product-card__sku">Артикул: R-204</span>
-            <a class="rp-product-card__title" href="product.html">Задние проставки Toyota RAV4 V (XA50)</a>
-            <p class="rp-product-card__meta">Высота 20 мм · полиуретан</p>
-            <div class="rp-product-card__tags">
-              <span class="rp-product-card__tag">Задняя ось</span>
-              <span class="rp-product-card__tag">+20 мм</span>
-              <span class="rp-product-card__tag rp-product-card__tag--pay">Оплата проставок при получении</span>
-            </div>
-            <div class="rp-product-card__foot">
-              <span class="rp-price">1 350 ₽</span>
-              <a class="ui-btn ui-btn--primary" href="product.html" style="min-height:42px;padding:0 14px">Смотреть</a>
-            </div>
-          </div>
-        </article>
-        <article class="rp-product-card">
-          <a class="rp-product-card__media" href="product.html">
-            <div class="rp-product-card__badges">
-              <span class="rp-product-card__badge">Гарантия 5 лет</span>
-              <span class="rp-product-card__badge rp-product-card__badge--dark">Комплект</span>
-            </div>
-            <img src="assets/rippo-prostavka-photo.png?v=3" alt="Комплект Prado" />
-          </a>
-          <div class="rp-product-card__body">
-            <span class="rp-product-card__sku">Артикул: R-311</span>
-            <a class="rp-product-card__title" href="product.html">Комплект проставок Toyota Land Cruiser Prado 150</a>
-            <p class="rp-product-card__meta">Перед 30 мм / зад 20 мм</p>
-            <div class="rp-product-card__tags">
-              <span class="rp-product-card__tag">Перед + зад</span>
-              <span class="rp-product-card__tag">Хит</span>
-              <span class="rp-product-card__tag rp-product-card__tag--pay">Оплата проставок при получении</span>
-            </div>
-            <div class="rp-product-card__foot">
-              <span class="rp-price">3 240 ₽</span>
-              <a class="ui-btn ui-btn--primary" href="product.html" style="min-height:42px;padding:0 14px">Смотреть</a>
-            </div>
-          </div>
-        </article>
-        <article class="rp-product-card">
-          <a class="rp-product-card__media" href="product.html">
-            <div class="rp-product-card__badges">
-              <span class="rp-product-card__badge">Гарантия 5 лет</span>
-              <span class="rp-product-card__badge rp-product-card__badge--soft">В наличии</span>
-            </div>
-            <img src="assets/rippo-prostavka-photo.png?v=3" alt="Corolla" />
-          </a>
-          <div class="rp-product-card__body">
-            <span class="rp-product-card__sku">Артикул: R-155</span>
-            <a class="rp-product-card__title" href="product.html">Передние проставки Toyota Corolla XII</a>
-            <p class="rp-product-card__meta">Высота 20 мм · полиуретан</p>
-            <div class="rp-product-card__tags">
-              <span class="rp-product-card__tag">Передняя ось</span>
-              <span class="rp-product-card__tag">+20 мм</span>
-              <span class="rp-product-card__tag rp-product-card__tag--pay">Оплата проставок при получении</span>
-            </div>
-            <div class="rp-product-card__foot">
-              <span class="rp-price">1 490 ₽</span>
-              <a class="ui-btn ui-btn--primary" href="product.html" style="min-height:42px;padding:0 14px">Смотреть</a>
-            </div>
-          </div>
-        </article>
-        <article class="rp-product-card">
-          <a class="rp-product-card__media" href="product.html">
-            <div class="rp-product-card__badges">
-              <span class="rp-product-card__badge">Гарантия 5 лет</span>
-            </div>
-            <img src="assets/rippo-prostavka-photo.png?v=3" alt="Highlander" />
-          </a>
-          <div class="rp-product-card__body">
-            <span class="rp-product-card__sku">Артикул: R-268</span>
-            <a class="rp-product-card__title" href="product.html">Задние проставки Toyota Highlander</a>
-            <p class="rp-product-card__meta">Высота 30 мм · полиуретан</p>
-            <div class="rp-product-card__tags">
-              <span class="rp-product-card__tag">Задняя ось</span>
-              <span class="rp-product-card__tag">+30 мм</span>
-              <span class="rp-product-card__tag rp-product-card__tag--pay">Оплата проставок при получении</span>
-            </div>
-            <div class="rp-product-card__foot">
-              <span class="rp-price">1 890 ₽</span>
-              <a class="ui-btn ui-btn--primary" href="product.html" style="min-height:42px;padding:0 14px">Смотреть</a>
-            </div>
-          </div>
-        </article>
-        <article class="rp-product-card">
-          <a class="rp-product-card__media" href="product.html">
-            <div class="rp-product-card__badges">
-              <span class="rp-product-card__badge">Гарантия 5 лет</span>
-              <span class="rp-product-card__badge rp-product-card__badge--dark">Комплект</span>
-            </div>
-            <img src="assets/rippo-prostavka-photo.png?v=3" alt="Alphard" />
-          </a>
-          <div class="rp-product-card__body">
-            <span class="rp-product-card__sku">Артикул: R-290</span>
-            <a class="rp-product-card__title" href="product.html">Комплект проставок Toyota Alphard</a>
-            <p class="rp-product-card__meta">Перед / зад · подбор высоты</p>
-            <div class="rp-product-card__tags">
-              <span class="rp-product-card__tag">Перед + зад</span>
-              <span class="rp-product-card__tag">Под заказ</span>
-              <span class="rp-product-card__tag rp-product-card__tag--pay">Оплата проставок при получении</span>
-            </div>
-            <div class="rp-product-card__foot">
-              <span class="rp-price">от 2 700 ₽</span>
-              <a class="ui-btn ui-btn--primary" href="product.html" style="min-height:42px;padding:0 14px">Смотреть</a>
-            </div>
-          </div>
-        </article>
+      <div class="rp-model-grid" id="model-grid" role="list"></div>
+
+      <div class="rp-year-panel" id="year-panel" hidden>
+        <h2 id="year-title">Год выпуска</h2>
+        <p class="rp-muted">После выбора года — экран комплекта только для этой машины.</p>
+        <div class="rp-year-list" id="year-list"></div>
       </div>
     </div>
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/models.js?v=20261201v"></script>
-  <script src="js/shell.js?v=20261201v"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261201v"></script>
+  <script src="js/models.js?v=20261203a"></script>
+  <script src="js/shell.js?v=20261203a"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203a"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
       var mark = params.get("mark") || "Toyota";
-      var selectedModel = params.get("model") || "";
-      var models = (window.RIPPO_MODELS && window.RIPPO_MODELS[mark]) || [];
+      var models = (window.RIPPO_MODELS && window.RIPPO_MODELS[mark]) || ["Camry", "RAV4", "Corolla"];
+      var gens = window.RIPPO_GENERATIONS || {};
       document.title = "Проставки " + mark + " — RIPPO";
-      var crumb = document.getElementById("brand-crumb");
-      var title = document.getElementById("brand-title");
-      var chips = document.getElementById("brand-chips");
-      var select = document.getElementById("brand-model-select");
-      if (crumb) crumb.textContent = mark;
-      if (title) title.textContent = "Проставки для " + mark;
+      document.getElementById("brand-crumb").textContent = mark;
+      document.getElementById("brand-title").textContent = "Проставки для " + mark;
 
-      var popular = models.slice(0, 8);
-      popular.forEach(function (m) {
-        var btn = document.createElement("button");
-        btn.className = "rp-chip" + (selectedModel === m ? " is-active" : "");
-        btn.type = "button";
-        btn.setAttribute("data-model", m);
-        btn.textContent = m;
-        chips.appendChild(btn);
-      });
-      if (selectedModel) {
-        var all = chips.querySelector('[data-model=""]');
-        if (all) all.classList.remove("is-active");
-      }
+      var grid = document.getElementById("model-grid");
+      var yearPanel = document.getElementById("year-panel");
+      var yearList = document.getElementById("year-list");
+      var yearTitle = document.getElementById("year-title");
+      var filter = document.getElementById("model-filter");
+      var activeModel = "";
 
-      models.forEach(function (m) {
-        var opt = document.createElement("option");
-        opt.value = m;
-        opt.textContent = m;
-        if (selectedModel === m) opt.selected = true;
-        select.appendChild(opt);
-      });
-
-      function setModel(m) {
-        selectedModel = m || "";
-        select.value = selectedModel;
-        chips.querySelectorAll(".rp-chip").forEach(function (c) {
-          c.classList.toggle("is-active", (c.getAttribute("data-model") || "") === selectedModel);
+      function renderModels(q) {
+        var qq = (q || "").toLowerCase();
+        grid.innerHTML = "";
+        models.filter(function (m) { return !qq || m.toLowerCase().indexOf(qq) >= 0; }).forEach(function (m) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rp-model-tile" + (activeModel === m ? " is-active" : "");
+          btn.textContent = m;
+          btn.addEventListener("click", function () { pickModel(m); });
+          grid.appendChild(btn);
         });
       }
 
-      chips.addEventListener("click", function (e) {
-        var chip = e.target.closest(".rp-chip");
-        if (!chip) return;
-        setModel(chip.getAttribute("data-model") || "");
-      });
-      select.addEventListener("change", function () {
-        setModel(select.value);
-      });
+      function pickModel(m) {
+        activeModel = m;
+        renderModels(filter.value);
+        yearTitle.textContent = mark + " " + m + " — год / поколение";
+        yearPanel.hidden = false;
+        var list = gens[mark + "|" + m] || ["Актуальное поколение"];
+        yearList.innerHTML = "";
+        list.forEach(function (y) {
+          var a = document.createElement("a");
+          a.className = "ui-btn ui-btn--secondary";
+          a.href = "product.html?brand=" + encodeURIComponent(mark) + "&model=" + encodeURIComponent(m) + "&year=" + encodeURIComponent(y);
+          a.textContent = y;
+          yearList.appendChild(a);
+        });
+        yearPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      filter.addEventListener("input", function () { renderModels(filter.value); });
+      renderModels("");
     })();
   </script>
 </body>
 </html>
-

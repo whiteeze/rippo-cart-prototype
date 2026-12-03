@@ -4,137 +4,141 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RIPPO — проставки для увеличения клиренса</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261201u" />
-  <link rel="stylesheet" href="css/preview.css?v=20261201j" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme.css?v=20261203a" />
+  <link rel="stylesheet" href="css/preview.css?v=20261203a" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
 
-  <section class="rp-hero">
+  <!-- U1 / клиент: путь марка → модель → год с главной, без «пустой» полосы и разнобоя кнопок -->
+  <section class="rp-hero rp-hero--select">
     <div class="rp-hero__inner">
       <p class="rp-hero__brand">RIPPO</p>
-      <h1 class="rp-hero__title">Проставки для увеличения клиренса</h1>
-      <p class="rp-hero__text">Поднимаем дорожный просвет на 20–50 мм. Полиуретан, подбор под вашу модель, доставка по России и оплата при получении.</p>
+      <h1 class="rp-hero__title">Проставки под ваш автомобиль</h1>
+      <p class="rp-hero__text">Марка → модель → год выпуска. На одном экране — комплект на перед и зад, высоты можно выбрать разными.</p>
+
+      <form class="rp-quickpick" action="product.html" method="get" aria-label="Подбор по автомобилю">
+        <label>
+          <span>Марка</span>
+          <select name="brand" id="qp-brand" required>
+            <option value="">Выберите марку</option>
+            <option value="Toyota" selected>Toyota</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Kia">Kia</option>
+            <option value="Volkswagen">Volkswagen</option>
+            <option value="Nissan">Nissan</option>
+            <option value="BMW">BMW</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+          </select>
+        </label>
+        <label>
+          <span>Модель</span>
+          <select name="model" id="qp-model" required>
+            <option value="Camry" selected>Camry</option>
+            <option value="RAV4">RAV4</option>
+            <option value="Corolla">Corolla</option>
+          </select>
+        </label>
+        <label>
+          <span>Год выпуска</span>
+          <select name="year" id="qp-year" required>
+            <option value="2017-2022" selected>2017–2022 · IX (XV70)</option>
+            <option value="2011-2017">2011–2017 · VIII (XV50)</option>
+            <option value="2006-2011">2006–2011 · VII (XV40)</option>
+          </select>
+        </label>
+        <button class="ui-btn ui-btn--primary" type="submit">Подобрать</button>
+      </form>
+
       <div class="rp-hero__actions">
-        <a class="ui-btn ui-btn--primary" href="catalog.html">Подобрать проставки</a>
-        <a class="ui-btn ui-btn--ghost" href="contacts.html" style="color:#fff;border-color:rgba(255,255,255,.35)">Консультация</a>
+        <a class="ui-btn ui-btn--primary" href="catalog.html">Все марки</a>
+        <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
       </div>
+
       <div class="rp-hero__facts">
-        <span>От 1 350 ₽ / комплект</span>
         <span>Гарантия 5 лет</span>
-        <span>В наличии на большинство авто</span>
+        <span>Оплата при получении</span>
+        <span>Доставка по РФ</span>
       </div>
     </div>
   </section>
 
-  <div class="rp-container">
-    <div class="rp-benefits rp-reveal">
-      <article class="rp-benefit">
-        <img src="assets/rippo-camry-clirens.jpg?v=1" alt="Увеличение клиренса" />
-        <h3>Увеличение клиренса 20–50 мм</h3>
-        <p>Компенсация просевших пружин или аккуратный подъём заводского просвета без переделки подвески.</p>
-      </article>
-      <article class="rp-benefit">
-        <img src="assets/rippo-camry-comfort.jpg?v=1" alt="Комфорт" />
-        <h3>Больше комфорта</h3>
-        <p>Меньше ударов и зацепов на ямах, бордюрах и разбитом покрытии — подвеска работает ближе к штатному режиму.</p>
-      </article>
-      <article class="rp-benefit">
-        <img src="assets/rippo-camry-rear.jpg?v=1" alt="Защита днища" />
-        <h3>Меньше повреждений днища</h3>
-        <p>Защита, бамперы и низ кузова реже цепляют препятствия — особенно на повседневных маршрутах.</p>
-      </article>
-    </div>
-  </div>
-
-  <section class="rp-section">
-    <div class="rp-container rp-split">
-      <div class="rp-reveal">
-        <span class="rp-badge">Материал СКУ-ПФЛ-100</span>
-        <h2 class="rp-section__title" style="margin-top:12px">Проставки увеличения клиренса RIPPO</h2>
-        <p class="rp-section__lead">Устанавливаются на большинство моделей. Возвращают высоту при просадке пружин и помогают низким авто на плохих дорогах.</p>
-        <ul class="rp-checklist">
-          <li>Не боятся влаги и песчано-солевых смесей</li>
-          <li>Эластичность для поглощения вибраций</li>
-          <li>Без коррозии и устойчивы к нефтепродуктам</li>
-          <li>Долгий срок службы — не растрескиваются и не тянутся</li>
-        </ul>
-        <p style="margin-top:18px"><a class="ui-btn ui-btn--primary" href="catalog.html">Открыть каталог</a></p>
-      </div>
-      <div class="rp-split__media rp-split__media--cutout rp-reveal">
-        <img src="assets/rippo-prostavka-photo.png?v=3" alt="Проставки RIPPO" />
+  <section class="rp-section rp-section--tight">
+    <div class="rp-container">
+      <h2 class="rp-section__title">Что ставят покупатели</h2>
+      <p class="rp-section__lead">Узнаваемая картинка продукта — не абстрактный фон.</p>
+      <div class="rp-type-grid">
+        <a class="rp-type-card" href="catalog.html">
+          <img src="assets/banner-stoiki.png" alt="Проставки на стойки RIPPO" />
+        </a>
+        <a class="rp-type-card" href="catalog.html">
+          <img src="assets/banner-pruzhiny.png" alt="Проставки под пружины RIPPO" />
+        </a>
       </div>
     </div>
   </section>
 
   <section class="rp-section rp-section--tight" style="background:#fff;border-block:1px solid var(--rp-line)">
     <div class="rp-container">
-      <h2 class="rp-section__title">До и после установки</h2>
-      <p class="rp-section__lead">Слева — заводской клиренс, справа — после установки проставок.</p>
-      <figure class="rp-compare-duo rp-reveal" aria-label="Сравнение до и после">
-        <img src="assets/rippo-compare-duo.jpg?v=4" alt="Две машины: до и после установки проставок" />
-        <figcaption>
-          <span>До</span>
-          <span>После</span>
-        </figcaption>
-      </figure>
+      <h2 class="rp-section__title">Как проставки меняют положение кузова</h2>
+      <p class="rp-section__lead">Перед и зад можно поднять на разную высоту — так выравнивают просевший кузов.</p>
+      <div class="rp-stance rp-reveal" aria-label="Схема изменения клиренса">
+        <div class="rp-stance__car">
+          <div class="rp-stance__body"></div>
+          <div class="rp-stance__wheel rp-stance__wheel--f"></div>
+          <div class="rp-stance__wheel rp-stance__wheel--r"></div>
+          <div class="rp-stance__gap rp-stance__gap--f"><span>перед</span></div>
+          <div class="rp-stance__gap rp-stance__gap--r"><span>зад</span></div>
+        </div>
+        <ul class="rp-stance__notes">
+          <li><strong>Одинаковая высота</strong> — кузов поднимается ровно.</li>
+          <li><strong>Разная высота</strong> — можно компенсировать просадку одной оси (частый вопрос покупателей).</li>
+          <li>Конкретные мм выбираете уже на экране комплекта вашего авто.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="rp-section">
     <div class="rp-container">
-      <div class="rp-page-head">
-        <div>
-          <h2 class="rp-section__title">Отзывы клиентов</h2>
-          <p class="rp-section__lead" style="margin-bottom:0">Качество подтверждается гарантией 5 лет и отзывами покупателей.</p>
-        </div>
-        <a class="ui-btn ui-btn--secondary" href="reviews.html">Все отзывы</a>
-      </div>
-      <div class="rp-reviews">
-        <article class="rp-review rp-reveal">
-          <div class="rp-review__top"><span class="rp-review__name">Макс</span><span class="rp-review__date">15.10.2026</span></div>
-          <div class="rp-review__stars">★★★★★</div>
-          <p>Всё отлично, спасибо! Проконсультировали при покупке. Советую — отличная вещь.</p>
-        </article>
-        <article class="rp-review rp-reveal">
-          <div class="rp-review__top"><span class="rp-review__name">Евгений</span><span class="rp-review__date">14.10.2026</span></div>
-          <div class="rp-review__stars">★★★★★</div>
-          <p>Пневмобаллоны встали как родные на Chevrolet Orlando. Упаковка на высоте, доставка супер.</p>
-        </article>
-        <article class="rp-review rp-reveal">
-          <div class="rp-review__top"><span class="rp-review__name">Валентина</span><span class="rp-review__date">12.10.2026</span></div>
-          <div class="rp-review__stars">★★★★★</div>
-          <p>Всё подошло, машина поднялась с 69 до 74 см. Рекомендую.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="rp-section" style="padding-top:0">
-    <div class="rp-container">
-      <h2 class="rp-section__title">Частые вопросы</h2>
-      <p class="rp-section__lead">Коротко о высоте, безопасности и выборе материала.</p>
+      <h2 class="rp-section__title">Пока решаете — ответы на частые сомнения</h2>
+      <p class="rp-section__lead">Как помогут и не навредят ли автомобилю.</p>
       <div class="rp-faq">
         <div class="rp-faq__item is-open">
-          <button class="rp-faq__q" type="button">Зачем ставят проставки увеличения клиренса?</button>
-          <div class="rp-faq__a">Пружины со временем проседают — клиренс падает, появляются зацепы днищем. Проставки возвращают высоту ближе к заводским параметрам без замены оригинальных пружин.</div>
+          <button class="rp-faq__q" type="button">Как проставки мне помогут?</button>
+          <div class="rp-faq__a">Вернут клиренс при просевших пружинах или аккуратно поднимут заводской просвет на 20–50 мм. Меньше зацепов днищем и ударов на ямах.</div>
         </div>
         <div class="rp-faq__item">
-          <button class="rp-faq__q" type="button">Какой высоты ставить проставки?</button>
-          <div class="rp-faq__a">Максимум зависит от модели: углы приводов, длина шлангов, геометрия подвески. Обычно ориентир — до 40 мм без переделки; менеджер поможет подобрать высоту под ваш авто.</div>
+          <button class="rp-faq__q" type="button">Не навредят ли подвеске и ходовым?</button>
+          <div class="rp-faq__a">При высоте в допустимом диапазоне для модели (углы приводов, шланги, геометрия) подвеска работает штатно. Максимум без переделки — индивидуально; при сомнении подскажем по вашей комплектации.</div>
         </div>
         <div class="rp-faq__item">
-          <button class="rp-faq__q" type="button">Полиуретан или алюминий?</button>
-          <div class="rp-faq__a">Оба решают задачу при качественном изготовлении. Плюс полиуретана — нет коррозии, особенно в регионах с реагентами.</div>
+          <button class="rp-faq__q" type="button">Можно ли разную высоту на перед и зад?</button>
+          <div class="rp-faq__a">Да. Комплект на каждую ось выбирается отдельно — на экране подбора это видно сразу.</div>
         </div>
       </div>
-      <p style="margin-top:16px"><a href="faq.html">Все вопросы и ответы →</a></p>
+      <p style="margin-top:16px"><a class="ui-btn ui-btn--secondary" href="faq.html">Все вопросы</a></p>
     </div>
   </section>
 
   <div data-shell-footer></div>
-  <script src="js/shell.js?v=20261201g"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261201g"></script>
+  <script src="js/shell.js?v=20261203a"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261203a"></script>
+  <script src="js/brands.js?v=20261203a"></script>
+  <script src="js/models.js?v=20261203a"></script>
+  <script>
+    (function () {
+      var brand = document.getElementById("qp-brand");
+      var model = document.getElementById("qp-model");
+      if (!brand || !model || !window.RIPPO_MODELS) return;
+      function fillModels() {
+        var list = RIPPO_MODELS[brand.value] || ["Camry"];
+        model.innerHTML = list.slice(0, 40).map(function (m) {
+          return "<option value=\"" + m + "\">" + m + "</option>";
+        }).join("");
+      }
+      brand.addEventListener("change", fillModels);
+    })();
+  </script>
 </body>
 </html>
-
