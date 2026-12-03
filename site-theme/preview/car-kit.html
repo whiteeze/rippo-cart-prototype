@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261203z2" />
-  <link rel="stylesheet" href="css/preview.css?v=20261203z2" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v4.css?v=20261204a" />
+  <link rel="stylesheet" href="css/preview.css?v=20261204a" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -23,7 +23,7 @@
       <div class="rp-page-head">
         <div>
           <h1 id="brand-title">Выберите модель</h1>
-          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Подбор работает для всех марок и моделей из каталога — не только Camry.</p>
+          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Подбор работает для всех марок и моделей из каталога.</p>
         </div>
         <a class="ui-btn ui-btn--secondary" href="contacts.html">Консультация</a>
       </div>
@@ -48,16 +48,30 @@
 
       <section class="rp-kit" id="brand-kit" hidden>
         <div class="rp-kit__axes">
-          <article class="rp-axis" data-axis="front">
-            <h2 class="rp-axis__title">Передние проставки</h2>
-            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан · под вашу модель</p>
-            <div class="rp-heights" role="radiogroup" aria-label="Высота переда" data-axis-heights="front"></div>
+          <article class="rp-axis rp-axis--card" data-axis="front">
+            <div class="rp-axis__media">
+              <img src="assets/rippo-prostavka-photo.png?v=5" alt="Передние проставки RIPPO" />
+            </div>
+            <div class="rp-axis__body">
+              <span class="rp-axis__badge">Передняя ось</span>
+              <h2 class="rp-axis__title" id="axis-front-title">Передние проставки</h2>
+              <p class="rp-axis__meta">2 шт + крепёж · полиуретан</p>
+              <div class="rp-heights" role="radiogroup" aria-label="Высота переда" data-axis-heights="front"></div>
+              <div class="rp-axis__price" id="axis-front-price">2 600 ₽</div>
+            </div>
           </article>
 
-          <article class="rp-axis" data-axis="rear">
-            <h2 class="rp-axis__title">Задние проставки</h2>
-            <p class="rp-axis__meta">Комплект на ось: 2 шт + крепёж · полиуретан · под вашу модель</p>
-            <div class="rp-heights" role="radiogroup" aria-label="Высота зада" data-axis-heights="rear"></div>
+          <article class="rp-axis rp-axis--card" data-axis="rear">
+            <div class="rp-axis__media">
+              <img src="assets/rippo-prostavka-3d-close.jpg?v=5" alt="Задние проставки RIPPO" />
+            </div>
+            <div class="rp-axis__body">
+              <span class="rp-axis__badge">Задняя ось</span>
+              <h2 class="rp-axis__title" id="axis-rear-title">Задние проставки</h2>
+              <p class="rp-axis__meta">2 шт + крепёж · полиуретан</p>
+              <div class="rp-heights" role="radiogroup" aria-label="Высота зада" data-axis-heights="rear"></div>
+              <div class="rp-axis__price" id="axis-rear-price">1 990 ₽</div>
+            </div>
           </article>
         </div>
 
@@ -77,9 +91,9 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/models.js?v=20261203z2"></script>
-  <script src="js/shell.js?v=20261203z2"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261203z2"></script>
+  <script src="js/models.js?v=20261204a"></script>
+  <script src="js/shell.js?v=20261204a"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261204a"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -116,6 +130,10 @@
       var kit = document.getElementById("brand-kit");
       var summaryLine = document.getElementById("kit-summary-line");
       var summaryPrice = document.getElementById("kit-summary-price");
+      var frontTitle = document.getElementById("axis-front-title");
+      var rearTitle = document.getElementById("axis-rear-title");
+      var frontPrice = document.getElementById("axis-front-price");
+      var rearPrice = document.getElementById("axis-rear-price");
       var btnBoth = document.getElementById("kit-both");
       var btnFront = document.getElementById("kit-front-only");
       var btnRear = document.getElementById("kit-rear-only");
@@ -151,6 +169,8 @@
         var front = findOption(FRONT, selected.front);
         var rear = findOption(REAR, selected.rear);
         var total = front.price + rear.price;
+        if (frontPrice) frontPrice.textContent = formatPrice(front.price);
+        if (rearPrice) rearPrice.textContent = formatPrice(rear.price);
         summaryLine.textContent = "Перед " + front.mm + " мм + зад " + rear.mm + " мм";
         summaryPrice.textContent = "Итого комплектов: " + formatPrice(total);
         btnBoth.href = cartHref("both");
@@ -229,10 +249,12 @@
       title.textContent = "Комплект для " + mark + " " + model;
       lead.textContent = modification
         ? (modification + " · подбор по осям")
-        : "Подбор по осям — перед и зад на одном экране.";
+        : "Перед и зад на одном экране — выберите высоту.";
       fit.hidden = false;
       fitName.textContent = carLabel();
       change.href = "car-kit.html?mark=" + encodeURIComponent(mark);
+      if (frontTitle) frontTitle.textContent = "Передние проставки " + mark + " " + model;
+      if (rearTitle) rearTitle.textContent = "Задние проставки " + mark + " " + model;
 
       kit.hidden = false;
       renderHeights("front", FRONT, selected.front);

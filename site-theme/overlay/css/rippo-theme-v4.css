@@ -1095,7 +1095,7 @@ footer.footer,
 .rp-kit__axes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 16px;
 }
 
 .rp-axis {
@@ -1106,25 +1106,70 @@ footer.footer,
   overflow: hidden;
 }
 
+.rp-axis--card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.rp-axis__media {
+  background: #f6f6f8;
+  border-bottom: 1px solid var(--rp-line);
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.rp-axis__media img {
+  width: min(100%, 280px);
+  height: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.rp-axis__body {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  align-content: start;
+}
+
+.rp-axis__badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--rp-yellow);
+  border: 1px solid #111;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .rp-axis__title {
   margin: 0;
-  padding: 12px 14px;
-  background: var(--rp-yellow);
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .rp-axis__meta {
   margin: 0;
-  padding: 10px 14px 0;
   color: var(--rp-muted);
   font-size: 13px;
+}
+
+.rp-axis__price {
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .rp-heights {
   display: grid;
   gap: 8px;
-  padding: 12px 14px 14px;
 }
 
 .rp-height {
