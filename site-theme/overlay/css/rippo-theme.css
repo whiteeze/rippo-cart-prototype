@@ -603,9 +603,9 @@ footer.footer,
     linear-gradient(105deg, rgba(8,8,10,.84) 0%, rgba(8,8,10,.58) 38%, rgba(8,8,10,.25) 70%, rgba(8,8,10,.35) 100%),
     url("../assets/rippo-hero-bg-v2.jpg");
   background-repeat: no-repeat;
-  /* Fit full spacer height; nudge product left of the right edge */
-  background-position: 88% center;
-  background-size: auto 100%;
+  /* Slightly smaller than full height so bolts/spring aren't clipped */
+  background-position: 90% center;
+  background-size: auto 86%;
   color: #fff;
   text-align: center;
 }
@@ -1567,8 +1567,8 @@ footer.footer,
     min-height: 480px;
     align-items: center;
     padding: 36px 0 44px;
-    background-position: 80% center;
-    background-size: auto 100%;
+    background-position: 85% center;
+    background-size: auto 82%;
   }
   .rp-benefits,
   .rp-reviews,
