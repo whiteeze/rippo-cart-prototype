@@ -131,7 +131,21 @@
     ].join("\n");
   }
 
+  function injectMadeInStyles() {
+    if (document.getElementById("rp-made-in-style")) return;
+    var style = document.createElement("style");
+    style.id = "rp-made-in-style";
+    style.textContent =
+      ".rp-made-in{display:block;flex:1 1 auto;min-width:0;margin:0 20px;text-align:center;" +
+      "font-size:clamp(18px,2.1vw,28px);font-weight:800;letter-spacing:.01em;line-height:1.15;color:#111}" +
+      ".header-mobole-row-01 .rp-made-in{margin:0 10px;font-size:14px;text-align:right}" +
+      ".rp-made-in__flag,.rp-made-in__text{display:none!important}" +
+      "@media (max-width:900px){.rp-made-in{margin:0 8px;font-size:15px}}";
+    document.head.appendChild(style);
+  }
+
   function mount() {
+    injectMadeInStyles();
     var head = document.querySelector("[data-shell-header]");
     var foot = document.querySelector("[data-shell-footer]");
     if (head) head.outerHTML = headerHTML();
