@@ -16,32 +16,48 @@
   }
 
   function initCatalogOffcanvas() {
-    var openBtn = qs('[data-open-catalog], .header__catalog-btn');
-    var panel = qs(".header__catalog-offcanvas");
-    if (!openBtn || !panel) return;
+    var wrap = qs(".header__catalog");
+    var openBtn = qs('[data-open-catalog], .header__catalog-btn', wrap || document);
+    var panel = qs(".header__catalog-offcanvas", wrap || document);
+    if (!wrap || !openBtn || !panel) return;
 
-    // Escape sticky-header stacking context (yellow bar was covering the drawer)
-    if (panel.parentElement !== document.body) {
-      document.body.appendChild(panel);
-    }
-
+    var closeTimer = null;
     var close = function () {
-      panel.classList.remove("is-open");
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      wrap.classList.remove("is-open");
       panel.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      openBtn.setAttribute("aria-expanded", "false");
     };
     var open = function () {
-      panel.classList.add("is-open");
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      wrap.classList.add("is-open");
       panel.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      openBtn.setAttribute("aria-expanded", "true");
     };
 
     openBtn.addEventListener("click", function (e) {
       e.preventDefault();
-      open();
+      e.stopPropagation();
+      if (wrap.classList.contains("is-open")) close();
+      else open();
     });
-    panel.addEventListener("click", function (e) {
-      if (e.target === panel || e.target.matches("[data-close-catalog]")) close();
+
+    wrap.addEventListener("mouseenter", function () {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) open();
+    });
+    wrap.addEventListener("mouseleave", function () {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      closeTimer = setTimeout(close, 120);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!wrap.contains(e.target)) close();
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") close();

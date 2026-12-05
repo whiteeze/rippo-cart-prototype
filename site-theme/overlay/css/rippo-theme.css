@@ -403,9 +403,11 @@ header.header + *,
 
 .header__catalog,
 .header__catalog--fullwidth {
+  position: relative;
   flex: 0 0 auto;
   width: auto !important;
   margin: 0 !important;
+  z-index: 30;
 }
 
 .header__catalog-btn {
@@ -587,55 +589,92 @@ header.header + *,
   padding-bottom: 6px;
 }
 
-/* Offcanvas catalog — must sit above sticky header stacking context */
+/* Catalog dropdown under yellow nav — like rippo.ru */
 .header__catalog-offcanvas {
-  position: fixed;
-  inset: 0;
-  z-index: 10050;
-  pointer-events: none;
-  visibility: hidden;
-  background: transparent;
-}
-
-.header__catalog-offcanvas.is-open {
-  pointer-events: auto;
-  visibility: visible;
-}
-
-.header__catalog-offcanvas::before {
-  content: "";
   position: absolute;
-  inset: 0;
-  background: rgba(10, 10, 12, 0.55);
-  opacity: 0;
-  transition: opacity .2s ease;
-  z-index: 0;
-}
-
-.header__catalog-offcanvas.is-open::before { opacity: 1; }
-
-.header__catalog-main {
-  position: absolute;
-  top: 0;
+  top: 100%;
   left: 0;
-  z-index: 1;
-  width: min(420px, 92vw);
-  height: 100%;
-  background: #ffffff !important;
+  z-index: 40;
+  display: flex;
+  min-width: 280px;
+  width: max-content;
+  max-width: min(360px, 92vw);
+  margin: 0;
+  padding: 10px 0;
+  background: var(--rp-yellow);
   color: #111;
-  padding: 24px;
-  transform: translateX(-105%);
-  transition: transform .25s ease;
-  overflow: auto;
-  box-shadow: 8px 0 32px rgba(0,0,0,.22);
+  box-shadow: 0 0 20px rgba(170, 189, 206, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
 }
 
-.header__catalog-offcanvas.is-open .header__catalog-main {
-  transform: translateX(0);
+.header__catalog.is-open .header__catalog-offcanvas,
+.header__catalog:hover .header__catalog-offcanvas {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
-.header__catalog-main a {
+.header__catalog-aside,
+.header__catalog-main {
+  width: 100%;
+}
+
+.header__catalog-menu {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__catalog-menu > li {
+  margin: 0;
+  padding: 0;
+}
+
+.header__catalog-link {
+  display: flex !important;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 30px 5px 20px;
   color: #111 !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+
+.header__catalog-link-text {
+  color: inherit;
+}
+
+.header__catalog-link:hover {
+  background: #111;
+  color: #fff !important;
+}
+
+.header__catalog-link:hover .header__catalog-link-text {
+  color: #fff;
+}
+
+@media (hover: none) {
+  .header__catalog:hover .header__catalog-offcanvas {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .header__catalog.is-open .header__catalog-offcanvas {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
 }
 
 /* ——— Footer ——— */
