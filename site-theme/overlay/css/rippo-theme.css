@@ -2744,6 +2744,44 @@ footer.footer,
   color: var(--rp-muted);
 }
 
+.rp-sale-badge {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  z-index: 3;
+  display: inline-block;
+  padding: 6px 10px 7px;
+  border-radius: 6px;
+  background: var(--rp-yellow, #fdef39);
+  color: #111;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+  transform: rotate(-8deg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.rp-sale-badge--inline {
+  position: static;
+  transform: none;
+  box-shadow: none;
+}
+
+.rp-pdp__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rp-gallery__main .rp-sale-badge {
+  top: 12px;
+  left: 12px;
+}
+
 .rp-buy-mm-list {
   display: grid;
   gap: 8px;
@@ -2786,12 +2824,38 @@ footer.footer,
   letter-spacing: -0.02em;
 }
 
+.rp-buy-mm__prices {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  line-height: 1.15;
+}
+
+.rp-buy-mm__old {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9a9aa3;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: #e25555;
+}
+
 .rp-buy-mm__price {
   justify-self: end;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+.rp-buy-mm__price.is-sale {
+  color: #111;
+}
+
+.rp-buy-mm--sale:hover .rp-buy-mm__old {
+  color: #666;
 }
 
 .rp-accordion {

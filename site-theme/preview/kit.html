@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205am" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205am" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205sale" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205sale" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -59,10 +59,10 @@
 
   <div data-shell-footer></div>
   <script src="js/models.js?v=20261205t"></script>
-  <script src="js/skus.js?v=20261205t"></script>
-  <script src="js/cart-store.js?v=20261205am"></script>
-  <script src="js/shell-v9.js?v=20261205am"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205am"></script>
+  <script src="js/skus.js?v=20261205sale"></script>
+  <script src="js/cart-store.js?v=20261205sale"></script>
+  <script src="js/shell-v9.js?v=20261205sale"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205sale"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -114,13 +114,26 @@
         };
       }
 
+      function priceHtml(h) {
+        if (h.oldPrice && h.oldPrice > h.price) {
+          return (
+            '<span class="rp-buy-mm__prices">' +
+              '<del class="rp-buy-mm__old">' + formatPrice(h.oldPrice) + "</del>" +
+              '<strong class="rp-buy-mm__price is-sale">' + formatPrice(h.price) + "</strong>" +
+            "</span>"
+          );
+        }
+        return '<strong class="rp-buy-mm__price">' + formatPrice(h.price) + "</strong>";
+      }
+
       function renderSkuCard(item) {
+        var onSale = item.sale || item.heights.some(function (h) { return h.oldPrice && h.oldPrice > h.price; });
         var buys = item.heights.map(function (h) {
           return (
-            '<button type="button" class="rp-buy-mm" data-sku-id="' + item.id + '" data-mm="' + h.mm + '">' +
+            '<button type="button" class="rp-buy-mm' + (h.oldPrice && h.oldPrice > h.price ? " rp-buy-mm--sale" : "") + '" data-sku-id="' + item.id + '" data-mm="' + h.mm + '">' +
               '<span class="rp-buy-mm__action">В корзину</span>' +
               '<span class="rp-buy-mm__mm">' + h.mm + " мм</span>" +
-              '<strong class="rp-buy-mm__price">' + formatPrice(h.price) + "</strong>" +
+              priceHtml(h) +
             "</button>"
           );
         }).join("");
@@ -130,6 +143,7 @@
             '<header class="rp-sku-card__head"><h2>' + item.title + "</h2></header>" +
             '<div class="rp-sku-card__media">' +
               '<img class="rp-sku-card__main" src="' + item.photo + '" alt="' + item.title + '">' +
+              (onSale ? '<span class="rp-sale-badge">скидка!</span>' : "") +
               '<span class="rp-photo-brand" aria-hidden="true"><img src="assets/rippo-logo-hd.png" alt=""></span>' +
             "</div>" +
             '<div class="rp-sku-card__body">' +
