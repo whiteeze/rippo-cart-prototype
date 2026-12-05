@@ -2024,6 +2024,31 @@ footer.footer,
   box-shadow: 0 18px 40px rgba(17, 17, 17, 0.12);
 }
 
+.rp-hero--with-pick {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 28px;
+}
+
+.rp-hero--with-pick .rp-hero__inner {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 18px;
+}
+
+.rp-quickpick--in-hero {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0 0 4px;
+}
+
+.rp-quickpick--in-hero .rp-quickpick__panel {
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.18);
+}
+
 .rp-contact-note {
   margin: 0 0 14px;
   padding: 12px 14px;
@@ -2312,6 +2337,14 @@ footer.footer,
 
   .rp-quickpick--raised {
     margin-top: -28px;
+  }
+
+  .rp-hero--with-pick {
+    padding-bottom: 18px;
+  }
+
+  .rp-quickpick--in-hero {
+    padding-bottom: 0;
   }
 
   .rp-made-in {

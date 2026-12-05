@@ -5,71 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>RIPPO — проставки для увеличения клиренса</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v7.css?v=20261205f" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205e" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v8.css?v=20261205g" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205g" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
 
-  <section class="rp-hero rp-hero--scene rp-hero--compact">
+  <section class="rp-hero rp-hero--scene rp-hero--compact rp-hero--with-pick">
     <div class="rp-hero__inner">
       <div class="rp-hero__copy">
         <p class="rp-hero__brand">ПРОСТАВКИ</p>
         <h1 class="rp-hero__title">для увеличения клиренса</h1>
         <p class="rp-hero__text">Поднимаем дорожный просвет на 20–50 мм. Полиуретан, подбор под вашу модель, доставка по России.</p>
-        <div class="rp-hero__trust">
-          <span class="rp-hero__cod">Оплата при получении</span>
-          <span class="rp-hero__warranty">Гарантия 5 лет без ограничения пробега</span>
-        </div>
-        <div class="rp-hero__actions">
-          <a class="ui-btn ui-btn--primary" href="#quickpick">Подобрать проставки</a>
-          <a class="ui-btn ui-btn--ghost" href="faq.html" style="color:#fff;border-color:rgba(255,255,255,.45)">Вопросы и ответы</a>
-          <a class="ui-btn ui-btn--ghost" href="contacts.html" style="color:#fff;border-color:rgba(255,255,255,.35)">Консультация</a>
-        </div>
       </div>
     </div>
-  </section>
 
-  <section class="rp-quickpick rp-quickpick--raised" id="quickpick" aria-labelledby="quickpick-title">
-    <div class="rp-container">
-      <div class="rp-quickpick__panel">
-        <div class="rp-quickpick__head">
-          <div>
-            <h2 class="rp-quickpick__title" id="quickpick-title">Быстрый подбор</h2>
-            <p class="rp-quickpick__text">Выберите марку и модель — покажем совместимые проставки.</p>
+    <section class="rp-quickpick rp-quickpick--in-hero" id="quickpick" aria-labelledby="quickpick-title">
+      <div class="rp-container">
+        <div class="rp-quickpick__panel">
+          <div class="rp-quickpick__head">
+            <div>
+              <h2 class="rp-quickpick__title" id="quickpick-title">Быстрый подбор</h2>
+              <p class="rp-quickpick__text">Выберите марку и модель — покажем совместимые проставки.</p>
+            </div>
+            <a class="rp-quickpick__all" href="catalog.html">Все марки →</a>
           </div>
-          <a class="rp-quickpick__all" href="catalog.html">Все марки →</a>
-        </div>
 
-        <form class="rp-filter-avto rp-filter-avto--home" action="kit.html" method="get">
-          <label class="rp-filter-avto__field">
-            <span class="rp-filter-avto__label">Марка</span>
-            <select name="mark" id="home-mark" aria-label="Марка" required>
-              <option value="">Марка</option>
-            </select>
-          </label>
-          <label class="rp-filter-avto__field">
-            <span class="rp-filter-avto__label">Модель</span>
-            <select name="model" id="home-model" aria-label="Модель" required disabled>
-              <option value="">Модель</option>
-            </select>
-          </label>
-          <label class="rp-filter-avto__field">
-            <span class="rp-filter-avto__label">Поколение</span>
-            <select name="generation" id="home-generation" aria-label="Поколение" disabled>
-              <option value="">Поколение</option>
-            </select>
-          </label>
-          <label class="rp-filter-avto__field">
-            <span class="rp-filter-avto__label">Модификация</span>
-            <select name="modification" id="home-modification" aria-label="Модификация" disabled>
-              <option value="">Модификация</option>
-            </select>
-          </label>
-          <button class="ui-btn ui-btn--primary rp-filter-avto__submit" type="submit">Подобрать</button>
-        </form>
+          <form class="rp-filter-avto rp-filter-avto--home" action="kit.html" method="get">
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Марка</span>
+              <select name="mark" id="home-mark" aria-label="Марка" required>
+                <option value="">Марка</option>
+              </select>
+            </label>
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Модель</span>
+              <select name="model" id="home-model" aria-label="Модель" required disabled>
+                <option value="">Модель</option>
+              </select>
+            </label>
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Поколение</span>
+              <select name="generation" id="home-generation" aria-label="Поколение" disabled>
+                <option value="">Поколение</option>
+              </select>
+            </label>
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Модификация</span>
+              <select name="modification" id="home-modification" aria-label="Модификация" disabled>
+                <option value="">Модификация</option>
+              </select>
+            </label>
+            <button class="ui-btn ui-btn--primary rp-filter-avto__submit" type="submit">Подобрать</button>
+          </form>
+        </div>
       </div>
-    </div>
+    </section>
   </section>
 
   <div class="rp-container">
@@ -179,10 +170,10 @@
   </section>
 
   <div data-shell-footer></div>
-  <script src="js/brands.js?v=20261205e"></script>
-  <script src="js/models.js?v=20261205e"></script>
-  <script src="js/home-picker.js?v=20261205e"></script>
-  <script src="js/shell-v3.js?v=20261205f"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205e"></script>
+  <script src="js/brands.js?v=20261205g"></script>
+  <script src="js/models.js?v=20261205g"></script>
+  <script src="js/home-picker.js?v=20261205g"></script>
+  <script src="js/shell-v3.js?v=20261205g"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205g"></script>
 </body>
 </html>
