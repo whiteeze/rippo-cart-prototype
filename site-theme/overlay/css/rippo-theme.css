@@ -1947,34 +1947,140 @@ footer.footer,
   }
 }
 
+/* Mobile bottom menu + drawer */
+.rp-tabbar { display: none; }
+.rp-mobile-menu { display: none; }
+
 @media (max-width: 860px) {
   .header__desktop { display: none !important; }
   .header__mobile {
     display: block !important;
-    padding: 10px 0 12px;
+    padding: 8px 0 10px;
   }
   .header__row--03 { display: none !important; }
   .header-mobole-row-01 {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .header-mobole-row-01 .text-header-block {
+    max-width: none;
+    font-size: 12px;
   }
   .header-mobole-row-02 {
-    margin-top: 10px;
+    margin-top: 8px;
     display: grid;
     gap: 8px;
+    justify-items: center;
+    text-align: center;
+  }
+  .rp-mobile-phones {
+    display: grid;
+    gap: 2px;
+    justify-items: center;
   }
   .header-mobile-phone {
-    font-size: 15px;
-    font-weight: 700;
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #111;
   }
-  .rp-mobile-bar {
+  .header__mobile .working {
+    margin: 0;
+    font-size: 12px;
+    color: var(--rp-muted);
+  }
+  .rp-mobile-bar { display: none !important; }
+
+  body.rp-preview { padding-bottom: 72px; }
+
+  .rp-tabbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    min-height: 58px;
+    background: #fff;
+    border-top: 2px solid var(--rp-yellow);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .rp-tabbar__item {
     display: flex;
-    gap: 8px;
-    margin-top: 10px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
   }
-  .rp-mobile-bar .ui-btn { flex: 1; min-height: 42px; font-size: 13px; padding: 0 10px; }
+
+  .rp-tabbar__ico { font-size: 16px; line-height: 1; }
+
+  .rp-mobile-menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+
+  .rp-mobile-menu.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .rp-mobile-menu__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 78vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 16px 16px 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(12px);
+    transition: transform .18s ease;
+  }
+
+  .rp-mobile-menu.is-open .rp-mobile-menu__panel { transform: translateY(0); }
+
+  .rp-mobile-menu__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .rp-mobile-menu__list { display: grid; gap: 0; }
+
+  .rp-mobile-menu__list a {
+    display: block;
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--rp-line);
+    font-weight: 600;
+    color: #111;
+  }
+
+  html.rp-menu-open,
+  html.rp-menu-open body { overflow: hidden; }
 
   .rp-hero {
     min-height: 520px;
@@ -2024,10 +2130,25 @@ footer.footer,
   .rp-container,
   .rp-hero__inner { width: min(100% - 28px, var(--rp-container)); }
 
-  .rp-kit-summary {
-    position: sticky;
-    bottom: 10px;
-    z-index: 4;
+  .rp-kit-summary,
+  .rp-kit-summary--board {
+    position: static;
+    bottom: auto;
+    z-index: auto;
+    margin-top: 12px;
+  }
+  .rp-kit-summary--board {
+    background: #fff;
+    border: 1px solid var(--rp-line);
+    color: #111;
+  }
+  .rp-kit-summary--board .rp-kit-summary__text strong,
+  .rp-kit-summary--board .rp-muted,
+  .rp-kit-summary--board .rp-kit-summary__hint {
+    color: #111;
+  }
+  .rp-kit-summary--board .rp-kit-summary__hint {
+    color: var(--rp-muted);
   }
   .rp-kit-summary__actions {
     width: 100%;
