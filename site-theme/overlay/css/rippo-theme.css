@@ -376,24 +376,36 @@ header.header + *,
 .header__catalog-btn {
   display: inline-flex !important;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(17, 17, 17, 0.18);
-  background: #fff;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #111;
   font-family: var(--rp-font-ui);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
   box-shadow: none;
 }
 
-.header__catalog-btn:hover {
-  background: #fafafa;
-  border-color: #111;
+.header__catalog-btn:hover,
+.header__catalog.is-open .header__catalog-btn {
+  background: #111;
+  color: #fff;
+}
+
+.header__catalog-btn .icon-catalog {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: block;
 }
 
 .header__tags {
@@ -460,7 +472,7 @@ header.header + *,
 .header-block-acc-cart {
   display: flex !important;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin-left: auto;
   flex: 0 0 auto;
 }
@@ -475,28 +487,60 @@ header.header + *,
 .header__cart-btn {
   display: inline-flex !important;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background: #fff;
-  border: 1px solid rgba(17, 17, 17, 0.18);
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid rgba(17, 17, 17, 0.35);
+  border-radius: 5px;
+  color: #111;
   font-weight: 600;
   font-size: 13px;
-  color: #111;
   white-space: nowrap;
   box-shadow: none;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.header__acc-btn {
+  width: 44px;
+  padding: 0;
+}
+
+.header__cart-btn {
+  padding: 5px 16px 5px 12px;
 }
 
 .header__acc-btn:hover,
 .header__cart-btn:hover {
-  background: #fafafa;
+  background: #111;
   border-color: #111;
+  color: #fff;
+}
+
+.header__acc-btn .icon-acc,
+.header__cart-btn .icon-cart {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.header__cart-total {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.1;
 }
 
 .header__cart-total mark {
   background: transparent;
+  color: inherit;
   font-weight: 700;
+}
+
+.header__cart-price {
+  font-weight: 600;
+  color: inherit;
 }
 
 .header.is-scrolled {
