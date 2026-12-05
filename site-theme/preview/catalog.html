@@ -43,9 +43,9 @@
             </select>
           </label>
           <label class="rp-filter-avto__field">
-            <span class="rp-filter-avto__label">Годы</span>
-            <select name="generation" id="filter-generation" aria-label="Годы выпуска" disabled>
-              <option value="">Годы</option>
+            <span class="rp-filter-avto__label">Поколение</span>
+            <select name="generation" id="filter-generation" aria-label="Поколение (годы)" disabled>
+              <option value="">Поколение</option>
             </select>
           </label>
           <label class="rp-filter-avto__field">
@@ -76,8 +76,8 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/brands.js?v=20261203b"></script>
-  <script src="js/models.js?v=20261203b"></script>
+  <script src="js/brands.js?v=20261205r"></script>
+  <script src="js/models.js?v=20261205r"></script>
   <script src="js/shell-v7.js?v=20261205q"></script>
   <script src="../overlay/js/rippo-theme.js?v=20261203b"></script>
   <script>
@@ -118,20 +118,47 @@
       }
 
       function yearLabel(raw) {
-        var m = String(raw || "").match(/(\d{4})\s*[–-]\s*(\d{4}|\d{2})/);
+        var text = String(raw || "");
+        var m = text.match(/(\d{4})\s*[–\-—]\s*(\d{4}|\d{2})/);
         if (m) {
           var end = m[2].length === 2 ? ("20" + m[2]) : m[2];
           return m[1] + "–" + end;
         }
-        m = String(raw || "").match(/(\d{4})/);
-        return m ? m[1] : raw;
+        m = text.match(/(19|20)\d{2}/);
+        return m ? m[0] : "";
       }
 
-      function fillOptions(el, items, labelFn) {
+      function toYearOptions(rawList) {
+        var out = [];
+        var seen = {};
+        (rawList || []).forEach(function (raw) {
+          var label = yearLabel(raw);
+          if (!label || seen[label]) return;
+          seen[label] = true;
+          out.push({ value: raw, label: label });
+        });
+        if (!out.length) {
+          ["2005–2010", "2010–2015", "2015–2020", "2020–2025"].forEach(function (y) {
+            out.push({ value: y, label: y });
+          });
+        }
+        return out;
+      }
+
+      function fillOptions(el, items) {
         (items || []).forEach(function (item) {
           var o = document.createElement("option");
           o.value = item;
-          o.textContent = labelFn ? labelFn(item) : item;
+          o.textContent = item;
+          el.appendChild(o);
+        });
+      }
+
+      function fillYears(el, rawList) {
+        toYearOptions(rawList).forEach(function (item) {
+          var o = document.createElement("option");
+          o.value = item.value;
+          o.textContent = item.label;
           el.appendChild(o);
         });
       }
@@ -145,7 +172,7 @@
 
       mark.addEventListener("change", function () {
         resetSelect(model, "Модель", !!mark.value);
-        resetSelect(generation, "Годы", false);
+        resetSelect(generation, "Поколение", false);
         resetSelect(modification, "Модификация", false);
         if (!mark.value) return;
         var list = modelsByMark[mark.value] || [];
@@ -154,15 +181,11 @@
       });
 
       model.addEventListener("change", function () {
-        resetSelect(generation, "Годы", !!model.value);
+        resetSelect(generation, "Поколение", !!model.value);
         resetSelect(modification, "Модификация", false);
         if (!model.value) return;
         var key = mark.value + "|" + model.value;
-        var gens = generations[key] || [];
-        if (!gens.length) {
-          gens = ["2015–2023", "2010–2015"];
-        }
-        fillOptions(generation, gens, yearLabel);
+        fillYears(generation, generations[key] || []);
       });
 
       generation.addEventListener("change", function () {
