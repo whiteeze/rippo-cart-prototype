@@ -241,7 +241,7 @@
       return;
     }
     var s = document.createElement("script");
-    s.src = "js/cart-store.js?v=20261205sale";
+    s.src = "js/cart-store-v2.js?v=20261205cart";
     s.onload = done;
     s.onerror = done;
     document.head.appendChild(s);

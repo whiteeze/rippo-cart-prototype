@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Оформление заказа — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205sale" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205sale" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205cart" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205cart" />
   <style>
     .rp-chk { padding: 28px 0 56px; }
     .rp-chk-grid {
@@ -169,8 +169,10 @@
             <h2>Ваш заказ</h2>
             <div class="rp-chk-mini" id="chk-mini"></div>
             <div class="rp-chk-summary__row"><span class="rp-muted" id="chk-label">Товары</span><span id="chk-goods">0 ₽</span></div>
+            <div class="rp-chk-summary__row" id="chk-discount-row" hidden style="color:#e25555;font-weight:700"><span>Скидка</span><span id="chk-discount">− 0 ₽</span></div>
             <div class="rp-chk-summary__row"><span class="rp-muted">Доставка</span><span class="rp-muted">Уточним</span></div>
             <div class="rp-chk-summary__row rp-chk-summary__row--total"><span>Итого</span><span id="chk-total">0 ₽</span></div>
+            <p class="rp-muted" id="chk-save" hidden style="margin:8px 0 0;text-align:right;font-size:13px;font-weight:700;color:#2f9e44"></p>
           </aside>
         </div>
       </div>
@@ -178,9 +180,9 @@
   </main>
 
   <div data-shell-footer></div>
-  <script src="js/cart-store.js?v=20261205sale"></script>
-  <script src="js/shell-v9.js?v=20261205sale"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205sale"></script>
+  <script src="js/cart-store-v2.js?v=20261205cart"></script>
+  <script src="js/shell-v9.js?v=20261205cart"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205cart"></script>
   <script>
     (function () {
       var items = window.RIPPO_CART.read();
@@ -196,16 +198,25 @@
       } else {
         empty.hidden = true;
         document.getElementById("chk-mini").innerHTML = items.map(function (it) {
+          var onSale = Number(it.oldPrice) > Number(it.price);
+          var priceLine = onSale
+            ? ('<del style="color:#9a9aa3">' + window.RIPPO_CART.money(it.oldPrice * it.qty) + '</del> ' + window.RIPPO_CART.money(it.price * it.qty))
+            : window.RIPPO_CART.money(it.price * it.qty);
           return (
             '<div class="rp-chk-mini__item">' +
               '<img src="' + it.photo + '" alt="">' +
-              "<div><strong>" + it.title + "</strong><br><span class=\"rp-muted\">" + it.mm + " мм · ×" + it.qty + " · " + window.RIPPO_CART.money(it.price * it.qty) + "</span></div>" +
+              "<div><strong>" + it.title + "</strong><br><span class=\"rp-muted\">" + it.mm + " мм · ×" + it.qty + " · " + priceLine + "</span></div>" +
             "</div>"
           );
         }).join("");
         document.getElementById("chk-label").textContent = "Товары (" + t.qty + " компл.)";
-        document.getElementById("chk-goods").textContent = window.RIPPO_CART.money(t.sum);
+        document.getElementById("chk-goods").textContent = window.RIPPO_CART.money(t.oldSum);
+        document.getElementById("chk-discount").textContent = window.RIPPO_CART.moneyMinus(t.discount);
+        document.getElementById("chk-discount-row").hidden = t.discount <= 0;
         document.getElementById("chk-total").textContent = window.RIPPO_CART.money(t.sum);
+        var save = document.getElementById("chk-save");
+        save.hidden = t.discount <= 0;
+        save.textContent = t.discount > 0 ? ("Вы экономите " + window.RIPPO_CART.money(t.discount)) : "";
       }
 
       document.getElementById("order-form").addEventListener("submit", function (e) {

@@ -1,10 +1,14 @@
-/* Shared cart for site-theme preview pages */
+/* Shared cart for site-theme preview pages — rippo.ru-style totals + sale */
 (function () {
-  var KEY = "rippo_preview_cart_v1";
+  var KEY = "rippo_preview_cart_v2";
   var drawerMounted = false;
 
   function money(n) {
     return Math.round(Number(n) || 0).toLocaleString("ru-RU") + " ₽";
+  }
+
+  function moneyMinus(n) {
+    return "− " + money(n);
   }
 
   function read() {
@@ -30,29 +34,83 @@
     return [item.sku || "", item.mm || "", item.mark || "", item.model || "", item.title || ""].join("|");
   }
 
+  function lineOld(it) {
+    var price = Number(it.price) || 0;
+    var old = Number(it.oldPrice) || 0;
+    return old > price ? old : price;
+  }
+
+  function lineSave(it) {
+    return Math.max(0, lineOld(it) - (Number(it.price) || 0));
+  }
+
   function totals(items) {
     var list = items || read();
     var qty = 0;
     var sum = 0;
+    var oldSum = 0;
     list.forEach(function (it) {
       var q = Math.max(1, Number(it.qty) || 1);
+      var price = Number(it.price) || 0;
       qty += q;
-      sum += (Number(it.price) || 0) * q;
+      sum += price * q;
+      oldSum += lineOld(it) * q;
     });
-    return { qty: qty, sum: sum, count: list.length };
+    var discount = Math.max(0, oldSum - sum);
+    return {
+      qty: qty,
+      sum: sum,
+      oldSum: oldSum,
+      discount: discount,
+      count: list.length
+    };
+  }
+
+  function priceBlock(it, opts) {
+    opts = opts || {};
+    var q = Math.max(1, Number(it.qty) || 1);
+    var price = Number(it.price) || 0;
+    var old = Number(it.oldPrice) || 0;
+    var onSale = old > price;
+    var line = price * q;
+    var lineOldTotal = onSale ? old * q : line;
+    var unitHtml = onSale
+      ? ('<del class="rp-cart-price__old">' + money(old) + "</del> " + money(price) + " / комплект")
+      : (money(price) + " / комплект");
+    var sumHtml = onSale
+      ? ('<del class="rp-cart-price__old">' + money(lineOldTotal) + "</del><strong class="rp-cart-price__now">' + money(line) + "</strong>")
+      : ('<strong class="rp-cart-price__now">' + money(line) + "</strong>");
+    if (opts.compact) {
+      return (
+        '<div class="rp-cart-price rp-cart-price--compact">' +
+          sumHtml +
+          (opts.unit !== false ? '<small>' + unitHtml + "</small>" : "") +
+        "</div>"
+      );
+    }
+    return (
+      '<div class="rp-cart-price">' +
+        sumHtml +
+        '<span class="rp-cart-price__unit">' + unitHtml + "</span>" +
+      "</div>"
+    );
   }
 
   function addMany(incoming, opts) {
     var items = read();
     (incoming || []).forEach(function (raw) {
       if (!raw) return;
+      var price = Number(raw.price) || 0;
+      var oldPrice = Number(raw.oldPrice) || 0;
+      if (oldPrice <= price) oldPrice = 0;
       var item = {
         key: raw.key || lineKey(raw),
         sku: raw.sku || "",
         title: raw.title || "Проставка RIPPO",
         photo: raw.photo || "assets/rippo-prostavka-photo.png?v=5",
         mm: Number(raw.mm) || 0,
-        price: Number(raw.price) || 0,
+        price: price,
+        oldPrice: oldPrice,
         qty: Math.max(1, Number(raw.qty) || 1),
         mark: raw.mark || "",
         model: raw.model || "",
@@ -67,8 +125,15 @@
           break;
         }
       }
-      if (found) found.qty = Math.max(1, Number(found.qty) || 1) + item.qty;
-      else items.push(item);
+      if (found) {
+        found.qty = Math.max(1, Number(found.qty) || 1) + item.qty;
+        found.price = item.price;
+        found.oldPrice = item.oldPrice;
+        found.photo = item.photo || found.photo;
+        found.title = item.title || found.title;
+      } else {
+        items.push(item);
+      }
     });
     write(items);
     if (!opts || opts.open !== false) openDrawer();
@@ -156,6 +221,7 @@
       body.innerHTML =
         '<div class="rp-cart-drawer__empty">' +
           "<p>Ваша корзина пуста</p>" +
+          '<p class="rp-cart-drawer__empty-hint">Подберите проставки для своего автомобиля.</p>' +
           '<a class="ui-btn ui-btn--primary" href="catalog.html">Перейти в каталог</a>' +
         "</div>";
       foot.hidden = true;
@@ -163,19 +229,31 @@
     }
 
     foot.hidden = false;
+    foot.querySelector("[data-cart-goods]").textContent = money(t.oldSum);
     foot.querySelector("[data-cart-sum]").textContent = money(t.sum);
     foot.querySelector("[data-cart-qty]").textContent = t.qty + " компл.";
+    var discRow = foot.querySelector("[data-cart-discount-row]");
+    var discEl = foot.querySelector("[data-cart-discount]");
+    if (discRow && discEl) {
+      discRow.hidden = t.discount <= 0;
+      discEl.textContent = moneyMinus(t.discount);
+    }
+    var saveNote = foot.querySelector("[data-cart-save]");
+    if (saveNote) {
+      saveNote.hidden = t.discount <= 0;
+      saveNote.textContent = "Вы экономите " + money(t.discount);
+    }
 
     body.innerHTML = items.map(function (it) {
       var meta = [];
-      if (it.mm) meta.push(it.mm + " мм");
+      if (it.mm) meta.push("Высота: " + it.mm + " мм");
       if (it.car) meta.push(it.car);
-      if (it.sku) meta.push("Арт. " + it.sku);
       return (
         '<article class="rp-cart-drawer__item" data-key="' + it.key + '">' +
           '<button type="button" class="rp-cart-drawer__remove" data-remove="' + it.key + '" aria-label="Удалить">×</button>' +
           '<div class="rp-cart-drawer__thumb"><img src="' + it.photo + '" alt=""></div>' +
           '<div class="rp-cart-drawer__info">' +
+            (it.sku ? '<span class="rp-cart-drawer__sku">Артикул: ' + it.sku + "</span>" : "") +
             "<strong>" + it.title + "</strong>" +
             '<span class="rp-cart-drawer__meta">' + meta.join(" · ") + "</span>" +
             '<div class="rp-cart-drawer__row">' +
@@ -184,7 +262,7 @@
                 '<input type="text" inputmode="numeric" value="' + it.qty + '" data-qty-input="' + it.key + '" aria-label="Количество">' +
                 '<button type="button" data-qty-delta="1" data-key="' + it.key + '" aria-label="Больше">+</button>' +
               "</div>" +
-              '<div class="rp-cart-drawer__price">' + money(it.price * it.qty) + "</div>" +
+              priceBlock(it, { compact: true }) +
             "</div>" +
           "</div>" +
         "</article>"
@@ -210,15 +288,41 @@
           "</div>" +
           '<div class="rp-cart-drawer__body" data-cart-body></div>' +
           '<div class="rp-cart-drawer__foot" data-cart-foot hidden>' +
-            '<div class="rp-cart-drawer__total">' +
-              "<span>Итого <small data-cart-qty></small></span>" +
-              "<strong data-cart-sum>0 ₽</strong>" +
+            '<div class="rp-cart-drawer__cost">' +
+              '<span class="rp-cart-drawer__cost-title">Стоимость</span>' +
+              '<table class="rp-cart-drawer__table">' +
+                "<tbody>" +
+                  '<tr><td>Сумма <small data-cart-qty></small></td><td class="rp-cart-drawer__num" data-cart-goods>0 ₽</td></tr>' +
+                  '<tr data-cart-discount-row hidden><td>Скидка</td><td class="rp-cart-drawer__num rp-cart-drawer__num--sale" data-cart-discount>− 0 ₽</td></tr>' +
+                "</tbody>" +
+                "<tfoot>" +
+                  '<tr><td>Итого</td><td class="rp-cart-drawer__num rp-cart-drawer__num--total" data-cart-sum>0 ₽</td></tr>' +
+                "</tfoot>" +
+              "</table>" +
+              '<p class="rp-cart-drawer__save" data-cart-save hidden></p>' +
             "</div>" +
-            '<a class="ui-btn ui-btn--primary ui-btn--fullwidth" href="checkout.html">Оформить заказ</a>' +
-            '<a class="ui-btn ui-btn--secondary ui-btn--fullwidth" href="cart.html">Открыть корзину</a>' +
+            '<a class="ui-btn ui-btn--primary ui-btn--fullwidth" href="checkout.html">Оформление заказа</a>' +
+            '<div class="rp-cart-drawer__quick">' +
+              '<button type="button" class="ui-btn ui-btn--secondary ui-btn--fullwidth" data-cart-quick>Быстрый заказ</button>' +
+              '<button type="button" class="ui-btn ui-btn--ghost ui-btn--fullwidth" data-cart-close>Продолжить покупки</button>' +
+              '<p class="rp-cart-drawer__quick-hint">Наш менеджер перезвонит вам и оформит заказ за вас</p>' +
+            "</div>" +
+            '<a class="rp-cart-drawer__full" href="cart.html">Открыть корзину</a>' +
           "</div>" +
         "</div>" +
-      "</aside>";
+      "</aside>" +
+      '<div class="rp-cart-quick" id="rp-cart-quick" hidden>' +
+        '<div class="rp-cart-quick__overlay" data-quick-close></div>' +
+        '<form class="rp-cart-quick__panel" data-quick-form>' +
+          '<button type="button" class="rp-cart-quick__close" data-quick-close aria-label="Закрыть">×</button>' +
+          "<h3>Быстрый заказ</h3>" +
+          "<p>Оставьте телефон — менеджер перезвонит и оформит заказ.</p>" +
+          '<label>Имя<input name="name" required placeholder="Как к вам обращаться"></label>' +
+          '<label>Телефон<input name="phone" required type="tel" placeholder="+7"></label>' +
+          '<button class="ui-btn ui-btn--primary ui-btn--fullwidth" type="submit">Жду звонка</button>' +
+          '<p class="rp-cart-quick__ok" data-quick-ok hidden>Заявка принята. Мы скоро перезвоним.</p>' +
+        "</form>" +
+      "</div>";
     document.body.appendChild(wrap);
 
     wrap.addEventListener("click", function (e) {
@@ -228,6 +332,22 @@
       }
       if (e.target.closest("[data-cart-clear]")) {
         clear();
+        return;
+      }
+      if (e.target.closest("[data-cart-quick]")) {
+        var q = document.getElementById("rp-cart-quick");
+        if (q) {
+          q.hidden = false;
+          var ok = q.querySelector("[data-quick-ok]");
+          var form = q.querySelector("[data-quick-form]");
+          if (ok) ok.hidden = true;
+          if (form) form.querySelectorAll("input").forEach(function (inp) { inp.disabled = false; });
+        }
+        return;
+      }
+      if (e.target.closest("[data-quick-close]")) {
+        var qq = document.getElementById("rp-cart-quick");
+        if (qq) qq.hidden = true;
         return;
       }
       var rem = e.target.closest("[data-remove]");
@@ -256,6 +376,23 @@
       setQty(input.getAttribute("data-qty-input"), q);
     });
 
+    wrap.addEventListener("submit", function (e) {
+      var form = e.target.closest("[data-quick-form]");
+      if (!form) return;
+      e.preventDefault();
+      var ok = form.querySelector("[data-quick-ok]");
+      if (ok) ok.hidden = false;
+      form.querySelectorAll("input,button[type='submit']").forEach(function (el) {
+        if (el.type === "submit") el.disabled = true;
+        else el.disabled = true;
+      });
+      setTimeout(function () {
+        var qq = document.getElementById("rp-cart-quick");
+        if (qq) qq.hidden = true;
+        closeDrawer();
+      }, 1600);
+    });
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && isOpen()) closeDrawer();
     });
@@ -271,6 +408,7 @@
 
   window.RIPPO_CART = {
     money: money,
+    moneyMinus: moneyMinus,
     read: read,
     write: write,
     totals: totals,
@@ -280,6 +418,7 @@
     clear: clear,
     syncHeader: syncHeader,
     lineKey: lineKey,
+    priceBlock: priceBlock,
     open: openDrawer,
     close: closeDrawer,
     render: renderDrawer
