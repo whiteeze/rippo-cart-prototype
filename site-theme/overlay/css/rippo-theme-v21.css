@@ -580,6 +580,34 @@ header.header + *,
   color: inherit;
 }
 
+.header__cart-btn[data-cart-qty]::after {
+  content: attr(data-cart-qty);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.header__cart-btn:hover[data-cart-qty]::after {
+  background: var(--rp-yellow);
+  color: #111;
+}
+
+.ui-btn.is-disabled,
+.ui-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 .header.is-scrolled {
   box-shadow: 0 8px 24px rgba(0,0,0,.06);
 }

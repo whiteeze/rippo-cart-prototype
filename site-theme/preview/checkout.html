@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Оформление заказа — RIPPO</title>
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205ab" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205ab" />
+  <style>
+    .rp-chk { padding: 28px 0 56px; }
+    .rp-chk-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 24px;
+      align-items: start;
+    }
+    .rp-chk-card {
+      background: #fff;
+      border: 1px solid var(--rp-line, #e6e6ec);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .rp-chk-card h2 { margin: 0 0 14px; font-size: 18px; }
+    .rp-chk-fields { display: grid; gap: 12px; }
+    .rp-chk-fields label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+    .rp-chk-fields input,
+    .rp-chk-fields select,
+    .rp-chk-fields textarea {
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font: inherit;
+    }
+    .rp-chk-fields textarea { min-height: 88px; resize: vertical; }
+    .rp-chk-options { display: grid; gap: 8px; }
+    .rp-chk-option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border: 1px solid #e6e6ec;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .rp-chk-option:has(input:checked) {
+      border-color: #111;
+      background: #fffeef;
+    }
+    .rp-chk-summary {
+      position: sticky;
+      top: 88px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--rp-line, #e6e6ec);
+      border-radius: 12px;
+    }
+    .rp-chk-summary h2 { margin: 0 0 14px; font-size: 20px; }
+    .rp-chk-summary__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    .rp-chk-summary__row--total {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #eee;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .rp-chk-mini { display: grid; gap: 10px; margin: 0 0 14px; }
+    .rp-chk-mini__item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .rp-chk-mini__item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f4f4f7;
+    }
+    .rp-chk-done {
+      display: none;
+      padding: 28px;
+      text-align: center;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--rp-line, #e6e6ec);
+    }
+    .rp-chk-done.is-visible { display: block; }
+    .rp-chk-form.is-hidden { display: none; }
+    @media (max-width: 900px) {
+      .rp-chk-grid { grid-template-columns: 1fr; }
+      .rp-chk-summary { position: static; }
+    }
+  </style>
+</head>
+<body class="rp-preview">
+  <div data-shell-header></div>
+
+  <main class="rp-chk">
+    <div class="rp-container">
+      <h1 style="margin:0 0 18px;font-size:clamp(28px,4vw,36px);letter-spacing:-0.02em">Оформление заказа</h1>
+
+      <div class="rp-chk-done" id="chk-done">
+        <h2>Заявка принята</h2>
+        <p class="rp-muted">Мы свяжемся с вами для подтверждения заказа и доставки. Оплата при получении доступна где это возможно.</p>
+        <p style="margin-top:18px">
+          <a class="ui-btn ui-btn--primary" href="catalog.html">В каталог</a>
+          <a class="ui-btn ui-btn--secondary" href="index.html">На главную</a>
+        </p>
+      </div>
+
+      <div class="rp-chk-form" id="chk-form">
+        <div class="rp-cart-empty" id="chk-empty" hidden style="padding:36px 20px;text-align:center;background:#fff;border:1px dashed #ddd;border-radius:12px;margin-bottom:16px">
+          <h2>Корзина пуста</h2>
+          <p class="rp-muted">Сначала добавьте товары.</p>
+          <p style="margin-top:16px"><a class="ui-btn ui-btn--primary" href="catalog.html">В каталог</a></p>
+        </div>
+
+        <div class="rp-chk-grid" id="chk-grid">
+          <form id="order-form">
+            <div class="rp-chk-card">
+              <h2>Контакты</h2>
+              <div class="rp-chk-fields">
+                <label>Имя<input name="name" required placeholder="Как к вам обращаться" /></label>
+                <label>Телефон<input name="phone" required type="tel" placeholder="+7" /></label>
+                <label>Город<input name="city" required placeholder="Город доставки" /></label>
+              </div>
+            </div>
+
+            <div class="rp-chk-card">
+              <h2>Способ получения</h2>
+              <div class="rp-chk-options">
+                <label class="rp-chk-option"><input type="radio" name="delivery" value="pvz" checked /><span><strong>Пункт выдачи СДЭК</strong><br><span class="rp-muted">Оплата при получении где доступно</span></span></label>
+                <label class="rp-chk-option"><input type="radio" name="delivery" value="courier" /><span><strong>Курьер</strong><br><span class="rp-muted">До двери</span></span></label>
+                <label class="rp-chk-option"><input type="radio" name="delivery" value="post" /><span><strong>Почта России</strong><br><span class="rp-muted">В отделение</span></span></label>
+              </div>
+            </div>
+
+            <div class="rp-chk-card">
+              <h2>Оплата</h2>
+              <div class="rp-chk-options">
+                <label class="rp-chk-option"><input type="radio" name="pay" value="cod" checked /><span><strong>Оплата при получении</strong></span></label>
+                <label class="rp-chk-option"><input type="radio" name="pay" value="online" /><span><strong>Онлайн</strong></span></label>
+              </div>
+            </div>
+
+            <div class="rp-chk-card">
+              <h2>Комментарий</h2>
+              <div class="rp-chk-fields">
+                <label>Пожелания<textarea name="note" placeholder="Модель авто, удобное время звонка…"></textarea></label>
+              </div>
+            </div>
+
+            <button class="ui-btn ui-btn--primary" type="submit" style="min-width:220px">Подтвердить заказ</button>
+            <a class="ui-btn ui-btn--secondary" href="cart.html" style="margin-left:8px">Назад в корзину</a>
+          </form>
+
+          <aside class="rp-chk-summary">
+            <h2>Ваш заказ</h2>
+            <div class="rp-chk-mini" id="chk-mini"></div>
+            <div class="rp-chk-summary__row"><span class="rp-muted" id="chk-label">Товары</span><span id="chk-goods">0 ₽</span></div>
+            <div class="rp-chk-summary__row"><span class="rp-muted">Доставка</span><span class="rp-muted">Уточним</span></div>
+            <div class="rp-chk-summary__row rp-chk-summary__row--total"><span>Итого</span><span id="chk-total">0 ₽</span></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div data-shell-footer></div>
+  <script src="js/cart-store.js?v=20261205ab"></script>
+  <script src="js/shell-v8.js?v=20261205ab"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205ab"></script>
+  <script>
+    (function () {
+      var items = window.RIPPO_CART.read();
+      var t = window.RIPPO_CART.totals(items);
+      var empty = document.getElementById("chk-empty");
+      var grid = document.getElementById("chk-grid");
+      var formWrap = document.getElementById("chk-form");
+      var done = document.getElementById("chk-done");
+
+      if (!items.length) {
+        empty.hidden = false;
+        grid.style.display = "none";
+      } else {
+        empty.hidden = true;
+        document.getElementById("chk-mini").innerHTML = items.map(function (it) {
+          return (
+            '<div class="rp-chk-mini__item">' +
+              '<img src="' + it.photo + '" alt="">' +
+              "<div><strong>" + it.title + "</strong><br><span class=\"rp-muted\">" + it.mm + " мм · ×" + it.qty + " · " + window.RIPPO_CART.money(it.price * it.qty) + "</span></div>" +
+            "</div>"
+          );
+        }).join("");
+        document.getElementById("chk-label").textContent = "Товары (" + t.qty + " компл.)";
+        document.getElementById("chk-goods").textContent = window.RIPPO_CART.money(t.sum);
+        document.getElementById("chk-total").textContent = window.RIPPO_CART.money(t.sum);
+      }
+
+      document.getElementById("order-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!window.RIPPO_CART.read().length) return;
+        window.RIPPO_CART.clear();
+        formWrap.classList.add("is-hidden");
+        done.classList.add("is-visible");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>

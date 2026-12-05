@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v21.css?v=20261205aa" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205aa" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205ab" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205ab" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -90,8 +90,9 @@
   <div data-shell-footer></div>
   <script src="js/models.js?v=20261205t"></script>
   <script src="js/skus.js?v=20261205t"></script>
-  <script src="js/shell-v8.js?v=20261205aa"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205aa"></script>
+  <script src="js/cart-store.js?v=20261205ab"></script>
+  <script src="js/shell-v8.js?v=20261205ab"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205ab"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -141,19 +142,28 @@
         return window.RIPPO_SKU_DEFAULT(mark, model);
       }
 
-      function cartHref() {
-        var q = new URLSearchParams();
-        if (mark) q.set("mark", mark);
-        if (model) q.set("model", model);
-        if (generation) q.set("generation", generation);
-        if (modification) q.set("modification", modification);
-        var chosen = [];
-        Object.keys(state).forEach(function (id) {
-          if (!state[id].on) return;
-          chosen.push(id + ":" + state[id].mm);
+      function selectedCartItems(items) {
+        var out = [];
+        var car = [mark, model].filter(Boolean).join(" ");
+        items.forEach(function (item) {
+          var st = state[item.id];
+          if (!st || !st.on) return;
+          var h = findHeight(item, st.mm);
+          out.push({
+            sku: item.sku,
+            title: item.title,
+            photo: item.photo,
+            mm: h.mm,
+            price: h.price,
+            qty: 1,
+            mark: mark,
+            model: model,
+            generation: generation,
+            modification: modification,
+            car: car
+          });
         });
-        q.set("items", chosen.join(","));
-        return "../../prototype/index.html?" + q.toString();
+        return out;
       }
 
       function updateSummary(items) {
@@ -181,8 +191,11 @@
         } else {
           summaryHint.textContent = "Итог собирает выбранные артикулы с высотами в один заказ — удобнее, чем добавлять каждую строку отдельно.";
         }
-        kitAdd.href = cartHref();
+        kitAdd.href = "cart.html";
+        kitAdd.classList.toggle("is-disabled", !count);
+        kitAdd.setAttribute("aria-disabled", count ? "false" : "true");
         kitAdd.textContent = count ? ("В корзину выбранное · " + formatPrice(total)) : "Выберите артикул";
+        kitAdd._cartItems = selectedCartItems(items);
       }
 
       function renderSkuCard(item, selectedByDefault) {
@@ -339,6 +352,14 @@
 
       kit.hidden = false;
       bindSkuList(items);
+
+      kitAdd.addEventListener("click", function (e) {
+        e.preventDefault();
+        var chosen = kitAdd._cartItems || [];
+        if (!chosen.length || !window.RIPPO_CART) return;
+        window.RIPPO_CART.addMany(chosen);
+        location.href = "cart.html";
+      });
     })();
   </script>
 </body>

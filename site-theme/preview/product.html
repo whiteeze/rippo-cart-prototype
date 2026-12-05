@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Проставки RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v21.css?v=20261205aa" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205aa" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205ab" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205ab" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -54,7 +54,7 @@
           </div>
 
           <div style="display:grid;gap:8px">
-            <a class="ui-btn ui-btn--primary ui-btn--fullwidth" id="pdp-cart" href="../../prototype/index.html">В корзину</a>
+            <a class="ui-btn ui-btn--primary ui-btn--fullwidth" id="pdp-cart" href="cart.html">В корзину</a>
             <a class="ui-btn ui-btn--secondary ui-btn--fullwidth" id="pdp-back" href="kit.html">К комплекту авто</a>
             <p class="rp-muted" style="margin:4px 0 0;text-align:center;font-size:13px">Нужна помощь? <a href="contacts.html">Консультация специалиста</a></p>
           </div>
@@ -95,8 +95,9 @@
 
   <div data-shell-footer></div>
   <script src="js/skus.js?v=20261205t"></script>
-  <script src="js/shell-v8.js?v=20261205aa"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205aa"></script>
+  <script src="js/cart-store.js?v=20261205ab"></script>
+  <script src="js/shell-v8.js?v=20261205ab"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205ab"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -181,21 +182,37 @@
         "<li>" + (item ? item.title : axisLabel) + "</li>" +
         '<li><a href="https://rippo.ru/zavodskie-parametry-klirensa" target="_blank" rel="noopener">Заводской клиренс модели</a></li>';
 
-      function syncCart() {
+      function currentCartItem() {
+        if (!item) return null;
         var active = document.querySelector("#pdp-heights .rp-option.is-active");
-        var q = new URLSearchParams();
-        if (mark) q.set("mark", mark);
-        if (model) q.set("model", model);
-        if (generation) q.set("generation", generation);
-        if (modification) q.set("modification", modification);
-        if (item) {
-          q.set("items", item.id + ":" + (active ? active.getAttribute("data-mm") : item.heights[0].mm));
-        } else {
-          q.set("axis", axis);
+        var mm = active ? Number(active.getAttribute("data-mm")) : item.heights[0].mm;
+        var h = null;
+        for (var i = 0; i < item.heights.length; i++) {
+          if (item.heights[i].mm === mm) h = item.heights[i];
         }
-        document.getElementById("pdp-cart").href = "../../prototype/index.html?" + q.toString();
+        if (!h) h = item.heights[0];
+        return {
+          sku: item.sku,
+          title: item.title,
+          photo: item.photo,
+          mm: h.mm,
+          price: h.price,
+          qty: 1,
+          mark: mark,
+          model: model,
+          generation: generation,
+          modification: modification,
+          car: [mark, model].filter(Boolean).join(" ")
+        };
       }
-      syncCart();
+
+      document.getElementById("pdp-cart").addEventListener("click", function (e) {
+        e.preventDefault();
+        var row = currentCartItem();
+        if (!row || !window.RIPPO_CART) return;
+        window.RIPPO_CART.addMany([row]);
+        location.href = "cart.html";
+      });
 
       document.querySelectorAll("#pdp-thumbs button").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -211,7 +228,6 @@
           btn.classList.add("is-active");
           var price = document.querySelector("[data-pdp-price]");
           if (price) price.textContent = btn.getAttribute("data-price");
-          syncCart();
         });
       });
     })();

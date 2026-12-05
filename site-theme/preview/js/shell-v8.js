@@ -1,4 +1,4 @@
-/* Shared shell injector for preview pages */
+﻿/* Shared shell injector for preview pages */
 (function () {
   var LOGO = "assets/rippo-logo-hd.png";
 
@@ -77,7 +77,7 @@
       '            </a>',
       '          </div>',
       '          <div class="header__cart">',
-      '            <a class="header__cart-btn" href="../../prototype/index.html" aria-label="Корзина">',
+      '            <a class="header__cart-btn" href="cart.html" aria-label="Корзина">',
       '              <svg class="icon-cart" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true" focusable="false"><path d="M184 184H69.8L41.9 30.6A8 8 0 0 0 34.1 24H16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/><circle cx="80" cy="204" r="20" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="184" cy="204" r="20" fill="none" stroke="currentColor" stroke-width="20"/><path d="M62.5 144H188.1a15.9 15.9 0 0 0 15.7-13.1L216 64H48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/></svg>',
       '              <span class="header__cart-total"><mark>Корзина</mark> <span class="header__cart-price">0 ₽</span></span>',
       '            </a>',
@@ -90,7 +90,7 @@
       '<nav class="rp-tabbar" aria-label="Мобильное меню">',
       '  <a class="rp-tabbar__item" href="index.html"><span class="rp-tabbar__ico" aria-hidden="true">⌂</span><span>Главная</span></a>',
       '  <button class="rp-tabbar__item" type="button" data-open-mobile-menu="1"><span class="rp-tabbar__ico" aria-hidden="true">☰</span><span>Меню</span></button>',
-      '  <a class="rp-tabbar__item" href="../../prototype/index.html"><span class="rp-tabbar__ico" aria-hidden="true">🛒</span><span>Корзина</span></a>',
+      '  <a class="rp-tabbar__item" href="cart.html"><span class="rp-tabbar__ico" aria-hidden="true">🛒</span><span>Корзина</span></a>',
       '  <a class="rp-tabbar__item" href="contacts.html"><span class="rp-tabbar__ico" aria-hidden="true">☎</span><span>Связь</span></a>',
       '</nav>',
       '<div class="rp-mobile-menu" id="rp-mobile-menu" aria-hidden="true">',
@@ -222,6 +222,18 @@
     });
   }
 
+  function ensureCartStore(done) {
+    if (window.RIPPO_CART) {
+      done();
+      return;
+    }
+    var s = document.createElement("script");
+    s.src = "js/cart-store.js?v=20261205ab";
+    s.onload = done;
+    s.onerror = done;
+    document.head.appendChild(s);
+  }
+
   function mount() {
     injectMadeInStyles();
     var head = document.querySelector("[data-shell-header]");
@@ -230,6 +242,9 @@
     if (foot) foot.outerHTML = footerHTML();
     stretchMadeIn();
     bindMobileMenu();
+    ensureCartStore(function () {
+      if (window.RIPPO_CART && window.RIPPO_CART.syncHeader) window.RIPPO_CART.syncHeader();
+    });
     window.addEventListener("resize", stretchMadeIn);
   }
 
