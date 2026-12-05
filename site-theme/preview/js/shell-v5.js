@@ -1,0 +1,184 @@
+/* Shared shell injector for preview pages */
+(function () {
+  var LOGO = "assets/rippo-logo-hd.png";
+
+  function headerHTML() {
+    return [
+      '<header class="header header--v3">',
+      '  <div class="container-fluid">',
+      '    <div class="header__mobile">',
+      '      <div class="header-mobole-row-01">',
+      '        <a class="header__logo" href="index.html"><img src="' + LOGO + '" alt="RIPPO"></a>',
+      '        <div class="text-header-block">Проставки<br>для увеличения клиренса</div>',
+      '        <span class="rp-made-in">Российское производство</span>',
+      '      </div>',
+      '      <div class="header-mobole-row-02">',
+      '        <div>',
+      '          <a class="header-mobile-phone" href="tel:+79391136236">+7 (939) 113-62-36</a>',
+      '          <a class="header-mobile-phone" href="tel:+79391136223">+7 (939) 113-62-23</a>',
+      '        </div>',
+      '        <p class="working text-center">Ежедневно с 8:00 до 21:00 МСК</p>',
+      '        <div class="rp-mobile-bar">',
+      '          <button class="ui-btn ui-btn--primary" type="button">Заказать звонок</button>',
+      '          <a class="ui-btn ui-btn--secondary" href="catalog.html">Каталог</a>',
+      '        </div>',
+      '      </div>',
+      '    </div>',
+      '    <div class="header__desktop">',
+      '      <div class="header__row header__row--02">',
+      '        <a class="header__logo" href="index.html"><img src="' + LOGO + '" alt="RIPPO"></a>',
+      '        <div class="text-header-block">Проставки<br>для увеличения клиренса</div>',
+      '        <span class="rp-made-in">Российское производство</span>',
+      '        <div class="header__call">',
+      '          <div class="bg-site_yellow rounded-full p-2" aria-hidden="true">',
+      '            <svg fill="none" height="22" stroke-width="1.5" viewBox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M18.1182 14.702L14 15.5C11.2183 14.1038 9.5 12.5 8.5 10L9.26995 5.8699L7.81452 2L4.0636 2C2.93605 2 2.04814 2.93178 2.21654 4.04668C2.63695 6.83 3.87653 11.8765 7.5 15.5C11.3052 19.3052 16.7857 20.9564 19.802 21.6127C20.9668 21.8662 22 20.9575 22 19.7655L22 16.1812L18.1182 14.702Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+      '          </div>',
+      '          <div class="header-call-block">',
+      '            <a class="header__call-link" href="tel:+79391136236">+7 (939) 113-62-36</a>',
+      '            <a class="header__call-link" href="tel:+79391136223">+7 (939) 113-62-23</a>',
+      '          </div>',
+      '        </div>',
+      '        <div class="header__group header__group--acc_action_cart">',
+      '          <button class="ui-btn ui-btn--primary" type="button">Заказать звонок</button>',
+      '          <p class="text-color-black text-sm">Ежедневно с 8:00 до 21:00 МСК</p>',
+      '        </div>',
+      '      </div>',
+      '      <div class="header__row header__row--03">',
+      '        <div class="header__catalog header__catalog--fullwidth">',
+      '          <button class="header__catalog-btn" type="button" data-open-catalog="1">☰ Каталоги</button>',
+      '        </div>',
+      '        <div class="header__tags"><ul class="header__tags-menu">',
+      '          <li><a class="header__tags-btn" href="about.html">О компании</a></li>',
+      '          <li><a class="header__tags-btn" href="reviews.html">Отзывы</a></li>',
+      '          <li><a class="header__tags-btn" href="delivery.html">Оплата и доставка</a></li>',
+      '          <li><a class="header__tags-btn" href="contacts.html">Контакты</a></li>',
+      '          <li><a class="header__tags-btn" href="faq.html">Вопрос - ответ</a></li>',
+      '          <li><a class="header__tags-btn" href="install.html">Установка</a></li>',
+      '        </ul></div>',
+      '        <div class="header-block-acc-cart">',
+      '          <div class="header__acc"><a class="header__acc-btn" href="#" aria-label="Личный кабинет">Кабинет</a></div>',
+      '          <div class="header__cart"><a class="header__cart-btn" href="../../prototype/index.html"><span class="header__cart-total"><mark>Корзина 0 ₽</mark></span></a></div>',
+      '        </div>',
+      '      </div>',
+      '    </div>',
+      '  </div>',
+      '</header>',
+      '<div class="header__catalog-offcanvas" aria-hidden="true">',
+      '  <div class="header__catalog-main">',
+      '    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">',
+      '      <strong>Каталоги</strong>',
+      '      <button type="button" data-close-catalog class="ui-btn ui-btn--ghost" style="min-height:36px;padding:0 12px">Закрыть</button>',
+      '    </div>',
+      '    <ul class="rp-footer__list" style="gap:12px;color:#111">',
+      '      <li><a href="catalog.html" style="color:#111">Каталог проставок</a></li>',
+      '      <li><a href="text.html" style="color:#111">Клиренс (дорожный просвет) автомобилей</a></li>',
+      '      <li><a href="contacts.html" style="color:#111">Консультация специалиста</a></li>',
+      '      <li><a href="text.html" style="color:#111">Сотрудничество</a></li>',
+      '    </ul>',
+      '  </div>',
+      '</div>'
+    ].join("\n");
+  }
+
+  function footerHTML() {
+    return [
+      '<footer class="rp-footer site-footer">',
+      '  <div class="rp-container">',
+      '    <div class="rp-footer__grid">',
+      '      <div class="rp-footer__brand">',
+      '        <a class="rp-footer__brand-logo" href="index.html" aria-label="RIPPO">',
+      '          <img src="' + LOGO + '" alt="RIPPO" width="148" height="65">',
+      '        </a>',
+      '        <p style="margin:14px 0 0;color:#9a9aa3;font-size:14px;max-width:28ch">Проставки для увеличения клиренса. Гарантия 5 лет. Доставка по России.</p>',
+      '      </div>',
+      '      <div>',
+      '        <div class="rp-footer__title">Информация</div>',
+      '        <ul class="rp-footer__list">',
+      '          <li><a href="delivery.html">Оплата и доставка</a></li>',
+      '          <li><a href="install.html">Установка</a></li>',
+      '          <li><a href="text.html">Гарантия и возврат</a></li>',
+      '          <li><a href="text.html">Политика данных</a></li>',
+      '          <li><a href="text.html">Публичная оферта</a></li>',
+      '        </ul>',
+      '      </div>',
+      '      <div>',
+      '        <div class="rp-footer__title">Разделы</div>',
+      '        <ul class="rp-footer__list">',
+      '          <li><a href="catalog.html">Каталог проставок</a></li>',
+      '          <li><a href="about.html">О компании</a></li>',
+      '          <li><a href="reviews.html">Отзывы</a></li>',
+      '          <li><a href="faq.html">Вопросы — ответы</a></li>',
+      '          <li><a href="contacts.html">Контакты</a></li>',
+      '        </ul>',
+      '      </div>',
+      '      <div>',
+      '        <div class="rp-footer__title">Связь</div>',
+      '        <div class="rp-footer__phones">',
+      '          <a href="tel:+79391136236">+7 (939) 113-62-36</a>',
+      '          <a href="tel:+79391136223">+7 (939) 113-62-23</a>',
+      '        </div>',
+      '        <p style="margin:8px 0;color:#9a9aa3;font-size:13px">Ежедневно с 8:00 до 21:00 МСК</p>',
+      '        <a href="mailto:rippo230223@gmail.com">rippo230223@gmail.com</a>',
+      '        <div style="margin-top:14px"><button class="ui-btn ui-btn--primary" type="button">Обратный звонок</button></div>',
+      '      </div>',
+      '    </div>',
+      '    <div class="rp-footer__meta">',
+      '      <span>ИП Нехамкин Дмитрий Вячеславович · ИНН 910226323090</span>',
+      '      <span>© 2026 Интернет-магазин проставок Rippo.ru</span>',
+      '    </div>',
+      '  </div>',
+      '</footer>'
+    ].join("\n");
+  }
+
+  function injectMadeInStyles() {
+    if (document.getElementById("rp-made-in-style")) return;
+    var style = document.createElement("style");
+    style.id = "rp-made-in-style";
+    style.textContent =
+      ".rp-made-in{display:block;flex:1 1 auto;min-width:0;margin:0 16px;text-align:center;" +
+      "font-size:11px;font-weight:500;letter-spacing:0;line-height:1.3;color:#555;" +
+      "white-space:nowrap;overflow:hidden;text-transform:none}" +
+      ".header-mobole-row-01 .rp-made-in{margin:0 8px;font-size:10px;text-align:right;color:#666}" +
+      ".rp-made-in__flag,.rp-made-in__text{display:none!important}" +
+      "@media (max-width:900px){.rp-made-in{margin:0 8px;font-size:10px}}";
+    document.head.appendChild(style);
+  }
+
+  function stretchMadeIn() {
+    var nodes = document.querySelectorAll(".header__desktop .rp-made-in, .header__row--02 .rp-made-in");
+    nodes.forEach(function (el) {
+      if (!el || !el.offsetParent && el.getBoundingClientRect().width === 0) return;
+      el.style.letterSpacing = "0px";
+      var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!text) return;
+      var gapCount = Math.max(text.length - 1, 1);
+      var avail = el.clientWidth;
+      var probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:0;text-transform:inherit";
+      probe.textContent = text;
+      el.appendChild(probe);
+      var base = probe.offsetWidth;
+      el.removeChild(probe);
+      if (!avail || !base) return;
+      var spacing = Math.max(0, Math.min(4.5, (avail - base) / gapCount));
+      el.style.letterSpacing = spacing.toFixed(2) + "px";
+    });
+  }
+
+  function mount() {
+    injectMadeInStyles();
+    var head = document.querySelector("[data-shell-header]");
+    var foot = document.querySelector("[data-shell-footer]");
+    if (head) head.outerHTML = headerHTML();
+    if (foot) foot.outerHTML = footerHTML();
+    stretchMadeIn();
+    window.addEventListener("resize", stretchMadeIn);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount);
+  } else {
+    mount();
+  }
+})();
