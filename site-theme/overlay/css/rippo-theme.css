@@ -2096,9 +2096,8 @@ footer.footer,
   }
 }
 
-/* Mobile bottom menu + drawer */
+/* Mobile bottom menu (rippo.ru sticky bar) */
 .rp-tabbar { display: none; }
-.rp-mobile-menu { display: none; }
 
 @media (max-width: 860px) {
   .header__desktop { display: none !important; }
@@ -2143,20 +2142,24 @@ footer.footer,
   }
   .rp-mobile-bar { display: none !important; }
 
-  body.rp-preview { padding-bottom: 72px; }
+  body.rp-preview { padding-bottom: 64px; }
 
   .rp-tabbar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    gap: 8px;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 80;
-    min-height: 58px;
+    z-index: 90;
+    min-height: 54px;
+    padding: 4px 0;
     background: #fff;
-    border-top: 2px solid var(--rp-yellow);
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+    border-top: 2px solid var(--rp-yellow, #fdef39);
+    box-shadow: none;
+    text-align: center;
   }
 
   .rp-tabbar__item {
@@ -2165,71 +2168,101 @@ footer.footer,
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 6px 4px;
+    width: 100%;
+    padding: 4px 2px;
     border: 0;
     background: transparent;
     color: #111;
     font: inherit;
-    font-size: 11px;
-    font-weight: 600;
     cursor: pointer;
     text-decoration: none;
+    position: relative;
+    white-space: nowrap;
   }
 
-  .rp-tabbar__ico { font-size: 16px; line-height: 1; }
-
-  .rp-mobile-menu {
+  .rp-tabbar__svg {
     display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    background: rgba(0, 0, 0, 0.45);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .18s ease;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+    fill: #111;
+    color: #111;
+    flex-shrink: 0;
   }
 
-  .rp-mobile-menu.is-open {
-    opacity: 1;
-    pointer-events: auto;
+  .rp-tabbar__svg--acc {
+    width: 22px;
+    height: 22px;
+    fill: none;
   }
 
-  .rp-mobile-menu__panel {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    max-height: 78vh;
-    overflow: auto;
-    background: #fff;
-    border-radius: 16px 16px 0 0;
-    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
-    transform: translateY(12px);
-    transition: transform .18s ease;
+  .rp-tabbar__item--cart .rp-tabbar__svg {
+    fill: none;
   }
 
-  .rp-mobile-menu.is-open .rp-mobile-menu__panel { transform: translateY(0); }
-
-  .rp-mobile-menu__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .rp-mobile-menu__list { display: grid; gap: 0; }
-
-  .rp-mobile-menu__list a {
+  .rp-tabbar__text {
     display: block;
-    padding: 14px 2px;
-    border-bottom: 1px solid var(--rp-line);
-    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 400;
     color: #111;
   }
 
-  html.rp-menu-open,
-  html.rp-menu-open body { overflow: hidden; }
+  .rp-tabbar__cart-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: 10px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--rp-yellow, #fdef39);
+    color: #111;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+  }
+
+  .rp-tabbar__catalog {
+    position: relative;
+    z-index: 95;
+  }
+
+  .rp-tabbar__popup {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+    min-width: 260px;
+    max-width: min(92vw, 320px);
+    padding: 16px 18px;
+    background: var(--rp-yellow, #fdef39);
+    border-radius: 6px;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .rp-tabbar__popup-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .rp-tabbar__popup-list a {
+    color: #111;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.25;
+  }
+
+  .rp-tabbar__popup-list a:hover {
+    text-decoration: underline;
+  }
 
   .rp-hero {
     min-height: 520px;

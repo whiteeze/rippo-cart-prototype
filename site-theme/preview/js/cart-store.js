@@ -112,6 +112,15 @@
       if (t.qty > 0) el.setAttribute("data-cart-qty", String(t.qty));
       else el.removeAttribute("data-cart-qty");
     });
+    document.querySelectorAll(".rp-tabbar__cart-badge").forEach(function (el) {
+      if (t.qty > 0) {
+        el.hidden = false;
+        el.textContent = String(t.qty);
+      } else {
+        el.hidden = true;
+        el.textContent = "0";
+      }
+    });
   }
 
   window.RIPPO_CART = {

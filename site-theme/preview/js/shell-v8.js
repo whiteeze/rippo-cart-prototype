@@ -88,29 +88,39 @@
       '  </div>',
       '</header>',
       '<nav class="rp-tabbar" aria-label="Мобильное меню">',
-      '  <a class="rp-tabbar__item" href="index.html"><span class="rp-tabbar__ico" aria-hidden="true">⌂</span><span>Главная</span></a>',
-      '  <button class="rp-tabbar__item" type="button" data-open-mobile-menu="1"><span class="rp-tabbar__ico" aria-hidden="true">☰</span><span>Меню</span></button>',
-      '  <a class="rp-tabbar__item" href="cart.html"><span class="rp-tabbar__ico" aria-hidden="true">🛒</span><span>Корзина</span></a>',
-      '  <a class="rp-tabbar__item" href="contacts.html"><span class="rp-tabbar__ico" aria-hidden="true">☎</span><span>Связь</span></a>',
-      '</nav>',
-      '<div class="rp-mobile-menu" id="rp-mobile-menu" aria-hidden="true">',
-      '  <div class="rp-mobile-menu__panel">',
-      '    <div class="rp-mobile-menu__head">',
-      '      <strong>Меню</strong>',
-      '      <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-close-mobile-menu>Закрыть</button>',
+      '  <a class="rp-tabbar__item" href="index.html">',
+      '    <svg class="rp-tabbar__svg" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><path d="M127.12,60.22,115.46,48.56h0L69,2.05a7,7,0,0,0-9.9,0L12.57,48.53h0L.88,60.22a3,3,0,0,0,4.24,4.24l6.57-6.57V121a7,7,0,0,0,7,7H46a7,7,0,0,0,7-7V81a1,1,0,0,1,1-1H74a1,1,0,0,1,1,1v40a7,7,0,0,0,7,7h27.34a7,7,0,0,0,7-7V57.92l6.54,6.54a3,3,0,0,0,4.24-4.24ZM110.34,121a1,1,0,0,1-1,1H82a1,1,0,0,1-1-1V81a7,7,0,0,0-7-7H54a7,7,0,0,0-7,7v40a1,1,0,0,1-1,1H18.69a1,1,0,0,1-1-1V51.9L63.29,6.29a1,1,0,0,1,1.41,0l45.63,45.63Z"/></svg>',
+      '    <span class="rp-tabbar__text">Главная</span>',
+      '  </a>',
+      '  <div class="rp-tabbar__catalog">',
+      '    <button class="rp-tabbar__item" type="button" data-open-mobile-menu="1" aria-expanded="false" aria-controls="rp-mobile-menu">',
+      '      <svg class="rp-tabbar__svg" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><path d="M50,12.5H2a2,2,0,0,1,0-4H50a2,2,0,0,1,0,4Z"/><path d="M50,28H2a2,2,0,0,1,0-4H50a2,2,0,0,1,0,4Z"/><path d="M50,43.5H2a2,2,0,0,1,0-4H50a2,2,0,0,1,0,4Z"/></svg>',
+      '      <span class="rp-tabbar__text">Каталог</span>',
+      '    </button>',
+      '    <div class="rp-tabbar__popup" id="rp-mobile-menu" hidden>',
+      '      <ul class="rp-tabbar__popup-list">',
+      '        <li><a href="catalog.html">Каталог проставок</a></li>',
+      '        <li><a href="text.html">Клиренс (дорожный просвет) автомобилей</a></li>',
+      '        <li><a href="about.html">О компании</a></li>',
+      '        <li><a href="delivery.html">Оплата и доставка</a></li>',
+      '        <li><a href="install.html">Установка</a></li>',
+      '        <li><a href="faq.html">Вопрос - ответ</a></li>',
+      '        <li><a href="reviews.html">Отзывы</a></li>',
+      '        <li><a href="contacts.html">Контакты</a></li>',
+      '        <li><a href="contacts.html">Консультация специалиста</a></li>',
+      '      </ul>',
       '    </div>',
-      '    <ul class="rp-mobile-menu__list">',
-      '      <li><a href="catalog.html">Каталог проставок</a></li>',
-      '      <li><a href="faq.html">Зачем ставить проставки</a></li>',
-      '      <li><a href="about.html">О компании</a></li>',
-      '      <li><a href="reviews.html">Отзывы</a></li>',
-      '      <li><a href="delivery.html">Оплата и доставка</a></li>',
-      '      <li><a href="install.html">Установка</a></li>',
-      '      <li><a href="contacts.html">Контакты</a></li>',
-      '      <li><a href="text.html">Клиренс автомобилей</a></li>',
-      '    </ul>',
       '  </div>',
-      '</div>',
+      '  <a class="rp-tabbar__item rp-tabbar__item--cart" href="cart.html" aria-label="Корзина">',
+      '    <svg class="rp-tabbar__svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M184 184H69.8L41.9 30.6A8 8 0 0 0 34.1 24H16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="17"/><circle cx="80" cy="204" r="20" fill="none" stroke="currentColor" stroke-width="17"/><circle cx="184" cy="204" r="20" fill="none" stroke="currentColor" stroke-width="17"/><path d="M62.5 144H188.1a15.9 15.9 0 0 0 15.7-13.1L216 64H48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="17"/></svg>',
+      '    <span class="rp-tabbar__text">Корзина</span>',
+      '    <span class="rp-tabbar__cart-badge" hidden>0</span>',
+      '  </a>',
+      '  <a class="rp-tabbar__item" href="#" aria-label="Профиль">',
+      '    <svg class="rp-tabbar__svg rp-tabbar__svg--acc" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 21v-2a7 7 0 0 1 14 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      '    <span class="rp-tabbar__text">Профиль</span>',
+      '  </a>',
+      '</nav>',
     ].join("\n");
   }
 
@@ -200,25 +210,28 @@
 
   function bindMobileMenu() {
     var menu = document.getElementById("rp-mobile-menu");
-    if (!menu) return;
-    function openMenu() {
-      menu.classList.add("is-open");
-      menu.setAttribute("aria-hidden", "false");
-      document.documentElement.classList.add("rp-menu-open");
+    var btn = document.querySelector("[data-open-mobile-menu]");
+    if (!menu || !btn) return;
+
+    function setOpen(open) {
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.documentElement.classList.toggle("rp-menu-open", open);
     }
-    function closeMenu() {
-      menu.classList.remove("is-open");
-      menu.setAttribute("aria-hidden", "true");
-      document.documentElement.classList.remove("rp-menu-open");
-    }
-    document.querySelectorAll("[data-open-mobile-menu]").forEach(function (btn) {
-      btn.addEventListener("click", openMenu);
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(menu.hidden);
     });
-    document.querySelectorAll("[data-close-mobile-menu]").forEach(function (btn) {
-      btn.addEventListener("click", closeMenu);
+
+    document.addEventListener("click", function (e) {
+      if (menu.hidden) return;
+      if (menu.contains(e.target) || btn.contains(e.target)) return;
+      setOpen(false);
     });
-    menu.addEventListener("click", function (e) {
-      if (e.target === menu) closeMenu();
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setOpen(false);
     });
   }
 
@@ -228,7 +241,7 @@
       return;
     }
     var s = document.createElement("script");
-    s.src = "js/cart-store.js?v=20261205ac";
+    s.src = "js/cart-store.js?v=20261205ad";
     s.onload = done;
     s.onerror = done;
     document.head.appendChild(s);
