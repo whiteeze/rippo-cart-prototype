@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205ad" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205ad" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205ag" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205ag" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -27,7 +27,6 @@
         </div>
         <div class="rp-page-head__actions">
           <a class="ui-btn ui-btn--secondary" id="brand-back-catalog" href="catalog.html">Вернуться в каталог</a>
-          <a class="ui-btn ui-btn--primary" href="contacts.html">Консультация</a>
         </div>
       </div>
 
@@ -43,40 +42,11 @@
 
       <div class="rp-kit-tools" id="brand-kit-tools" hidden>
         <a class="ui-btn ui-btn--secondary" id="clearance-link" href="https://rippo.ru/zavodskie-parametry-klirensa" target="_blank" rel="noopener" hidden>Узнать заводской клиренс</a>
-      </div>
-
-      <div class="rp-stance-mini" id="stance-mini" hidden>
-        <p class="rp-stance-mini__title">Проставками можно изменить положение кузова</p>
-        <div class="rp-stance-mini__cases">
-          <figure>
-            <svg viewBox="0 0 120 48" aria-hidden="true"><line x1="8" y1="40" x2="112" y2="40" stroke="#c8cad3" stroke-dasharray="4 4"/><rect x="28" y="18" width="10" height="22" fill="#FDEF39" stroke="#111"/><rect x="82" y="28" width="10" height="12" fill="#ddd" stroke="#111"/><path d="M20 28 H100 V36 H20 Z" fill="#2a2a2e"/></svg>
-            <figcaption>Только перед</figcaption>
-          </figure>
-          <figure>
-            <svg viewBox="0 0 120 48" aria-hidden="true"><line x1="8" y1="40" x2="112" y2="40" stroke="#c8cad3" stroke-dasharray="4 4"/><rect x="28" y="28" width="10" height="12" fill="#ddd" stroke="#111"/><rect x="82" y="18" width="10" height="22" fill="#FDEF39" stroke="#111"/><path d="M20 28 H100 V36 H20 Z" fill="#2a2a2e"/></svg>
-            <figcaption>Только зад</figcaption>
-          </figure>
-          <figure>
-            <svg viewBox="0 0 120 48" aria-hidden="true"><line x1="8" y1="40" x2="112" y2="40" stroke="#c8cad3" stroke-dasharray="4 4"/><rect x="28" y="14" width="10" height="26" fill="#FDEF39" stroke="#111"/><rect x="82" y="22" width="10" height="18" fill="#FDEF39" stroke="#111"/><path d="M18 24 L102 30 V36 H18 Z" fill="#2a2a2e"/></svg>
-            <figcaption>Разные высоты</figcaption>
-          </figure>
-        </div>
+        <a class="ui-btn ui-btn--primary" href="contacts.html">Консультация специалиста</a>
       </div>
 
       <section class="rp-kit" id="brand-kit" hidden>
         <div class="rp-sku-list" id="sku-list"></div>
-
-        <div class="rp-kit-summary rp-kit-summary--board">
-          <div class="rp-kit-summary__text">
-            <strong id="kit-summary-line">Выберите артикулы</strong>
-            <span class="rp-muted" id="kit-summary-price">Итого: 0 ₽</span>
-            <span class="rp-kit-summary__hint" id="kit-summary-hint">Итог собирает выбранные артикулы с высотами в один заказ — удобнее, чем добавлять каждую строку отдельно.</span>
-          </div>
-          <div class="rp-kit-summary__actions">
-            <a class="ui-btn ui-btn--primary" id="kit-add" href="#">В корзину выбран</a>
-          </div>
-        </div>
-
         <details class="rp-accordion">
           <summary>Характеристики</summary>
           <div class="rp-accordion__body" id="kit-specs">
@@ -90,9 +60,9 @@
   <div data-shell-footer></div>
   <script src="js/models.js?v=20261205t"></script>
   <script src="js/skus.js?v=20261205t"></script>
-  <script src="js/cart-store.js?v=20261205ad"></script>
-  <script src="js/shell-v9.js?v=20261205ad"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205ad"></script>
+  <script src="js/cart-store.js?v=20261205ag"></script>
+  <script src="js/shell-v9.js?v=20261205ag"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205ag"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -112,26 +82,12 @@
       var modelList = document.getElementById("brand-model-list");
       var kit = document.getElementById("brand-kit");
       var skuList = document.getElementById("sku-list");
-      var summaryLine = document.getElementById("kit-summary-line");
-      var summaryPrice = document.getElementById("kit-summary-price");
-      var summaryHint = document.getElementById("kit-summary-hint");
-      var kitAdd = document.getElementById("kit-add");
       var kitSpecs = document.getElementById("kit-specs");
-      var stanceMini = document.getElementById("stance-mini");
       var kitTools = document.getElementById("brand-kit-tools");
       var clearanceLink = document.getElementById("clearance-link");
 
-      var state = {};
-
       function formatPrice(n) {
         return n.toLocaleString("ru-RU") + " ₽";
-      }
-
-      function findHeight(item, mm) {
-        for (var i = 0; i < item.heights.length; i++) {
-          if (item.heights[i].mm === mm) return item.heights[i];
-        }
-        return item.heights[0];
       }
 
       function resolveSkus() {
@@ -142,145 +98,70 @@
         return window.RIPPO_SKU_DEFAULT(mark, model);
       }
 
-      function selectedCartItems(items) {
-        var out = [];
-        var car = [mark, model].filter(Boolean).join(" ");
-        items.forEach(function (item) {
-          var st = state[item.id];
-          if (!st || !st.on) return;
-          var h = findHeight(item, st.mm);
-          out.push({
-            sku: item.sku,
-            title: item.title,
-            photo: item.photo,
-            mm: h.mm,
-            price: h.price,
-            qty: 1,
-            mark: mark,
-            model: model,
-            generation: generation,
-            modification: modification,
-            car: car
-          });
-        });
-        return out;
+      function cartRow(item, h) {
+        return {
+          sku: item.sku,
+          title: item.title,
+          photo: item.photo,
+          mm: h.mm,
+          price: h.price,
+          qty: 1,
+          mark: mark,
+          model: model,
+          generation: generation,
+          modification: modification,
+          car: [mark, model].filter(Boolean).join(" ")
+        };
       }
 
-      function updateSummary(items) {
-        var parts = [];
-        var total = 0;
-        var count = 0;
-        items.forEach(function (item) {
-          var st = state[item.id];
-          if (!st || !st.on) return;
-          var h = findHeight(item, st.mm);
-          parts.push(item.title + " " + h.mm + " мм");
-          total += h.price;
-          count += 1;
-          var priceEl = document.getElementById("price-" + item.id);
-          if (priceEl) priceEl.textContent = formatPrice(h.price);
-        });
-        summaryLine.textContent = count ? parts.join(" + ") : "Отметьте нужные артикулы";
-        summaryPrice.textContent = "Итого: " + formatPrice(total);
-        if (count === 1) {
-          summaryHint.textContent = "Один артикул — в корзину уходит только он с выбранной высотой.";
-        } else if (count === 2) {
-          summaryHint.textContent = "Два артикула с независимыми высотами собираются в один заказ.";
-        } else if (count >= 3) {
-          summaryHint.textContent = "Три артикула (включая удлинитель) — один итог вместо трёх отдельных добавлений.";
-        } else {
-          summaryHint.textContent = "Итог собирает выбранные артикулы с высотами в один заказ — удобнее, чем добавлять каждую строку отдельно.";
-        }
-        kitAdd.href = "cart.html";
-        kitAdd.classList.toggle("is-disabled", !count);
-        kitAdd.setAttribute("aria-disabled", count ? "false" : "true");
-        kitAdd.textContent = count ? ("В корзину выбранное · " + formatPrice(total)) : "Выберите артикул";
-        kitAdd._cartItems = selectedCartItems(items);
-      }
-
-      function renderSkuCard(item, selectedByDefault) {
-        var defaultMm = item.heights[1] ? item.heights[1].mm : item.heights[0].mm;
-        state[item.id] = { on: !!selectedByDefault, mm: defaultMm };
-
-        var heights = item.heights.map(function (h) {
+      function renderSkuCard(item) {
+        var buys = item.heights.map(function (h) {
           return (
-            '<button type="button" class="rp-height' + (h.mm === defaultMm ? " is-active" : "") + '" data-mm="' + h.mm + '" role="radio" aria-checked="' + (h.mm === defaultMm) + '">' +
-              "<span>" + h.mm + " мм</span><strong>" + formatPrice(h.price) + "</strong>" +
+            '<button type="button" class="rp-buy-mm" data-sku-id="' + item.id + '" data-mm="' + h.mm + '">' +
+              '<span class="rp-buy-mm__action">В корзину</span>' +
+              '<span class="rp-buy-mm__mm">' + h.mm + " мм</span>" +
+              '<strong class="rp-buy-mm__price">' + formatPrice(h.price) + "</strong>" +
             "</button>"
           );
         }).join("");
 
-        var thumbs = (item.photos || [item.photo]).map(function (src, i) {
-          return '<button type="button" class="' + (i === 0 ? "is-active" : "") + '" data-src="' + src + '"><img src="' + src + '" alt=""></button>';
-        }).join("");
-
         return (
           '<article class="rp-sku-card" data-sku-id="' + item.id + '">' +
-            '<label class="rp-sku-card__check"><input type="checkbox" data-toggle="' + item.id + '"' + (selectedByDefault ? " checked" : "") + '> В заказ</label>' +
+            '<header class="rp-sku-card__head"><h2>' + item.title + "</h2></header>" +
             '<div class="rp-sku-card__media">' +
               '<img class="rp-sku-card__main" src="' + item.photo + '" alt="' + item.title + '">' +
-              '<div class="rp-sku-card__thumbs">' + thumbs + "</div>" +
             "</div>" +
             '<div class="rp-sku-card__body">' +
               '<span class="rp-sku-card__sku">Артикул: ' + item.sku + "</span>" +
-              "<h2>" + item.title + "</h2>" +
+              '<p class="rp-sku-card__meta">Материал: полиуретан</p>' +
               '<p class="rp-muted">' + item.description + "</p>" +
-              '<div class="rp-heights rp-heights--row" data-heights="' + item.id + '">' + heights + "</div>" +
-              '<div class="rp-sku-card__price" id="price-' + item.id + '">' + formatPrice(findHeight(item, defaultMm).price) + "</div>" +
-              '<details class="rp-accordion rp-accordion--nested">' +
-                "<summary>Необходимый крепёж</summary>" +
-                '<div class="rp-accordion__body"><p>' + item.fastener + "</p></div>" +
-              "</details>" +
-              '<a class="ui-btn ui-btn--secondary" href="product.html?mark=' + encodeURIComponent(mark) +
-                "&model=" + encodeURIComponent(model) +
-                "&generation=" + encodeURIComponent(generation) +
-                "&modification=" + encodeURIComponent(modification) +
-                "&axis=" + encodeURIComponent(item.axis) +
-                "&sku=" + encodeURIComponent(item.sku) + '">Карточка артикула</a>' +
+              '<p class="rp-sku-card__note">Цена указана за комплект. 2 проставки + необходимый крепёж</p>' +
+              '<div class="rp-buy-mm-list">' + buys + "</div>" +
             "</div>" +
           "</article>"
         );
       }
 
       function bindSkuList(items) {
-        skuList.innerHTML = items.map(function (item, idx) {
-          return renderSkuCard(item, idx < 2);
-        }).join("");
+        var byId = {};
+        items.forEach(function (item) { byId[item.id] = item; });
+        skuList.innerHTML = items.map(renderSkuCard).join("");
 
-        skuList.querySelectorAll("[data-toggle]").forEach(function (box) {
-          box.addEventListener("change", function () {
-            state[box.getAttribute("data-toggle")].on = box.checked;
-            updateSummary(items);
+        skuList.querySelectorAll(".rp-buy-mm").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!window.RIPPO_CART) return;
+            var item = byId[btn.getAttribute("data-sku-id")];
+            if (!item) return;
+            var mm = Number(btn.getAttribute("data-mm"));
+            var h = null;
+            for (var i = 0; i < item.heights.length; i++) {
+              if (item.heights[i].mm === mm) { h = item.heights[i]; break; }
+            }
+            if (!h) return;
+            window.RIPPO_CART.addMany([cartRow(item, h)]);
+            location.href = "cart.html";
           });
         });
-
-        skuList.querySelectorAll("[data-heights]").forEach(function (group) {
-          var id = group.getAttribute("data-heights");
-          group.querySelectorAll(".rp-height").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              group.querySelectorAll(".rp-height").forEach(function (el) {
-                var on = el === btn;
-                el.classList.toggle("is-active", on);
-                el.setAttribute("aria-checked", on ? "true" : "false");
-              });
-              state[id].mm = Number(btn.getAttribute("data-mm"));
-              updateSummary(items);
-            });
-          });
-        });
-
-        skuList.querySelectorAll(".rp-sku-card").forEach(function (card) {
-          var main = card.querySelector(".rp-sku-card__main");
-          card.querySelectorAll(".rp-sku-card__thumbs button").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              card.querySelectorAll(".rp-sku-card__thumbs button").forEach(function (b) { b.classList.remove("is-active"); });
-              btn.classList.add("is-active");
-              main.src = btn.getAttribute("data-src");
-            });
-          });
-        });
-
-        updateSummary(items);
       }
 
       function goModel(nextModel) {
@@ -328,10 +209,9 @@
       crumbModelWrap.hidden = false;
       crumbModel.textContent = model;
       title.textContent = titleParts.join(" · ");
-      lead.textContent = "Все артикулы для выбранного автомобиля. Высоту по осям выбирайте независимо.";
+      lead.textContent = "Выберите высоту и добавьте нужный артикул в корзину.";
 
       kitTools.hidden = false;
-      stanceMini.hidden = false;
       var clearanceKeyFull = [mark, model, generation].filter(Boolean).join("|");
       var clearanceKeyShort = [mark, model].filter(Boolean).join("|");
       var clearanceUrl = (window.RIPPO_CLEARANCE && (window.RIPPO_CLEARANCE[clearanceKeyFull] || window.RIPPO_CLEARANCE[clearanceKeyShort])) || "";
@@ -352,14 +232,6 @@
 
       kit.hidden = false;
       bindSkuList(items);
-
-      kitAdd.addEventListener("click", function (e) {
-        e.preventDefault();
-        var chosen = kitAdd._cartItems || [];
-        if (!chosen.length || !window.RIPPO_CART) return;
-        window.RIPPO_CART.addMany(chosen);
-        location.href = "cart.html";
-      });
     })();
   </script>
 </body>

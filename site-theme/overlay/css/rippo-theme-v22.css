@@ -2625,108 +2625,124 @@ footer.footer,
 
 .rp-sku-list {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
 }
 
 .rp-sku-card {
-  display: grid;
-  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
-  gap: 16px;
-  padding: 14px;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--rp-line);
-  border-radius: var(--rp-radius);
+  border-radius: 10px;
   background: #fff;
   box-shadow: var(--rp-shadow);
-  position: relative;
+  overflow: hidden;
 }
 
-.rp-sku-card__check {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  z-index: 1;
+.rp-sku-card__head {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--rp-yellow, #fdef39);
+}
+
+.rp-sku-card__head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111;
+  text-align: center;
 }
 
 .rp-sku-card__media {
-  display: grid;
-  gap: 8px;
-  align-content: start;
+  padding: 12px 14px 0;
 }
 
 .rp-sku-card__main {
+  display: block;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 1.15;
   object-fit: contain;
-  background: #f6f6f8;
-  border: 1px solid var(--rp-line);
-  border-radius: 10px;
-  padding: 14px;
-}
-
-.rp-sku-card__thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.rp-sku-card__thumbs button {
-  aspect-ratio: 1;
-  padding: 4px;
-  border: 1px solid var(--rp-line);
+  background: #f7f7f9;
   border-radius: 8px;
-  background: #f6f6f8;
-  cursor: pointer;
-}
-
-.rp-sku-card__thumbs button.is-active {
-  border-color: #111;
-  box-shadow: 0 0 0 2px var(--rp-yellow);
-}
-
-.rp-sku-card__thumbs img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .rp-sku-card__body {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   align-content: start;
-  padding-right: 110px;
+  padding: 12px 14px 16px;
 }
 
-.rp-sku-card__body h2 {
+.rp-sku-card__sku,
+.rp-sku-card__meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+.rp-sku-card__body .rp-muted {
   margin: 0;
-  font-size: 18px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rp-sku-card__note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--rp-muted);
+}
+
+.rp-buy-mm-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rp-buy-mm {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f4f4f6;
+  color: #111;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.rp-buy-mm:hover {
+  background: var(--rp-yellow, #fdef39);
+  border-color: #111;
+  box-shadow: 0 0 0 1px #111;
+}
+
+.rp-buy-mm__action {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rp-buy-mm__mm {
+  font-size: 15px;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.rp-sku-card__sku {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--rp-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.rp-sku-card__price {
-  font-size: 22px;
+.rp-buy-mm__price {
+  justify-self: end;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.rp-kit-summary__hint {
-  display: block;
-  font-size: 12px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.62);
-  max-width: 52ch;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .rp-accordion {
@@ -2789,22 +2805,8 @@ footer.footer,
   padding: 0 12px 12px;
 }
 
-@media (max-width: 900px) {
-  .rp-sku-card {
-    grid-template-columns: 1fr;
-  }
-
-  .rp-sku-card__body {
-    padding-right: 0;
-    padding-top: 8px;
-  }
-
-  .rp-sku-card__check {
-    position: static;
-    justify-self: start;
-  }
-
-  .rp-stance-mini__cases {
+@media (max-width: 980px) {
+  .rp-sku-list {
     grid-template-columns: 1fr;
   }
 
