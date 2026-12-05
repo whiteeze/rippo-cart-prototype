@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Проставки RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205ad" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205ad" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205ah" />
+  <link rel="stylesheet" href="css/preview.css?v=20261205ah" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -37,14 +37,9 @@
           <span class="rp-badge">В наличии</span>
           <h1 id="pdp-title" style="margin-top:12px">Проставки RIPPO</h1>
           <p class="rp-muted" id="pdp-sku">Артикул: R-100 · Полиуретан СКУ-ПФЛ-100</p>
-          <p class="rp-price" data-pdp-price style="margin:14px 0">1 890 ₽</p>
-          <p class="rp-muted" style="margin:0 0 12px">Цена за комплект на ось · под выбранную модель</p>
+          <p class="rp-muted" style="margin:12px 0">Цена указана за комплект. 2 проставки + необходимый крепёж</p>
 
-          <div class="rp-options" id="pdp-heights" aria-label="Высота">
-            <button type="button" class="rp-option" data-price="1 490 ₽"><span>Высота 20 мм</span><strong>1 490 ₽</strong></button>
-            <button type="button" class="rp-option is-active" data-price="1 890 ₽"><span>Высота 30 мм</span><strong>1 890 ₽</strong></button>
-            <button type="button" class="rp-option" data-price="2 190 ₽"><span>Высота 40 мм</span><strong>2 190 ₽</strong></button>
-          </div>
+          <div class="rp-buy-mm-list" id="pdp-heights" aria-label="Высота"></div>
 
           <div class="rp-pdp__trust">
             <span>Гарантия 5 лет без ограничения пробега</span>
@@ -54,7 +49,6 @@
           </div>
 
           <div style="display:grid;gap:8px">
-            <a class="ui-btn ui-btn--primary ui-btn--fullwidth" id="pdp-cart" href="cart.html">В корзину</a>
             <a class="ui-btn ui-btn--secondary ui-btn--fullwidth" id="pdp-back" href="kit.html">К комплекту авто</a>
             <p class="rp-muted" style="margin:4px 0 0;text-align:center;font-size:13px">Нужна помощь? <a href="contacts.html">Консультация специалиста</a></p>
           </div>
@@ -95,9 +89,9 @@
 
   <div data-shell-footer></div>
   <script src="js/skus.js?v=20261205t"></script>
-  <script src="js/cart-store.js?v=20261205ad"></script>
-  <script src="js/shell-v9.js?v=20261205ad"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205ad"></script>
+  <script src="js/cart-store.js?v=20261205ah"></script>
+  <script src="js/shell-v9.js?v=20261205ah"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261205ah"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -166,53 +160,21 @@
         }).join("");
 
         var heightBox = document.getElementById("pdp-heights");
-        heightBox.innerHTML = item.heights.map(function (h, idx) {
-          var active = idx === 1 || (item.heights.length === 1 && idx === 0);
-          return '<button type="button" class="rp-option' + (active ? " is-active" : "") + '" data-mm="' + h.mm + '" data-price="' + formatPrice(h.price) + '"><span>Высота ' + h.mm + ' мм</span><strong>' + formatPrice(h.price) + '</strong></button>';
+        heightBox.innerHTML = item.heights.map(function (h) {
+          return (
+            '<button type="button" class="rp-buy-mm" data-mm="' + h.mm + '">' +
+              '<span class="rp-buy-mm__action">В корзину</span>' +
+              '<span class="rp-buy-mm__mm">' + h.mm + " мм</span>" +
+              '<strong class="rp-buy-mm__price">' + formatPrice(h.price) + "</strong>" +
+            "</button>"
+          );
         }).join("");
-
-        var activePrice = heightBox.querySelector(".rp-option.is-active");
-        if (activePrice) {
-          document.querySelector("[data-pdp-price]").textContent = activePrice.getAttribute("data-price");
-        }
       }
 
       document.getElementById("pdp-compat").innerHTML =
         "<li>" + (car || mark) + "</li>" +
         "<li>" + (item ? item.title : axisLabel) + "</li>" +
         '<li><a href="https://rippo.ru/zavodskie-parametry-klirensa" target="_blank" rel="noopener">Заводской клиренс модели</a></li>';
-
-      function currentCartItem() {
-        if (!item) return null;
-        var active = document.querySelector("#pdp-heights .rp-option.is-active");
-        var mm = active ? Number(active.getAttribute("data-mm")) : item.heights[0].mm;
-        var h = null;
-        for (var i = 0; i < item.heights.length; i++) {
-          if (item.heights[i].mm === mm) h = item.heights[i];
-        }
-        if (!h) h = item.heights[0];
-        return {
-          sku: item.sku,
-          title: item.title,
-          photo: item.photo,
-          mm: h.mm,
-          price: h.price,
-          qty: 1,
-          mark: mark,
-          model: model,
-          generation: generation,
-          modification: modification,
-          car: [mark, model].filter(Boolean).join(" ")
-        };
-      }
-
-      document.getElementById("pdp-cart").addEventListener("click", function (e) {
-        e.preventDefault();
-        var row = currentCartItem();
-        if (!row || !window.RIPPO_CART) return;
-        window.RIPPO_CART.addMany([row]);
-        location.href = "cart.html";
-      });
 
       document.querySelectorAll("#pdp-thumbs button").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -222,12 +184,29 @@
         });
       });
 
-      document.querySelectorAll("#pdp-heights .rp-option").forEach(function (btn) {
+      document.querySelectorAll("#pdp-heights .rp-buy-mm").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          document.querySelectorAll("#pdp-heights .rp-option").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          var price = document.querySelector("[data-pdp-price]");
-          if (price) price.textContent = btn.getAttribute("data-price");
+          if (!item || !window.RIPPO_CART) return;
+          var mm = Number(btn.getAttribute("data-mm"));
+          var h = null;
+          for (var i = 0; i < item.heights.length; i++) {
+            if (item.heights[i].mm === mm) { h = item.heights[i]; break; }
+          }
+          if (!h) return;
+          window.RIPPO_CART.addMany([{
+            sku: item.sku,
+            title: item.title,
+            photo: item.photo,
+            mm: h.mm,
+            price: h.price,
+            qty: 1,
+            mark: mark,
+            model: model,
+            generation: generation,
+            modification: modification,
+            car: [mark, model].filter(Boolean).join(" ")
+          }]);
+          location.href = "cart.html";
         });
       });
     })();
