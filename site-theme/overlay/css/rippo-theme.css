@@ -685,46 +685,103 @@ footer.footer,
 
 .rp-quickpick__panel {
   background: #fff;
-  border: 1px solid var(--rp-line);
-  border-radius: var(--rp-radius);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 14px;
   box-shadow: var(--rp-shadow);
-  padding: 18px 18px 16px;
+  padding: 16px 16px 14px;
 }
 
 .rp-quickpick__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
-  margin-bottom: 14px;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f3;
+}
+
+.rp-quickpick__intro {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
 }
 
 .rp-quickpick__title {
-  margin: 0 0 4px;
-  font-size: clamp(18px, 2vw, 22px);
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 20px);
   letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #111;
 }
 
 .rp-quickpick__text {
   margin: 0;
-  color: var(--rp-muted);
-  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #5c5c66;
+  font-size: 13px;
+  line-height: 1.35;
 }
 
-.rp-quickpick__all {
-  font-size: 14px;
-  font-weight: 700;
+.rp-quickpick__step {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--rp-yellow);
   color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
+.rp-quickpick__all {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rp-line);
+  background: #fafafc;
+  transition: background .15s ease, border-color .15s ease;
+}
+
 .rp-quickpick__all:hover {
-  color: var(--rp-yellow-dark);
+  color: #111;
+  background: var(--rp-yellow-soft);
+  border-color: #111;
 }
 
 .rp-filter-avto--home {
   margin-bottom: 0;
+  background: #f7f7f9;
+  border: 1px solid #ececf1;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.rp-filter-avto--home select {
+  border-radius: 10px;
+  border-color: #e3e3ea;
+}
+
+.rp-filter-avto--home select:focus {
+  outline: none;
+  border-color: #111;
+  box-shadow: 0 0 0 2px var(--rp-yellow);
+}
+
+.rp-filter-avto--home .rp-filter-avto__submit {
+  min-height: 48px;
+  border-radius: 10px;
+  font-weight: 800;
 }
 
 /* Benefits — below hero, not half-clipped on the first screen */
@@ -2047,6 +2104,7 @@ footer.footer,
 
 .rp-quickpick--in-hero .rp-quickpick__panel {
   box-shadow: 0 18px 40px rgba(17, 17, 17, 0.18);
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
 }
 
 .rp-contact-note {
