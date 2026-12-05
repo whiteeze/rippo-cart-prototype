@@ -3344,41 +3344,37 @@ html.is-cart-open .rp-cart-drawer__panel {
 .rp-cart-price {
   display: grid;
   justify-items: end;
-  gap: 2px;
+  gap: 1px;
   text-align: right;
   line-height: 1.2;
 }
 
 .rp-cart-price__now {
-  font-size: 16px;
-  font-weight: 800;
-  color: #111;
+  font-size: 18px;
+  font-weight: 700;
+  color: #343434;
 }
 
 .rp-cart-price__old {
-  font-size: 13px;
+  display: block;
+  font-size: 14px;
   font-weight: 600;
-  color: #9a9aa3;
+  color: #bdc2d3;
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
   text-decoration-color: #e25555;
 }
 
-.rp-cart-price__unit,
-.rp-cart-price small {
+.rp-cart-price__unit {
   display: block;
-  font-size: 12px;
+  margin-top: 2px;
+  font-size: 13px;
   font-weight: 500;
-  color: #8a8fa3;
+  color: #bdc2d3;
 }
 
 .rp-cart-price--compact .rp-cart-price__now {
-  font-size: 16px;
-}
-
-.rp-cart-price--compact .rp-cart-price__old {
-  display: block;
-  margin-bottom: 1px;
+  font-size: 18px;
 }
 
 .ui-btn--ghost {
