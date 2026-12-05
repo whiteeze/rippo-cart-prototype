@@ -10,7 +10,10 @@
       '      <div class="header-mobole-row-01">',
       '        <a class="header__logo" href="index.html"><img src="' + LOGO + '" alt="RIPPO"></a>',
       '        <div class="text-header-block">Проставки<br>для увеличения клиренса</div>',
-      '        <span class="rp-made-in">Российское производство</span>',
+      '        <span class="rp-made-in" title="Российское производство">' +
+      '          <span class="rp-made-in__flag" aria-hidden="true"></span>' +
+      '          <span class="rp-made-in__text">Российское<br>производство</span>' +
+      '        </span>',
       '      </div>',
       '      <div class="header-mobole-row-02">',
       '        <div>',
@@ -28,7 +31,10 @@
       '      <div class="header__row header__row--02">',
       '        <a class="header__logo" href="index.html"><img src="' + LOGO + '" alt="RIPPO"></a>',
       '        <div class="text-header-block">Проставки<br>для увеличения клиренса</div>',
-      '        <span class="rp-made-in">Российское производство</span>',
+      '        <span class="rp-made-in" title="Российское производство">' +
+      '          <span class="rp-made-in__flag" aria-hidden="true"></span>' +
+      '          <span class="rp-made-in__text">Российское<br>производство</span>' +
+      '        </span>',
       '        <div class="header__call">',
       '          <div class="bg-site_yellow rounded-full p-2" aria-hidden="true">',
       '            <svg fill="none" height="22" stroke-width="1.5" viewBox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M18.1182 14.702L14 15.5C11.2183 14.1038 9.5 12.5 8.5 10L9.26995 5.8699L7.81452 2L4.0636 2C2.93605 2 2.04814 2.93178 2.21654 4.04668C2.63695 6.83 3.87653 11.8765 7.5 15.5C11.3052 19.3052 16.7857 20.9564 19.802 21.6127C20.9668 21.8662 22 20.9575 22 19.7655L22 16.1812L18.1182 14.702Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
