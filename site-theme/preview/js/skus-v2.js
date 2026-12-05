@@ -11,7 +11,7 @@ window.RIPPO_SKUS = {
       photos: [
         "assets/rippo-prostavka-photo.png?v=5",
         "assets/rippo-prostavka-3d.jpg?v=5",
-        "assets/rippo-prostavka-3d-close.jpg?v=5"
+        "assets/rippo-prostavka-3d-close.jpg?v=6"
       ],
       description: "Передние проставки для Ford Focus III. Компенсируют просадку пружин и поднимают переднюю ось.",
       fastener: "Болты М10×1.25 удлинённые — 2 шт, шайбы — 2 шт, стопорные гайки — 2 шт.",
@@ -27,9 +27,9 @@ window.RIPPO_SKUS = {
       title: "Задние проставки",
       axis: "rear",
       sale: true,
-      photo: "assets/rippo-prostavka-3d-close.jpg?v=5",
+      photo: "assets/rippo-prostavka-3d-close.jpg?v=6",
       photos: [
-        "assets/rippo-prostavka-3d-close.jpg?v=5",
+        "assets/rippo-prostavka-3d-close.jpg?v=6",
         "assets/rippo-prostavka-3d.jpg?v=5",
         "assets/rippo-prostavka-3d-kit.jpg?v=5"
       ],
@@ -77,7 +77,7 @@ window.RIPPO_SKU_DEFAULT = function (mark, model) {
       photos: [
         "assets/rippo-prostavka-photo.png?v=5",
         "assets/rippo-prostavka-3d.jpg?v=5",
-        "assets/rippo-prostavka-3d-close.jpg?v=5"
+        "assets/rippo-prostavka-3d-close.jpg?v=6"
       ],
       description: "Передние проставки для " + car + ". Полиуретан СКУ-ПФЛ-100, крепёж в комплекте.",
       fastener: "Болты удлинённые, шайбы и стопорные гайки под вашу модель — в комплекте на ось.",
@@ -93,9 +93,9 @@ window.RIPPO_SKU_DEFAULT = function (mark, model) {
       title: "Задние проставки",
       axis: "rear",
       sale: true,
-      photo: "assets/rippo-prostavka-3d-close.jpg?v=5",
+      photo: "assets/rippo-prostavka-3d-close.jpg?v=6",
       photos: [
-        "assets/rippo-prostavka-3d-close.jpg?v=5",
+        "assets/rippo-prostavka-3d-close.jpg?v=6",
         "assets/rippo-prostavka-3d.jpg?v=5",
         "assets/rippo-prostavka-3d-kit.jpg?v=5"
       ],
