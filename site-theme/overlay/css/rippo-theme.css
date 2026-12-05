@@ -677,7 +677,7 @@ footer.footer,
 }
 
 .rp-hero__text {
-  margin: 0;
+  margin: 0 0 14px;
   max-width: 46ch;
   color: rgba(255,255,255,.88);
   font-size: 16px;
@@ -2092,7 +2092,7 @@ footer.footer,
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin: 4px 0 16px;
+  margin: 0 0 4px;
   min-height: 48px;
   padding: 10px 20px 10px 12px;
   border-radius: 999px;
