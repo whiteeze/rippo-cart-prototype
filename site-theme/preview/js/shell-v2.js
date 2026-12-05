@@ -136,12 +136,34 @@
     var style = document.createElement("style");
     style.id = "rp-made-in-style";
     style.textContent =
-      ".rp-made-in{display:block;flex:1 1 auto;min-width:0;margin:0 20px;text-align:center;" +
-      "font-size:clamp(18px,2.1vw,28px);font-weight:800;letter-spacing:.01em;line-height:1.15;color:#111}" +
-      ".header-mobole-row-01 .rp-made-in{margin:0 10px;font-size:14px;text-align:right}" +
+      ".rp-made-in{display:block;flex:1 1 auto;min-width:0;margin:0 16px;text-align:center;" +
+      "font-size:12px;font-weight:600;letter-spacing:0;line-height:1.2;color:#333;" +
+      "white-space:nowrap;overflow:hidden;text-transform:uppercase}" +
+      ".header-mobole-row-01 .rp-made-in{margin:0 8px;font-size:10px;text-align:right}" +
       ".rp-made-in__flag,.rp-made-in__text{display:none!important}" +
-      "@media (max-width:900px){.rp-made-in{margin:0 8px;font-size:15px}}";
+      "@media (max-width:900px){.rp-made-in{margin:0 8px;font-size:11px}}";
     document.head.appendChild(style);
+  }
+
+  function stretchMadeIn() {
+    var nodes = document.querySelectorAll(".header__desktop .rp-made-in, .header__row--02 .rp-made-in");
+    nodes.forEach(function (el) {
+      if (!el || !el.offsetParent && el.getBoundingClientRect().width === 0) return;
+      el.style.letterSpacing = "0px";
+      var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!text) return;
+      var gapCount = Math.max(text.length - 1, 1);
+      var avail = el.clientWidth;
+      var probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:0;text-transform:inherit";
+      probe.textContent = text;
+      el.appendChild(probe);
+      var base = probe.offsetWidth;
+      el.removeChild(probe);
+      if (!avail || !base) return;
+      var spacing = Math.max(0, (avail - base) / gapCount);
+      el.style.letterSpacing = spacing.toFixed(2) + "px";
+    });
   }
 
   function mount() {
@@ -150,6 +172,8 @@
     var foot = document.querySelector("[data-shell-footer]");
     if (head) head.outerHTML = headerHTML();
     if (foot) foot.outerHTML = footerHTML();
+    stretchMadeIn();
+    window.addEventListener("resize", stretchMadeIn);
   }
 
   if (document.readyState === "loading") {
