@@ -1,4 +1,4 @@
-/* RIPPO theme overlay — evolutionary redesign for current CMS classes
+﻿/* RIPPO theme overlay — evolutionary redesign for current CMS classes
    Keep brand: #fdef39, Montserrat/Poppins, logo, structure
    Load AFTER mclib + local CSS */
 
@@ -2475,3 +2475,8 @@ footer.footer,
 
 /* restore bust 20261205a */
 
+
+.rp-hero__copy .rp-hero__brand { order: 1; }
+.rp-hero__copy .rp-hero__title { order: 2; }
+.rp-hero__copy .rp-hero__text { order: 3; }
+.rp-hero__copy .rp-hero__cod { order: 4; }
