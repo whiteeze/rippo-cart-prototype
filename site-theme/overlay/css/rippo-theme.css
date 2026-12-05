@@ -1959,23 +1959,23 @@ footer.footer,
   min-width: 0;
   margin: 0 16px;
   text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  line-height: 1.2;
-  color: #333;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: #555;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .header-mobole-row-01 .rp-made-in {
   flex: 1 1 auto;
   margin: 0 8px;
   font-size: 10px;
-  letter-spacing: 0.12em;
   text-align: right;
+  color: #666;
 }
 
 .rp-hero--compact {
@@ -2349,8 +2349,7 @@ footer.footer,
 
   .rp-made-in {
     margin: 0 8px;
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-size: 10px;
   }
 }
 
