@@ -444,6 +444,19 @@ header.header + *,
   background: rgba(0,0,0,.06);
 }
 
+.header__tags-btn--accent {
+  background: #111 !important;
+  color: var(--rp-yellow) !important;
+  font-weight: 700;
+  padding: 0 12px;
+  border-radius: 10px;
+}
+
+.header__tags-btn--accent:hover {
+  background: #222 !important;
+  color: var(--rp-yellow) !important;
+}
+
 .header-block-acc-cart {
   display: flex !important;
   align-items: center;

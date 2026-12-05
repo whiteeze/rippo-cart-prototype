@@ -52,7 +52,7 @@
       '          <li><a class="header__tags-btn" href="reviews.html">Отзывы</a></li>',
       '          <li><a class="header__tags-btn" href="delivery.html">Оплата и доставка</a></li>',
       '          <li><a class="header__tags-btn" href="contacts.html">Контакты</a></li>',
-      '          <li><a class="header__tags-btn" href="faq.html">Вопрос - ответ</a></li>',
+      '          <li><a class="header__tags-btn header__tags-btn--accent" href="faq.html">Зачем ставить проставки</a></li>',
       '          <li><a class="header__tags-btn" href="install.html">Установка</a></li>',
       '        </ul></div>',
       '        <div class="header-block-acc-cart">',
