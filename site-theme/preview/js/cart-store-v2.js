@@ -75,24 +75,24 @@
     var line = price * q;
     var lineOldTotal = onSale ? old * q : line;
     var unitHtml = onSale
-      ? ('<del class="rp-cart-price__old">' + money(old) + "</del> " + money(price) + " / комплект")
-      : (money(price) + " / комплект");
+      ? ('<del class="rp-cart-price__old">' + money(old) + '</del> ' + money(price) + ' / комплект')
+      : (money(price) + ' / комплект');
     var sumHtml = onSale
-      ? ('<del class="rp-cart-price__old">' + money(lineOldTotal) + "</del><strong class="rp-cart-price__now">' + money(line) + "</strong>")
-      : ('<strong class="rp-cart-price__now">' + money(line) + "</strong>");
+      ? ('<del class="rp-cart-price__old">' + money(lineOldTotal) + '</del><strong class="rp-cart-price__now">' + money(line) + '</strong>')
+      : ('<strong class="rp-cart-price__now">' + money(line) + '</strong>');
     if (opts.compact) {
       return (
         '<div class="rp-cart-price rp-cart-price--compact">' +
           sumHtml +
-          (opts.unit !== false ? '<small>' + unitHtml + "</small>" : "") +
-        "</div>"
+          (opts.unit !== false ? ('<small>' + unitHtml + '</small>') : '') +
+        '</div>'
       );
     }
     return (
       '<div class="rp-cart-price">' +
         sumHtml +
-        '<span class="rp-cart-price__unit">' + unitHtml + "</span>" +
-      "</div>"
+        '<span class="rp-cart-price__unit">' + unitHtml + '</span>' +
+      '</div>'
     );
   }
 
