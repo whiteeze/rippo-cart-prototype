@@ -2482,11 +2482,30 @@ footer.footer,
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: flex-start;
-  gap: 10px;
-  margin: 16px 0 0;
+  gap: 8px;
+  margin: 14px 0 0;
   max-width: none;
   position: relative;
   z-index: 2;
+}
+
+.rp-hero__links--off-banner {
+  margin: 0 0 12px;
+  order: -1;
+}
+
+.rp-quickpick__panel .rp-hero__links--off-banner {
+  order: 0;
+  margin: 0 0 12px;
+}
+
+.rp-hero__clearance--dark {
+  color: #111;
+}
+
+.rp-hero__clearance--dark:hover {
+  color: #111;
+  opacity: 0.75;
 }
 
 .rp-hero__signal {
@@ -2548,14 +2567,10 @@ footer.footer,
 }
 
 .rp-hero__warranty {
-  cursor: pointer;
+  cursor: default;
 }
 
-.rp-hero__warranty:hover {
-  color: #fff;
-}
-
-.rp-hero__warranty:hover .rp-hero__warranty-link {
+a.rp-hero__warranty-link:hover {
   color: var(--rp-yellow, #fdef39);
 }
 
