@@ -809,20 +809,22 @@ footer.footer,
 
 .rp-hero__brand {
   font-family: var(--rp-font-ui);
-  font-size: clamp(42px, 7vw, 72px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: .95;
-  margin: 0 0 14px;
+  font-size: clamp(48px, 8vw, 84px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: .92;
+  margin: 0 0 10px;
   color: var(--rp-yellow);
+  text-transform: uppercase;
 }
 
 .rp-hero__title {
   margin: 0 0 12px;
-  font-size: clamp(24px, 3.2vw, 38px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(26px, 3.6vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   font-weight: 700;
+  color: #fff;
 }
 
 .rp-hero__text {
@@ -2423,23 +2425,25 @@ footer.footer,
   color: #111;
 }
 
+.rp-hero__hi {
+  color: var(--rp-yellow, #fdef39);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
 .rp-hero__cod--loud {
-  font-size: 16px;
+  display: block;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
   min-height: 0;
   padding: 0;
   background: transparent;
   border: 0;
   box-shadow: none;
-}
-
-.rp-hero__cod--loud .rp-hero__cod-text {
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--rp-yellow, #fdef39);
-}
-
-.rp-hero__cod--loud .rp-hero__icon {
-  color: var(--rp-yellow, #fdef39);
+  white-space: normal;
 }
 
 .rp-quickpick__head--compact {
@@ -2475,10 +2479,11 @@ footer.footer,
 
 .rp-hero__trust {
   display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
   gap: 10px;
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   max-width: none;
   position: relative;
   z-index: 2;
@@ -2524,9 +2529,7 @@ footer.footer,
 
 .rp-hero__cod,
 .rp-hero__warranty {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 10px;
+  display: block;
   margin: 0;
   min-height: 0;
   padding: 0;
@@ -2534,10 +2537,10 @@ footer.footer,
   border-radius: 0;
   background: transparent;
   color: #fff;
-  font-size: 14px;
+  font-size: clamp(16px, 2vw, 22px);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   box-shadow: none;
   text-decoration: none;
   max-width: none;
@@ -2556,47 +2559,20 @@ footer.footer,
   color: var(--rp-yellow, #fdef39);
 }
 
-.rp-hero__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 22px;
-  height: 22px;
-  margin-top: 1px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--rp-yellow, #fdef39);
-}
-
-.rp-hero__icon--pay,
-.rp-hero__icon--shield {
-  width: 22px;
-  height: 22px;
-  background: transparent;
-  color: var(--rp-yellow, #fdef39);
-}
-
-.rp-hero__icon--pay svg,
-.rp-hero__icon--shield svg {
-  width: 18px;
-  height: 18px;
-  display: block;
-}
-
 .rp-hero__cod-text,
 .rp-hero__warranty-title {
   margin: 0;
   color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  white-space: nowrap;
+  font-size: inherit;
+  font-weight: 700;
+  white-space: normal;
 }
 
 .rp-hero__warranty-body {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 2px;
 }
 
@@ -2604,8 +2580,8 @@ footer.footer,
 .rp-hero__warranty-text {
   display: block;
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -3203,14 +3179,8 @@ footer.footer,
   }
 
   .rp-hero__cod--loud {
-    flex: 1 1 100%;
-    font-size: 15px;
+    font-size: 18px;
     min-height: 0;
-  }
-
-  .rp-hero__cod--loud .rp-hero__cod-text {
-    font-size: 15px;
-    white-space: normal;
   }
   .rp-hero--unified .rp-hero__layout { grid-template-columns: 1fr; }
 }
@@ -3224,38 +3194,24 @@ footer.footer,
 @media (max-width: 640px) {
   .rp-hero__trust {
     max-width: 100%;
-    gap: 12px 18px;
+    gap: 10px;
   }
 
   .rp-hero__cod,
   .rp-hero__warranty {
-    font-size: 14px;
+    font-size: 16px;
     min-height: 0;
     padding: 0;
-    gap: 8px;
-    flex: 1 1 auto;
+  }
+
+  .rp-hero__cod--loud {
+    font-size: 17px;
   }
 
   .rp-hero__cod-text,
-  .rp-hero__warranty-title {
-    white-space: normal;
-  }
-
+  .rp-hero__warranty-title,
   .rp-hero__warranty-link {
     white-space: normal;
-  }
-
-  .rp-hero__icon,
-  .rp-hero__icon--pay,
-  .rp-hero__icon--shield {
-    width: 20px;
-    height: 20px;
-  }
-
-  .rp-hero__icon--pay svg,
-  .rp-hero__icon--shield svg {
-    width: 16px;
-    height: 16px;
   }
 }/* Right cart drawer like rippo.ru */
 .rp-cart-drawer {
