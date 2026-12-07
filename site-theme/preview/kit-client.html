@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Подбор проставок — RIPPO</title>
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261207client" />
+  <link rel="stylesheet" href="css/preview.css?v=20261207client" />
+</head>
+<body class="rp-preview">
+  <div data-shell-header></div>
+
+  <main class="rp-section rp-section--inner">
+    <div class="rp-container">
+      <nav class="rp-breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a><span aria-hidden="true">/</span>
+        <a href="catalog.html">Каталог</a><span aria-hidden="true">/</span>
+        <span id="brand-crumb-mark">Марка</span>
+        <span id="brand-crumb-model-wrap" hidden><span aria-hidden="true">/</span><span id="brand-crumb-model"></span></span>
+      </nav>
+
+      <div class="rp-page-head rp-page-head--kit">
+        <div>
+          <h1 id="brand-title">Выберите модель</h1>
+          <p class="rp-muted" id="brand-lead" style="margin:8px 0 0">Подбор для любой марки и модели из каталога.</p>
+        </div>
+        <div class="rp-page-head__actions">
+          <a class="ui-btn ui-btn--secondary" id="brand-back-catalog" href="catalog.html">Вернуться в каталог</a>
+        </div>
+      </div>
+
+      <section class="rp-model-pick" id="brand-model-pick" hidden>
+        <label class="rp-search" style="max-width:420px">
+          <span class="rp-filter-avto__label">Модель</span>
+          <select aria-label="Модель" id="brand-model-select">
+            <option value="">Выберите модель</option>
+          </select>
+        </label>
+        <div class="rp-filters" role="list" id="brand-model-list" aria-label="Модели марки"></div>
+      </section>
+
+      <div class="rp-kit-tools" id="brand-kit-tools" hidden>
+        <a class="ui-btn ui-btn--secondary" id="clearance-link" href="https://rippo.ru/zavodskie-parametry-klirensa" target="_blank" rel="noopener" hidden>Узнать заводской клиренс</a>
+        <a class="ui-btn ui-btn--primary" href="contacts.html">Консультация специалиста</a>
+      </div>
+
+      <section class="rp-kit" id="brand-kit" hidden>
+        <div class="rp-sku-list" id="sku-list"></div>
+
+        <aside class="rp-kit-note" aria-label="Положение кузова">
+          <div class="rp-kit-note__text">
+            <h2>Положение кузова</h2>
+            <p>Разной высотой проставок на передней и задней оси можно скорректировать крен кузова — например, если просел багажник или пружины износились неравномерно. Подберём высоту под вашу задачу.</p>
+          </div>
+          <figure class="rp-kit-note__media">
+            <img src="assets/rippo-compare-duo.jpg?v=4" alt="До и после: клиренс и положение кузова" />
+          </figure>
+        </aside>
+
+        <details class="rp-accordion rp-accordion--accent" open>
+          <summary>Необходимый крепёж</summary>
+          <div class="rp-accordion__body" id="kit-fastener">
+            <p>Крепёж подставляется после выбора авто.</p>
+          </div>
+        </details>
+
+        <details class="rp-accordion">
+          <summary>Характеристики</summary>
+          <div class="rp-accordion__body" id="kit-specs">
+            <p>Применяемость, артикулы, кузов, материал и гарантия подставляются после выбора авто.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div data-shell-footer></div>
+  <script src="js/models.js?v=20261205t"></script>
+  <script src="js/skus-v2.js?v=20261207client"></script>
+  <script src="js/cart-store-v3.js?v=20261207client"></script>
+  <script src="js/shell-v9.js?v=20261207client"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261207client"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var mark = params.get("mark") || "";
+      var model = params.get("model") || "";
+      var generation = params.get("generation") || "";
+      var modification = params.get("modification") || "";
+      var models = (window.RIPPO_MODELS && mark && window.RIPPO_MODELS[mark]) || [];
+
+      var crumbMark = document.getElementById("brand-crumb-mark");
+      var crumbModelWrap = document.getElementById("brand-crumb-model-wrap");
+      var crumbModel = document.getElementById("brand-crumb-model");
+      var title = document.getElementById("brand-title");
+      var lead = document.getElementById("brand-lead");
+      var modelPick = document.getElementById("brand-model-pick");
+      var modelSelect = document.getElementById("brand-model-select");
+      var modelList = document.getElementById("brand-model-list");
+      var kit = document.getElementById("brand-kit");
+      var skuList = document.getElementById("sku-list");
+      var kitSpecs = document.getElementById("kit-specs");
+      var kitFastener = document.getElementById("kit-fastener");
+      var kitTools = document.getElementById("brand-kit-tools");
+      var clearanceLink = document.getElementById("clearance-link");
+
+      function formatPrice(n) {
+        return n.toLocaleString("ru-RU") + " ₽";
+      }
+
+      function resolveSkus() {
+        var keyFull = [mark, model, generation].filter(Boolean).join("|");
+        var keyShort = [mark, model].filter(Boolean).join("|");
+        if (window.RIPPO_SKUS[keyFull]) return window.RIPPO_SKUS[keyFull];
+        if (window.RIPPO_SKUS[keyShort]) return window.RIPPO_SKUS[keyShort];
+        return window.RIPPO_SKU_DEFAULT(mark, model);
+      }
+
+      function cartRow(item, h) {
+        return {
+          sku: item.sku,
+          title: item.title,
+          photo: item.photo,
+          mm: h.mm,
+          price: h.price,
+          oldPrice: h.oldPrice && h.oldPrice > h.price ? h.oldPrice : 0,
+          qty: 1,
+          mark: mark,
+          model: model,
+          generation: generation,
+          modification: modification,
+          car: [mark, model].filter(Boolean).join(" ")
+        };
+      }
+
+      function priceHtml(h) {
+        if (h.oldPrice && h.oldPrice > h.price) {
+          return (
+            '<span class="rp-buy-mm__prices">' +
+              '<del class="rp-buy-mm__old">' + formatPrice(h.oldPrice) + "</del>" +
+              '<strong class="rp-buy-mm__price is-sale">' + formatPrice(h.price) + "</strong>" +
+            "</span>"
+          );
+        }
+        return '<strong class="rp-buy-mm__price">' + formatPrice(h.price) + "</strong>";
+      }
+
+      function renderSkuCard(item) {
+        var onSale = item.sale || item.heights.some(function (h) { return h.oldPrice && h.oldPrice > h.price; });
+        var buys = item.heights.map(function (h) {
+          return (
+            '<button type="button" class="rp-buy-mm' + (h.oldPrice && h.oldPrice > h.price ? " rp-buy-mm--sale" : "") + '" data-sku-id="' + item.id + '" data-mm="' + h.mm + '">' +
+              '<span class="rp-buy-mm__action">В корзину</span>' +
+              '<span class="rp-buy-mm__mm">' + h.mm + " мм</span>" +
+              priceHtml(h) +
+            "</button>"
+          );
+        }).join("");
+
+        return (
+          '<article class="rp-sku-card" data-sku-id="' + item.id + '">' +
+            '<header class="rp-sku-card__head"><h2>' + item.title + "</h2></header>" +
+            '<div class="rp-sku-card__media">' +
+              '<img class="rp-sku-card__main" src="' + item.photo + '" alt="' + item.title + '">' +
+              (onSale ? '<span class="rp-sale-badge">скидка!</span>' : "") +
+              '<span class="rp-photo-brand" aria-hidden="true"><img src="assets/rippo-logo-hd.png" alt=""></span>' +
+            "</div>" +
+            '<div class="rp-sku-card__body">' +
+              '<span class="rp-sku-card__sku">Артикул: ' + item.sku + "</span>" +
+              '<p class="rp-sku-card__meta">Материал: полиуретан</p>' +
+              '<p class="rp-muted">' + item.description + "</p>" +
+              '<p class="rp-sku-card__note">Цена указана за комплект. 2 проставки + необходимый крепёж</p>' +
+              '<div class="rp-buy-mm-list">' + buys + "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }
+
+      function bindSkuList(items) {
+        var byId = {};
+        items.forEach(function (item) { byId[item.id] = item; });
+        skuList.innerHTML = items.map(renderSkuCard).join("");
+
+        skuList.querySelectorAll(".rp-buy-mm").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!window.RIPPO_CART) return;
+            var item = byId[btn.getAttribute("data-sku-id")];
+            if (!item) return;
+            var mm = Number(btn.getAttribute("data-mm"));
+            var h = null;
+            for (var i = 0; i < item.heights.length; i++) {
+              if (item.heights[i].mm === mm) { h = item.heights[i]; break; }
+            }
+            if (!h) return;
+            window.RIPPO_CART.addMany([cartRow(item, h)]);
+          });
+        });
+      }
+
+      function goModel(nextModel) {
+        var q = new URLSearchParams();
+        if (mark) q.set("mark", mark);
+        if (nextModel) q.set("model", nextModel);
+        if (generation) q.set("generation", generation);
+        if (modification) q.set("modification", modification);
+        location.search = q.toString();
+      }
+
+      if (!mark) {
+        location.href = "catalog.html";
+        return;
+      }
+
+      crumbMark.textContent = mark;
+
+      if (!model) {
+        document.title = "Модели " + mark + " — RIPPO";
+        title.textContent = "Выберите модель " + mark;
+        lead.textContent = "Проставки подбираются под выбранную модель.";
+        modelPick.hidden = false;
+        if (!models.length) models = ["Другая модель"];
+        models.forEach(function (m) {
+          var opt = document.createElement("option");
+          opt.value = m;
+          opt.textContent = m;
+          modelSelect.appendChild(opt);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rp-chip";
+          btn.textContent = m;
+          btn.addEventListener("click", function () { goModel(m); });
+          modelList.appendChild(btn);
+        });
+        modelSelect.addEventListener("change", function () {
+          if (modelSelect.value) goModel(modelSelect.value);
+        });
+        return;
+      }
+
+      var titleParts = [mark, model, generation, modification].filter(Boolean);
+      document.title = "Комплект " + titleParts.join(" ") + " — RIPPO";
+      crumbModelWrap.hidden = false;
+      crumbModel.textContent = model;
+      title.textContent = titleParts.join(" · ");
+      lead.textContent = "Выберите высоту и добавьте нужный артикул в корзину.";
+
+      kitTools.hidden = false;
+      var clearanceKeyFull = [mark, model, generation].filter(Boolean).join("|");
+      var clearanceKeyShort = [mark, model].filter(Boolean).join("|");
+      var clearanceUrl = (window.RIPPO_CLEARANCE && (window.RIPPO_CLEARANCE[clearanceKeyFull] || window.RIPPO_CLEARANCE[clearanceKeyShort])) || "";
+      if (clearanceUrl) {
+        clearanceLink.hidden = false;
+        clearanceLink.href = clearanceUrl;
+      }
+
+      var items = resolveSkus();
+      kitSpecs.innerHTML =
+        "<ul>" +
+          "<li><strong>Применяемость:</strong> " + titleParts.join(" · ") + "</li>" +
+          "<li><strong>Артикулы:</strong> " + items.map(function (i) { return i.sku; }).join(", ") + "</li>" +
+          "<li><strong>Кузов / модификация:</strong> " + (modification || "по выбранной комплектации") + "</li>" +
+          "<li><strong>Материал:</strong> полиуретан СКУ-ПФЛ-100</li>" +
+          "<li><strong>Гарантия:</strong> 5 лет без ограничения пробега</li>" +
+        "</ul>";
+
+      if (kitFastener) {
+        kitFastener.innerHTML = items.map(function (item) {
+          return (
+            "<div class=\"rp-kit-fastener\">" +
+              "<strong>" + item.title + "</strong>" +
+              "<p>" + (item.fastener || "Болты удлинённые, шайбы и стопорные гайки — в комплекте на ось.") + "</p>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      kit.hidden = false;
+      bindSkuList(items);
+    })();
+  </script>
+</body>
+</html>

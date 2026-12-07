@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261205price2" />
-  <link rel="stylesheet" href="css/preview.css?v=20261205price2" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261207client" />
+  <link rel="stylesheet" href="css/preview.css?v=20261207client" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -47,6 +47,24 @@
 
       <section class="rp-kit" id="brand-kit" hidden>
         <div class="rp-sku-list" id="sku-list"></div>
+
+        <aside class="rp-kit-note" aria-label="Положение кузова">
+          <div class="rp-kit-note__text">
+            <h2>Положение кузова</h2>
+            <p>Разной высотой проставок на передней и задней оси можно скорректировать крен кузова — например, если просел багажник или пружины износились неравномерно. Подберём высоту под вашу задачу.</p>
+          </div>
+          <figure class="rp-kit-note__media">
+            <img src="assets/rippo-compare-duo.jpg?v=4" alt="До и после: клиренс и положение кузова" />
+          </figure>
+        </aside>
+
+        <details class="rp-accordion rp-accordion--accent" open>
+          <summary>Необходимый крепёж</summary>
+          <div class="rp-accordion__body" id="kit-fastener">
+            <p>Крепёж подставляется после выбора авто.</p>
+          </div>
+        </details>
+
         <details class="rp-accordion">
           <summary>Характеристики</summary>
           <div class="rp-accordion__body" id="kit-specs">
@@ -59,10 +77,10 @@
 
   <div data-shell-footer></div>
   <script src="js/models.js?v=20261205t"></script>
-  <script src="js/skus-v2.js?v=20261205price2"></script>
-  <script src="js/cart-store-v3.js?v=20261205price2"></script>
-  <script src="js/shell-v9.js?v=20261205price2"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261205price2"></script>
+  <script src="js/skus-v2.js?v=20261207client"></script>
+  <script src="js/cart-store-v3.js?v=20261207client"></script>
+  <script src="js/shell-v9.js?v=20261207client"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261207client"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -83,6 +101,7 @@
       var kit = document.getElementById("brand-kit");
       var skuList = document.getElementById("sku-list");
       var kitSpecs = document.getElementById("kit-specs");
+      var kitFastener = document.getElementById("kit-fastener");
       var kitTools = document.getElementById("brand-kit-tools");
       var clearanceLink = document.getElementById("clearance-link");
 
@@ -244,6 +263,17 @@
           "<li><strong>Материал:</strong> полиуретан СКУ-ПФЛ-100</li>" +
           "<li><strong>Гарантия:</strong> 5 лет без ограничения пробега</li>" +
         "</ul>";
+
+      if (kitFastener) {
+        kitFastener.innerHTML = items.map(function (item) {
+          return (
+            "<div class=\"rp-kit-fastener\">" +
+              "<strong>" + item.title + "</strong>" +
+              "<p>" + (item.fastener || "Болты удлинённые, шайбы и стопорные гайки — в комплекте на ось.") + "</p>" +
+            "</div>"
+          );
+        }).join("");
+      }
 
       kit.hidden = false;
       bindSkuList(items);

@@ -9,7 +9,7 @@
       '    <div class="header__mobile">',
       '      <div class="header-mobole-row-01">',
       '        <a class="header__logo" href="index.html"><img src="' + LOGO + '" alt="RIPPO"></a>',
-      '        <div class="text-header-block">Проставки<br>для увеличения клиренса</div>',
+      '        <span class="rp-made-in rp-made-in--mobile">Российское производство</span>',
       '      </div>',
       '      <div class="header-mobole-row-02">',
       '        <div class="rp-mobile-phones">',
@@ -26,7 +26,6 @@
       '    <div class="header__desktop">',
       '      <div class="header__row header__row--02">',
       '        <a class="header__logo" href="index.html"><img src="' + LOGO + '" alt="RIPPO"></a>',
-      '        <div class="text-header-block">Проставки<br>для увеличения клиренса</div>',
       '        <span class="rp-made-in">Российское производство</span>',
       '        <div class="header__call">',
       '          <div class="bg-site_yellow rounded-full p-2" aria-hidden="true">',
@@ -181,9 +180,12 @@
     style.id = "rp-made-in-style";
     style.textContent =
       ".rp-made-in{display:block;flex:1 1 auto;min-width:0;margin:0 16px;text-align:center;" +
-      "font-size:11px;font-weight:500;letter-spacing:0;line-height:1.3;color:#555;" +
+      "font-size:15px;font-weight:800;letter-spacing:0.01em;line-height:1.25;color:#111;" +
       "white-space:nowrap;overflow:hidden;text-transform:none}" +
-      "@media (max-width:860px){.rp-made-in{display:none!important}}";
+      ".rp-made-in--mobile{display:none;flex:1 1 auto;margin:0 0 0 12px;text-align:left;" +
+      "font-size:13px;font-weight:800;line-height:1.2;color:#111;white-space:normal}" +
+      "@media (max-width:860px){.header__desktop .rp-made-in{display:none!important}" +
+      ".rp-made-in--mobile{display:block!important}}";
     document.head.appendChild(style);
   }
 

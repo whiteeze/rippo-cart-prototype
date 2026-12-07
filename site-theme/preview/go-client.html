@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- cache-bust-home 20261207client -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>RIPPO — проставки для увеличения клиренса</title>
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261207client" />
+  <link rel="stylesheet" href="css/preview.css?v=20261207client" />
+</head>
+<body class="rp-preview">
+  <div data-shell-header></div>
+
+  <section class="rp-hero rp-hero--scene rp-hero--compact rp-hero--with-pick rp-hero--unified">
+    <div class="rp-hero__layout">
+      <div class="rp-hero__copy">
+        <p class="rp-hero__brand">RIPPO</p>
+        <h1 class="rp-hero__title">Проставки для увеличения клиренса</h1>
+        <p class="rp-hero__text">Подбор под вашу модель. Подъём на 20–50 мм. Доставка по России.</p>
+        <div class="rp-hero__trust">
+          <p class="rp-hero__cod">
+            <span class="rp-hero__icon rp-hero__icon--pay" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="16" height="16" focusable="false">
+                <path fill="currentColor" fill-rule="evenodd" d="M47 40c0 2.762-2.238 5-5 5H6c-2.762 0-5-2.238-5-5V11c0-2.209 1.791-4 4-4h20.171l8.099-2.934a1 1 0 0 1 1.268.589L35.391 7H39c2.209 0 4 1.791 4 4v2c2.209 0 4 1.791 4 4v23zM5 9c-1.104 0-2 .896-2 2s.896 2 2 2h3.668L19.65 9H5zm29.078.181L33.016 6.257 30.964 7l-5.514 2H14.411l11.039 4h21.062l-1.388-3.819zM41 11c0-1.104-.896-2-2-2h-2.883l1.454 4H41V11zm2 4H5c-.732 0-1.41-.211-2-.555V40c0 1.657 1.344 3 3 3h36c1.657 0 3-1.343 3-3v-7h-4c-2.209 0-4-1.791-4-4s1.791-4 4-4h4v-8c0-1.104-.896-2-2-2zm2 16v-4h-4c-1.104 0-2 .896-2 2s.896 2 2 2h4zm-4-3h2v2h-2v-2z"/>
+              </svg>
+            </span>
+            <span class="rp-hero__cod-text">Оплата проставок при получении</span>
+          </p>
+          <a class="rp-hero__warranty" href="faq.html#warranty" aria-label="Гарантия 5 лет — условия">
+            <span class="rp-hero__icon rp-hero__icon--shield" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
+                <path fill="currentColor" d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1 13.2l5.6-5.6-1.4-1.4-4.2 4.2-2-2-1.4 1.4 3.4 3.4z"/>
+              </svg>
+            </span>
+            <span class="rp-hero__warranty-body">
+              <span class="rp-hero__warranty-title">Гарантия 5 лет</span>
+              <span class="rp-hero__signal-note">условия гарантии</span>
+            </span>
+          </a>
+        </div>
+        <a class="rp-hero__clearance" href="https://rippo.ru/zavodskie-parametry-klirensa" target="_blank" rel="noopener">Заводские параметры клиренса →</a>
+      </div>
+      <div class="rp-hero__photo" aria-hidden="true">
+        <img src="assets/rippo-prostavka-photo.png?v=7" alt="" />
+      </div>
+    </div>
+
+    <section class="rp-quickpick rp-quickpick--in-hero" id="quickpick" aria-labelledby="quickpick-title">
+      <div class="rp-container">
+        <div class="rp-quickpick__panel">
+          <div class="rp-quickpick__head">
+            <div class="rp-quickpick__intro">
+              <h2 class="rp-quickpick__title" id="quickpick-title">Быстрый подбор</h2>
+              <p class="rp-quickpick__text">
+                <span class="rp-quickpick__step">Шаг 1</span>
+                Укажите авто — сразу покажем подходящие проставки
+              </p>
+            </div>
+            <a class="rp-quickpick__all" href="catalog.html">Все марки →</a>
+          </div>
+
+          <form class="rp-filter-avto rp-filter-avto--home" action="kit.html" method="get">
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Марка</span>
+              <select name="mark" id="home-mark" aria-label="Марка" required>
+                <option value="">Марка</option>
+              </select>
+            </label>
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Модель</span>
+              <select name="model" id="home-model" aria-label="Модель" required disabled>
+                <option value="">Модель</option>
+              </select>
+            </label>
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Поколение</span>
+              <select name="generation" id="home-generation" aria-label="Поколение (годы)" disabled>
+                <option value="">Поколение</option>
+              </select>
+            </label>
+            <label class="rp-filter-avto__field">
+              <span class="rp-filter-avto__label">Модификация</span>
+              <select name="modification" id="home-modification" aria-label="Модификация" disabled>
+                <option value="">Модификация</option>
+              </select>
+            </label>
+            <button class="ui-btn ui-btn--primary rp-filter-avto__submit" type="submit">Подобрать</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <div class="rp-container">
+    <div class="rp-benefits rp-reveal">
+      <article class="rp-benefit">
+        <img src="assets/rippo-camry-clirens.jpg?v=1" alt="Увеличение клиренса" />
+        <h3>Увеличение клиренса 20–50 мм</h3>
+        <p>Компенсация просевших пружин или аккуратный подъём заводского просвета без переделки подвески.</p>
+      </article>
+      <article class="rp-benefit">
+        <img src="assets/rippo-camry-comfort.jpg?v=1" alt="Комфорт" />
+        <h3>Больше комфорта</h3>
+        <p>Меньше ударов и зацепов на ямах, бордюрах и разбитом покрытии — подвеска работает ближе к штатному режиму.</p>
+      </article>
+      <article class="rp-benefit">
+        <img src="assets/rippo-camry-rear.jpg?v=1" alt="Защита днища" />
+        <h3>Меньше повреждений днища</h3>
+        <p>Защита, бамперы и низ кузова реже цепляют препятствия — особенно на повседневных маршрутах.</p>
+      </article>
+    </div>
+  </div>
+
+  <section class="rp-section">
+    <div class="rp-container rp-split">
+      <div class="rp-reveal">
+        <span class="rp-badge">Материал СКУ-ПФЛ-100</span>
+        <h2 class="rp-section__title" style="margin-top:12px">Проставки увеличения клиренса RIPPO</h2>
+        <p class="rp-section__lead">Устанавливаются на большинство моделей. Возвращают высоту при просадке пружин и помогают низким авто на плохих дорогах.</p>
+        <ul class="rp-checklist">
+          <li>Не боятся влаги и песчано-солевых смесей</li>
+          <li>Эластичность для поглощения вибраций</li>
+          <li>Без коррозии и устойчивы к нефтепродуктам</li>
+          <li>Долгий срок службы — не растрескиваются и не тянутся</li>
+          <li>Гарантия 5 лет без ограничения пробега</li>
+        </ul>
+        <p style="margin-top:18px"><a class="ui-btn ui-btn--primary" href="catalog.html">Открыть каталог</a></p>
+      </div>
+      <div class="rp-split__media rp-split__media--cutout rp-reveal">
+        <img src="assets/rippo-prostavka-photo.png?v=7" alt="Проставки RIPPO" />
+</div>
+    </div>
+  </section>
+
+  <section class="rp-section rp-section--tight" style="background:#fff;border-block:1px solid var(--rp-line)">
+    <div class="rp-container">
+      <h2 class="rp-section__title">До и после установки</h2>
+      <p class="rp-section__lead">Слева — заводской клиренс, справа — после установки проставок.</p>
+      <figure class="rp-compare-duo rp-reveal" aria-label="Сравнение до и после">
+        <img src="assets/rippo-compare-duo.jpg?v=4" alt="Две машины: до и после установки проставок" />
+        <figcaption>
+          <span>До</span>
+          <span>После</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rp-section">
+    <div class="rp-container">
+      <div class="rp-page-head">
+        <div>
+          <h2 class="rp-section__title">Отзывы клиентов</h2>
+          <p class="rp-section__lead" style="margin-bottom:0">Качество подтверждается гарантией 5 лет и отзывами покупателей.</p>
+        </div>
+        <a class="ui-btn ui-btn--secondary" href="reviews.html">Все отзывы</a>
+      </div>
+      <div class="rp-reviews">
+        <article class="rp-review rp-reveal">
+          <div class="rp-review__top"><span class="rp-review__name">Макс</span><span class="rp-review__date">15.10.2026</span></div>
+          <div class="rp-review__stars">★★★★★</div>
+          <p>Всё отлично, спасибо! Проконсультировали при покупке. Советую — отличная вещь.</p>
+        </article>
+        <article class="rp-review rp-reveal">
+          <div class="rp-review__top"><span class="rp-review__name">Евгений</span><span class="rp-review__date">14.10.2026</span></div>
+          <div class="rp-review__stars">★★★★★</div>
+          <p>Пневмобаллоны встали как родные на Chevrolet Orlando. Упаковка на высоте, доставка супер.</p>
+        </article>
+        <article class="rp-review rp-reveal">
+          <div class="rp-review__top"><span class="rp-review__name">Валентина</span><span class="rp-review__date">12.10.2026</span></div>
+          <div class="rp-review__stars">★★★★★</div>
+          <p>Всё подошло, машина поднялась с 69 до 74 см. Рекомендую.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rp-section" style="padding-top:0">
+    <div class="rp-container">
+            <h2 class="rp-section__title">Ответы на часто задаваемые вопросы</h2>
+      <div class="rp-faq">
+<div class="rp-faq__item is-open">
+          <button class="rp-faq__q" type="button">Как увеличить проходимость автомобиля?</button>
+          <div class="rp-faq__a">На проходимость автомобиля влияет ряд факторов. Тип привода, передний и задний свесы, протектор установленной резины и конечно же дорожный просвет. И если на первые два параметра владелец автомобиля повлиять не может, то установка подходящих покрышек и увеличение дорожного просвета вполне ему по силам. Способы увеличения дорожного просвета, тема отдельного разговора. Наиболее простой и малозатратный способ, это установка проставок для увеличения клиренса. Но в любом случае, желательно придерживаться заводских параметров клиренса. В этом случае подвеска работает в оптимальном режиме.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">Зачем ставят проставки увеличения клиренса?</button>
+          <div class="rp-faq__a">В процессе эксплуатации автомобиля, пружины подвески из-за усталости метала "проседают". В результате клиренс автомобиля уменьшается, ухудшается проходимость автомобиля, возникают зацепы днищем и бамперами при движении по неровной дороге и парковке возле бордюров. Да и внешний вид автомобиля становится "усталым". Данная проблема может быть решена путем установки новых, ОРИГИНАЛЬНЫХ пружин. Именно оригинальных, так как часто при установке аналогов, клиренс может особо не изменится или изменится не на долго. Наиболее простым и дешевым способом вернуть высоту подвески к заводским параметрам, является установка проставок увеличения клиренса.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">Какой высоты нужно ставить проставки увеличения клиренса?</button>
+          <div class="rp-faq__a">Максимально допустимая высота проставок определяется для каждой модели индивидуально. Она продиктована углом работы приводов, длиной тормозных шлангов, длиной линий АВС, возможностью регулировки развала/схождения и геометрией подвески. Обычно принимают в расчет, что при установке проставок, автомобиль поднимется с коэффициентом 1,2-1,5. То есть при установке проставок 20 мм, клиренс увеличится на 24-30 мм. Но в зависимости от устройства подвески, на некоторых автомобилях этот коэффициент может составлять и 2,5. Как правило, проставки клиренса устанавливают, чтобы компенсировать "просадку" пружин, возникшую в результате эксплуатации. В этом случае следует ориентироваться на заводские показатели клиренса для данной модели автомобиля. Это информацию, Вам поможет подобрать наш менеджер</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">Как проставки увеличения клиренса влияют на ходовые качества автомобилей?</button>
+          <div class="rp-faq__a">Основным фактором, влияющим на ходовые качества автомобиля при установке проставок, является СМЕЩЕНИЕ ЦЕНТРА ТЯЖЕСТИ. Если после установки проставок, автомобиль имеет показатели клиренса близкие к заводским параметрам, то и центр тяжести не будет смещен, а подвеска будет работать в штатном режиме.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">На сколько можно поднять автомобиль с помощью проставок?</button>
+          <div class="rp-faq__a">Для каждой модели автомобиля максимальная высота проставок, которые можно установить без переделки подвески, рассчитывается индивидуально. Она зависит от следующих факторов: углы работы приводов, длина тормозных шлангов, длина линий АВС, возможность регулировки развала/схождения и геометрией подвески. Как правило без переделки подвески можно установить проставки высотой до 40 мм. Но есть ряд моделей, где технически невозможно установить проставки выше 20 мм. В любых случаях, мы рекомендуем ориентироваться на заводские показатели клиренса для данной модели.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">Какие проставки лучше, полиуретан или алюминий?</button>
+          <div class="rp-faq__a">Качественно изготовленные проставки из полиуретана или алюминия, в принципе одинаково справляются с функциональной задачей и имеют сравнимые сроки гарантии. Важным фактором является соблюдение технологии производства. Рекомендуем всегда при выборе проставок обращать внимание на отзывы покупателей. Если Вы не находите отзывов от клиентов о продукции конкретного производителя, то возможно это повод задуматься. Безусловным плюсом полиуретановых проставок, является отсутствие коррозии, которой подвержены алюминиевые проставки. Особенно при условии использования в регионах, где активно применяются реагенты для обработки дорожного полотна.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">Что такое клиренс автомобиля?</button>
+          <div class="rp-faq__a">Распространённое мнение, что клиренс и дорожный просвет это одно и тоже. На самом деле это несколько не так. Клиренс автомобиля равен расстоянию между нижней точкой кузова и дорожным полотном, на котором стоит автомобиль. При детальном подходе измеряется по передней и задней оси. Дорожный просвет измеряется между поверхностью, на которой стоит автомобиль и самой нижней точкой в конструкции автомобиля. Для внедорожников, это как правило будет нижняя часть моста, а для легковых автомобилей задняя балка.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">Проставка на пружину передней стойки просто увеличит жесткость пружины?</button>
+          <div class="rp-faq__a">Распространённое заблуждение, что проставка установленная между пружиной и тарелкой амортизатора, просто ее сжимает и не дает результата. Мотивируют это "горе механики" тем, что длина хода штока амортизатора не позволит подняться ему выше. И в действительности на снятой стойке, это утверждение кажется справедливым. Но когда стойка амортизатора установлена на автомобиль, пружина нагружена весом кузова, а амортизатор находится в сжатом состоянии. Проставка установленная на пружину никак не влияет на ее жесткость, но компенсирует "просадку" пружины и возвращает положение кузова к заводским параметрам. Все это хорошо видно на приведенной схеме.</div>
+        </div>
+        <div class="rp-faq__item">
+          <button class="rp-faq__q" type="button">На перед и зад автомобиля нужно ставить проставки одинаковой высоты?</button>
+          <div class="rp-faq__a">Устанавливая проставки для увеличения клиренса, Вы можете не только увеличить дорожный просвет, но и изменить положение кузова автомобиля относительно дороги. Так зачастую при установке в багажник автомобиля газового баллона или при постоянной перевозке грузов в багажнике, проседает задняя часть машины. Также перекос кузова может возникнуть как от "проседания" пружин в процессе эксплуатации, так и от установки неоригинальных пружин. Все эти перекосы возможно устранить с помощью проставок подходящего размера. Наши специалисты помогут Вам подобрать нужную высоту проставок и решить эту проблему.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-shell-footer></div>
+  <script src="js/brands.js?v=20261205t"></script>
+  <script src="js/models.js?v=20261205t"></script>
+  <script src="js/home-picker.js?v=20261205t"></script>
+  <script src="js/shell-v9.js?v=20261207client"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261207client"></script>
+</body>
+</html>
