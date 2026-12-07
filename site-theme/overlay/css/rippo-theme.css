@@ -953,15 +953,27 @@ footer.footer,
 
 .rp-filter-avto--home {
   margin-bottom: 0;
-  background: #f7f7f9;
-  border: 1px solid #ececf1;
-  border-radius: 12px;
-  padding: 12px;
+  background: var(--rp-yellow-soft, #fff9c4);
+  border: 1px solid #efe48a;
+  border-radius: 10px;
+  padding: 10px;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.rp-filter-avto--home .rp-filter-avto__field {
+  gap: 0;
+}
+
+.rp-filter-avto--home .rp-filter-avto__label {
+  display: none;
 }
 
 .rp-filter-avto--home select {
-  border-radius: 10px;
+  border-radius: 8px;
   border-color: #e3e3ea;
+  min-height: 44px;
+  width: 100%;
 }
 
 .rp-filter-avto--home select:focus {
@@ -971,9 +983,10 @@ footer.footer,
 }
 
 .rp-filter-avto--home .rp-filter-avto__submit {
-  min-height: 48px;
-  border-radius: 10px;
+  min-height: 44px;
+  border-radius: 8px;
   font-weight: 800;
+  align-self: stretch;
 }
 
 /* Benefits — below hero, not half-clipped on the first screen */
@@ -2447,14 +2460,19 @@ footer.footer,
 }
 
 .rp-quickpick__head--compact {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   padding-bottom: 0;
   border-bottom: 0;
   align-items: baseline;
+  gap: 8px 12px;
 }
 
 .rp-quickpick--tight .rp-quickpick__panel {
-  padding: 12px 14px 12px;
+  padding: 10px;
+}
+
+.rp-quickpick--tight .rp-quickpick__title {
+  font-size: 16px;
 }
 
 .rp-hero--with-pick {
@@ -2670,8 +2688,9 @@ a.rp-hero__warranty-link:hover {
 }
 
 .rp-quickpick--in-hero .rp-quickpick__panel {
-  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.18);
-  background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+  background: #fff;
+  padding: 10px;
 }
 
 .rp-contact-note {
