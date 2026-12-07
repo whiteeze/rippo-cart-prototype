@@ -180,33 +180,19 @@
     style.id = "rp-made-in-style";
     style.textContent =
       ".rp-made-in{display:block;flex:1 1 auto;min-width:0;margin:0 16px;text-align:center;" +
-      "font-size:15px;font-weight:800;letter-spacing:0.01em;line-height:1.25;color:#111;" +
+      "font-size:18px;font-weight:900;letter-spacing:-0.03em;line-height:1.2;color:#111;" +
       "white-space:nowrap;overflow:hidden;text-transform:none}" +
       ".rp-made-in--mobile{display:none;flex:1 1 auto;margin:0 0 0 12px;text-align:left;" +
-      "font-size:13px;font-weight:800;line-height:1.2;color:#111;white-space:normal}" +
+      "font-size:14px;font-weight:900;letter-spacing:-0.03em;line-height:1.2;color:#111;white-space:normal}" +
       "@media (max-width:860px){.header__desktop .rp-made-in{display:none!important}" +
       ".rp-made-in--mobile{display:block!important}}";
     document.head.appendChild(style);
   }
 
   function stretchMadeIn() {
-    var nodes = document.querySelectorAll(".header__desktop .rp-made-in, .header__row--02 .rp-made-in");
-    nodes.forEach(function (el) {
-      if (!el || (!el.offsetParent && el.getBoundingClientRect().width === 0)) return;
-      el.style.letterSpacing = "0px";
-      var text = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (!text) return;
-      var gapCount = Math.max(text.length - 1, 1);
-      var avail = el.clientWidth;
-      var probe = document.createElement("span");
-      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:0;text-transform:inherit";
-      probe.textContent = text;
-      el.appendChild(probe);
-      var base = probe.offsetWidth;
-      el.removeChild(probe);
-      if (!avail || !base) return;
-      var spacing = Math.max(0, Math.min(4.5, (avail - base) / gapCount));
-      el.style.letterSpacing = spacing.toFixed(2) + "px";
+    /* letter-spacing stay tight per client sheet — do not expand */
+    document.querySelectorAll(".header__desktop .rp-made-in, .header__row--02 .rp-made-in").forEach(function (el) {
+      el.style.letterSpacing = "-0.03em";
     });
   }
 

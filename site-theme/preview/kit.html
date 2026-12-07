@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Подбор проставок — RIPPO</title>
-  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261207client" />
-  <link rel="stylesheet" href="css/preview.css?v=20261207client" />
+  <link rel="stylesheet" href="../overlay/css/rippo-theme-v22.css?v=20261207sheet" />
+  <link rel="stylesheet" href="css/preview.css?v=20261207sheet" />
 </head>
 <body class="rp-preview">
   <div data-shell-header></div>
@@ -42,28 +42,29 @@
 
       <div class="rp-kit-tools" id="brand-kit-tools" hidden>
         <a class="ui-btn ui-btn--secondary" id="clearance-link" href="https://rippo.ru/zavodskie-parametry-klirensa" target="_blank" rel="noopener" hidden>Узнать заводской клиренс</a>
-        <a class="ui-btn ui-btn--primary" href="contacts.html">Консультация специалиста</a>
+        <a class="ui-btn ui-btn--call" href="contacts.html">Консультация специалиста</a>
       </div>
 
       <section class="rp-kit" id="brand-kit" hidden>
-        <div class="rp-sku-list" id="sku-list"></div>
-
-        <aside class="rp-kit-note" aria-label="Положение кузова">
-          <div class="rp-kit-note__text">
-            <h2>Положение кузова</h2>
-            <p>Разной высотой проставок на передней и задней оси можно скорректировать крен кузова — например, если просел багажник или пружины износились неравномерно. Подберём высоту под вашу задачу.</p>
+        <aside class="rp-stance-mini" aria-label="Положение кузова">
+          <p class="rp-stance-mini__title">Проставками можно изменить положение кузова</p>
+          <div class="rp-stance-mini__cases">
+            <figure>
+              <svg viewBox="0 0 120 48" aria-hidden="true"><rect x="8" y="22" width="104" height="10" rx="2" fill="#ddd"/><rect x="14" y="10" width="40" height="12" rx="2" fill="#111"/><rect x="66" y="18" width="40" height="12" rx="2" fill="#bbb"/><text x="34" y="44" text-anchor="middle" font-size="8" fill="#666">перед</text><text x="86" y="44" text-anchor="middle" font-size="8" fill="#666">зад</text></svg>
+              <figcaption>Только перед</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 120 48" aria-hidden="true"><rect x="8" y="22" width="104" height="10" rx="2" fill="#ddd"/><rect x="14" y="18" width="40" height="12" rx="2" fill="#bbb"/><rect x="66" y="10" width="40" height="12" rx="2" fill="#111"/><text x="34" y="44" text-anchor="middle" font-size="8" fill="#666">перед</text><text x="86" y="44" text-anchor="middle" font-size="8" fill="#666">зад</text></svg>
+              <figcaption>Только зад</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 120 48" aria-hidden="true"><rect x="8" y="22" width="104" height="10" rx="2" fill="#ddd"/><rect x="14" y="8" width="40" height="12" rx="2" fill="#111"/><rect x="66" y="14" width="40" height="12" rx="2" fill="#555"/><text x="34" y="44" text-anchor="middle" font-size="8" fill="#666">перед</text><text x="86" y="44" text-anchor="middle" font-size="8" fill="#666">зад</text></svg>
+              <figcaption>Обе оси, разная высота</figcaption>
+            </figure>
           </div>
-          <figure class="rp-kit-note__media">
-            <img src="assets/rippo-compare-duo.jpg?v=4" alt="До и после: клиренс и положение кузова" />
-          </figure>
         </aside>
 
-        <details class="rp-accordion rp-accordion--accent" open>
-          <summary>Необходимый крепёж</summary>
-          <div class="rp-accordion__body" id="kit-fastener">
-            <p>Крепёж подставляется после выбора авто.</p>
-          </div>
-        </details>
+        <div class="rp-sku-list" id="sku-list"></div>
 
         <details class="rp-accordion">
           <summary>Характеристики</summary>
@@ -77,10 +78,10 @@
 
   <div data-shell-footer></div>
   <script src="js/models.js?v=20261205t"></script>
-  <script src="js/skus-v2.js?v=20261207client"></script>
-  <script src="js/cart-store-v3.js?v=20261207client"></script>
-  <script src="js/shell-v9.js?v=20261207client"></script>
-  <script src="../overlay/js/rippo-theme.js?v=20261207client"></script>
+  <script src="js/skus-v2.js?v=20261207sheet"></script>
+  <script src="js/cart-store-v3.js?v=20261207sheet"></script>
+  <script src="js/shell-v9.js?v=20261207sheet"></script>
+  <script src="../overlay/js/rippo-theme.js?v=20261207sheet"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -101,7 +102,6 @@
       var kit = document.getElementById("brand-kit");
       var skuList = document.getElementById("sku-list");
       var kitSpecs = document.getElementById("kit-specs");
-      var kitFastener = document.getElementById("kit-fastener");
       var kitTools = document.getElementById("brand-kit-tools");
       var clearanceLink = document.getElementById("clearance-link");
 
@@ -172,6 +172,12 @@
               '<p class="rp-muted">' + item.description + "</p>" +
               '<p class="rp-sku-card__note">Цена указана за комплект. 2 проставки + необходимый крепёж</p>' +
               '<div class="rp-buy-mm-list">' + buys + "</div>" +
+              '<details class="rp-sku-card__fastener">' +
+                "<summary>Необходимый крепёж</summary>" +
+                '<div class="rp-sku-card__fastener-body">' +
+                  (item.fastener || "Болты удлинённые, шайбы и стопорные гайки — в комплекте на ось.") +
+                "</div>" +
+              "</details>" +
             "</div>" +
           "</article>"
         );
@@ -252,6 +258,9 @@
       if (clearanceUrl) {
         clearanceLink.hidden = false;
         clearanceLink.href = clearanceUrl;
+        clearanceLink.textContent = "Узнать заводской клиренс";
+      } else {
+        clearanceLink.hidden = true;
       }
 
       var items = resolveSkus();
@@ -263,17 +272,6 @@
           "<li><strong>Материал:</strong> полиуретан СКУ-ПФЛ-100</li>" +
           "<li><strong>Гарантия:</strong> 5 лет без ограничения пробега</li>" +
         "</ul>";
-
-      if (kitFastener) {
-        kitFastener.innerHTML = items.map(function (item) {
-          return (
-            "<div class=\"rp-kit-fastener\">" +
-              "<strong>" + item.title + "</strong>" +
-              "<p>" + (item.fastener || "Болты удлинённые, шайбы и стопорные гайки — в комплекте на ось.") + "</p>" +
-            "</div>"
-          );
-        }).join("");
-      }
 
       kit.hidden = false;
       bindSkuList(items);

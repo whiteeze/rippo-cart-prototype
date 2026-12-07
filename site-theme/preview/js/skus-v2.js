@@ -111,7 +111,16 @@ window.RIPPO_SKU_DEFAULT = function (mark, model) {
 };
 
 window.RIPPO_CLEARANCE = {
+  "Ford|Focus": "https://rippo.ru/zavodskie-parametry-klirensa",
   "Ford|Focus|III 2011–2018": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "Ford|Focus|II 2005–2011": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "Ford|Focus|I 1998–2005": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "Ford|Focus|IV 2018–2023": "https://rippo.ru/zavodskie-parametry-klirensa",
   "Toyota|Camry": "https://rippo.ru/zavodskie-parametry-klirensa",
-  "Audi|80": "https://rippo.ru/zavodskie-parametry-klirensa"
+  "Audi|80": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "ВАЗ|Vesta": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "ВАЗ|Granta": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "Chevrolet|Cruze": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "Mitsubishi|Outlander": "https://rippo.ru/zavodskie-parametry-klirensa",
+  "Subaru|Forester": "https://rippo.ru/zavodskie-parametry-klirensa"
 };
