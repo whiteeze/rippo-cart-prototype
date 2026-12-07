@@ -2407,30 +2407,11 @@ footer.footer,
 
 .rp-hero--unified .rp-hero__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.95fr);
-  gap: 28px 36px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   align-items: end;
   width: min(100% - 40px, var(--rp-container));
   margin-inline: auto;
-}
-
-.rp-hero__photo {
-  position: relative;
-  justify-self: end;
-  width: min(100%, 420px);
-  aspect-ratio: 1;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.rp-hero__photo img {
-  max-width: 88%;
-  max-height: 88%;
-  object-fit: contain;
 }
 
 .rp-hero__trust {
@@ -3096,17 +3077,7 @@ footer.footer,
     margin: 0 8px;
     font-size: 13px;
   }
-
-  .rp-hero--unified .rp-hero__layout {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .rp-hero__photo {
-    width: min(100%, 320px);
-    justify-self: center;
-    order: -1;
-  }
+  .rp-hero--unified .rp-hero__layout { grid-template-columns: 1fr; }
 }
 
 .rp-hero__copy .rp-hero__brand { order: 1; }
